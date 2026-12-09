@@ -14,7 +14,7 @@ body{margin:0;min-height:100vh;font-family:Jost,system-ui,sans-serif;color:#3a1d
 .arc{position:fixed;left:50%;bottom:-62vw;width:130vw;height:130vw;transform:translateX(-50%);border-radius:50%;
  border:3vw solid transparent;background:radial-gradient(circle,transparent 58%,#c56cf0 58.5%,#6c63ff 60.5%,#4db8ff 62.5%,#5ed36f 64.5%,#ffe14d 66.5%,#ff9f43 68.5%,#ff5a5f 70.5%,transparent 71%);opacity:.8;pointer-events:none}
 main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:26px 16px 70px}
-.carte{display:block;width:100%;border-radius:22px;border:4px solid #f2c14e;box-shadow:0 14px 40px rgba(120,70,160,.4);background:#fff}
+.cartewrap{position:relative}#gl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:22px;pointer-events:none}.carte{display:block;width:100%;border-radius:22px;border:4px solid #f2c14e;box-shadow:0 14px 40px rgba(120,70,160,.4);background:#fff}
 h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 .quand{font-size:19px;margin:0 0 6px}
 .titre-cr{font:700 clamp(18px,3vw,26px) Cinzel,serif;color:#fff;text-shadow:0 2px 6px #5a2d9c,0 0 2px #5a2d9c;margin:22px 0 8px}
@@ -31,7 +31,7 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 </style></head><body>
 <div class="soleil"></div><div class="arc"></div>
 <main>
-<img class="carte" id="img" alt="Live en direct avec Diwéra et Cécile" src="miniature.jpg">
+<div class="cartewrap"><img class="carte" id="img" alt="Live en direct avec Diwéra et Cécile" src="miniature.jpg"><canvas id="gl"></canvas></div>
 <h1 id="titre">Comment vivre Noël autrement</h1>
 <p class="quand" id="quand"></p>
 <div class="titre-cr" id="tcr">Le live commence dans</div>
@@ -57,4 +57,18 @@ fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
     document.getElementById('j').textContent=Math.floor(r/86400);document.getElementById('h').textContent=z(Math.floor(r%86400/3600));document.getElementById('m').textContent=z(Math.floor(r%3600/60));document.getElementById('s').textContent=z(r%60);};
   tick();setInterval(tick,1000);
 });
+
+// éclats fins (blancs et or) par-dessus la photo, jamais sur les visages
+(function(){const cv=document.getElementById('gl'),c=cv.getContext('2d');
+ const ZONES=[[0.07,0.14,0.29,0.62],[0.32,0.13,0.54,0.60]];
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const P=[];while(P.length<120){const x=rnd(),y=rnd();if(ZONES.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]))continue;P.push({x,y,r:.7+rnd()*2.4,v:.7+rnd()*2.2,p:rnd()*6.28,c:['255,255,255','255,246,190','255,214,90'][Math.floor(rnd()*3)],g:rnd()<.3});}
+ function taille(){const d=window.devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+ addEventListener('resize',taille);document.getElementById('img').addEventListener('load',taille);taille();
+ function dessin(t){const W=cv.width,H=cv.height,k=W/1100;c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+  for(const q of P){const a=Math.pow(Math.max(0,Math.sin(t/650*q.v+q.p)),3);if(a<.04)continue;const x=q.x*W,y=q.y*H,r=q.r*k*1.6;
+   const g=c.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,`rgba(${q.c},${a})`);g.addColorStop(.25,`rgba(${q.c},${a*.55})`);g.addColorStop(1,`rgba(${q.c},0)`);c.fillStyle=g;c.fillRect(x-r*4,y-r*4,r*8,r*8);
+   if(q.g&&a>.5){c.strokeStyle=`rgba(${q.c},${a*.9})`;c.lineWidth=Math.max(1,k*1.1);const L=r*(5+4*a);c.beginPath();c.moveTo(x-L,y);c.lineTo(x+L,y);c.moveTo(x,y-L);c.lineTo(x,y+L);c.stroke();}}
+  requestAnimationFrame(dessin)}
+ requestAnimationFrame(dessin)})();
 </script></body></html>

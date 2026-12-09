@@ -25,7 +25,7 @@ h1{font-size:25px;color:#200174;margin:6px 0}
 for(let i=0;i<22;i++){const e=document.createElement('span');e.className='etoile';e.textContent='✦';e.style.cssText=`left:${i%2?Math.random()*6:92+Math.random()*6}%;top:${Math.random()*96}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(e);}
 const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
 const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cle=hote||q.get('k'), etat=document.getElementById('etat');
-const appeler=a=>fetch(APPLI+'?salle='+a+'&c='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
+const appeler=a=>fetch(APPLI+'?salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
 const bouton=(texte,lien)=>{const a=document.createElement('a');a.className='bouton';a.textContent=texte;if(lien)a.href=lien;else a.href='#';a.style.marginBottom='10px';return a;};
 let vu=null;
 function montrer(o){

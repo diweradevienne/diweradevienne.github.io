@@ -43,7 +43,6 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 const COL=['#ffffff'];
 for(let i=0;i<80;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${16+Math.random()*34}px;color:#ffffff;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
 fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{ // (pour un atelier : la copie de cette page dans son dossier lit « atelier.json »)
-  if((P.decor||new URLSearchParams(location.search).get('decor'))==='sapin'){const sc=document.createElement('script');sc.src='sapin.js';sc.onload=()=>window.__sapin();document.head.appendChild(sc);}
   if(P.zones)window.__setZones(P.zones); const MOT=P.mot||'live', LE=MOT==='atelier'?"L'atelier":'Le live';
   document.getElementById('titre').textContent=P.titre; document.getElementById('quand').textContent=P.sous_titre+' · '+P.quand;
   document.getElementById('img').src=P.image; document.getElementById('btnLive').href=P.lien_live; if(P.bouton_texte)document.getElementById('btnLive').textContent=P.bouton_texte; document.getElementById('tcr').textContent=LE+' commence dans';

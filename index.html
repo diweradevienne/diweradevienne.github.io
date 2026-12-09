@@ -72,11 +72,6 @@ a{color:inherit}
 .liens a{text-decoration:none;color:var(--doux)}
 .liens a:hover{color:var(--encre)}
 @media (max-width:640px){.liens{display:none}}
-.mes-ateliers{margin:6px auto 18px;max-width:980px;text-align:center}
-.liste-ateliers{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
-.carte-atelier{display:flex;align-items:center;gap:14px;text-align:left;background:rgba(255,255,255,.1);border:1px solid var(--or);border-radius:18px;padding:10px 16px 10px 10px;color:var(--encre);cursor:pointer;font:inherit;max-width:520px}
-.carte-atelier img{width:96px;height:64px;object-fit:cover;border-radius:12px}
-.carte-atelier b{display:block;font-size:17px}.carte-atelier small{color:var(--or);font-size:14px;letter-spacing:.04em}
 .lien-ateliers{color:var(--or)!important;font-weight:600}
 .espace-tel{display:none;font-size:14px;letter-spacing:.04em;text-decoration:none;color:#200174;background:rgba(255,255,255,.85);border-radius:99px;padding:6px 16px}
 @media (max-width:640px){.espace-tel{display:inline-block}}
@@ -367,13 +362,9 @@ body{font-weight:400}
   <div class="page">
     <div class="barre">
       <a class="marque script" style="font-size:clamp(26px,3.4vw,34px)" href="#">L'Atelier fait d'Étoiles</a>
-      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#abus">Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#mes-ateliers" class="lien-ateliers">✨ Mes ateliers</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
-      <a class="espace-tel" href="#mes-ateliers">🌟 Mes ateliers</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
+      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#abus">Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
+      <a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
     </div>
-    <section id="mes-ateliers" class="mes-ateliers" hidden>
-      <div class="sur-titre">Mes ateliers en direct</div>
-      <div class="liste-ateliers" id="listeAteliers"></div>
-    </section>
     <div class="ouverture-grille">
       <div>
         <div class="sur-titre">Bien-être · Lumière · Souveraineté</div>
@@ -725,11 +716,6 @@ const VEDETTE = SOINS.find(s => s.vedette);
 $("#arche").innerHTML = `<img src="${image(VEDETTE.img, 1000)}" alt="${VEDETTE.titre}">`;
 $("#prixIntegrale").textContent = VEDETTE.promo ? VEDETTE.promo + " : " + euros(VEDETTE.prix) + " au lieu de " + euros(VEDETTE.prixAvant) : euros(VEDETTE.prix);
 
-// encart « Mes ateliers » tout en haut : un atelier ajouté au catalogue (atelier:true) y apparaît tout seul
-(function(){ const A = SOINS.filter(s => s.atelier); if (!A.length) return;
-  $("#listeAteliers").innerHTML = A.map(s => `<button type="button" class="carte-atelier" data-voir="${s.id}"><img src="${image(s.img, 300)}" alt=""><span><b>${s.titre}</b><small>${euros(s.prix)} · Voir l'atelier et m'inscrire</small></span></button>`).join("");
-  $("#mes-ateliers").hidden = false; })();
-
 // filtres
 const PROGRAMMES = SOINS.filter(s => !s.vedette && s.cat === "Programmes");
 const AUTRES = SOINS.filter(s => !s.vedette && s.cat !== "Programmes");
@@ -737,6 +723,11 @@ const ABUS_PROG = ["pack1", "programme2", "programme"];
 const ABUS = ["ame-abus", "salie", "humiliation", "injustice", "intrusion", "trahison", "devalorisation", "confiance", "integrite", "illegitimite", "cristal"];
 const familles = ["Tous", ...new Set(AUTRES.map(s => s.cat))];
 let filtre = "Tous";
+// « Mes ateliers » (menu du haut) : un clic affiche directement la famille « Ateliers » (tous les ateliers, présents et à venir)
+document.querySelectorAll("[data-ateliers]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); const b = document.querySelector('#filtres button[data-f="Ateliers"]'); if (b) b.click();
+  document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" });
+}));
 $("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}">${f}</button>`).join("");
 $("#filtres").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f;

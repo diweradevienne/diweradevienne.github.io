@@ -24,14 +24,17 @@ h1{font-size:25px;color:#200174;margin:6px 0}
 <script>
 for(let i=0;i<22;i++){const e=document.createElement('span');e.className='etoile';e.textContent='✦';e.style.cssText=`left:${i%2?Math.random()*6:92+Math.random()*6}%;top:${Math.random()*96}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(e);}
 const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
-const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cle=hote||q.get('k'), etat=document.getElementById('etat');
+const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cec=q.get('c'), cle=hote||cec||q.get('k'), etat=document.getElementById('etat');
 const appeler=a=>fetch(APPLI+'?salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
 const bouton=(texte,lien)=>{const a=document.createElement('a');a.className='bouton';a.textContent=texte;if(lien)a.href=lien;else a.href='#';a.style.marginBottom='10px';return a;};
 let vu=null;
 function montrer(o){
   const signe=JSON.stringify(o); if(signe===vu)return; vu=signe;
   etat.className=''; etat.innerHTML='';
-  if(hote){
+  if(cec){
+    const p=document.createElement('div');p.className='carte';p.innerHTML='<b>Bonjour Cécile</b><br>Entre <b>après Diwéra</b>, puis allume ta caméra.<br>Sans micro et sans son, c’est normal : pas d’écho.';
+    const e=bouton('▶ J’entre dans la salle',o.lien); e.target='_blank'; etat.append(p,e);
+  } else if(hote){
     const un=bouton('① J’entre dans ma salle',o.lien); un.target='_blank';
     const deux=bouton(o.ouvert?'✅ Tout le monde peut entrer':'② Je fais entrer tout le monde');
     deux.onclick=e=>{e.preventDefault();deux.textContent='Un instant…';vu=null;appeler('ouvrir').then(montrer);};

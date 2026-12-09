@@ -25,8 +25,8 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 .btn{display:inline-block;margin:6px;padding:15px 30px;border-radius:99px;font:500 19px Jost,sans-serif;text-decoration:none;color:#3a1d6e;background:linear-gradient(135deg,#f6c95c,#fb68ff);box-shadow:0 6px 18px rgba(120,70,160,.35)}
 .btn.clair{background:#fff;border:2px solid #f2c14e}
 .atelier{margin:26px auto 0;max-width:640px;background:rgba(255,255,255,.88);border-radius:18px;padding:14px 18px;font-size:17px}
-.etoile{z-index:0;position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 12px #fff,0 0 24px #fff;animation:scint 2.4s ease-in-out infinite}
-@keyframes scint{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.etoile{z-index:0;position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 4px #fff,0 0 12px #fff,0 0 26px #fff,0 0 3px #4f9bea,0 1px 2px rgba(60,120,210,.8);animation:scint 2.4s ease-in-out infinite}
+@keyframes scint{0%,100%{opacity:.2;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
 @keyframes pulse{50%{transform:scale(1.08)}}
 </style></head><body>
 <div class="soleil"></div><div class="arc"></div>
@@ -41,7 +41,7 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 </main>
 <script>
 const COL=['#ffffff'];
-for(let i=0;i<46;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${10+Math.random()*26}px;color:#ffffff;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
+for(let i=0;i<80;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${16+Math.random()*34}px;color:#ffffff;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
 fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
   document.getElementById('titre').textContent=P.titre; document.getElementById('quand').textContent=P.sous_titre+' · '+P.quand;
   document.getElementById('img').src=P.image; document.getElementById('btnLive').href=P.lien_live;

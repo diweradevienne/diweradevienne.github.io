@@ -25,7 +25,7 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 .btn{display:inline-block;margin:6px;padding:15px 30px;border-radius:99px;font:500 19px Jost,sans-serif;text-decoration:none;color:#3a1d6e;background:linear-gradient(135deg,#f6c95c,#fb68ff);box-shadow:0 6px 18px rgba(120,70,160,.35)}
 .btn.clair{background:#fff;border:2px solid #f2c14e}
 .atelier{margin:26px auto 0;max-width:640px;background:rgba(255,255,255,.88);border-radius:18px;padding:14px 18px;font-size:17px}
-.etoile{z-index:0;position:fixed;pointer-events:none;color:#ffe27a;text-shadow:0 0 10px currentColor;animation:scint 2.4s ease-in-out infinite}
+.etoile{z-index:0;position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 12px #fff,0 0 24px #fff;animation:scint 2.4s ease-in-out infinite}
 @keyframes scint{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes pulse{50%{transform:scale(1.08)}}
 </style></head><body>
@@ -36,12 +36,12 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 <p class="quand" id="quand"></p>
 <div class="titre-cr" id="tcr">Le live commence dans</div>
 <div class="cr" id="cr"><div><b id="j">–</b><span>jours</span></div><div><b id="h">–</b><span>heures</span></div><div><b id="m">–</b><span>minutes</span></div><div><b id="s">–</b><span>secondes</span></div></div>
-<p><a class="btn" id="btnLive" href="#">▶ Voir le live sur YouTube</a><a class="btn clair" id="btnRappel" href="#">📅 Ajouter à mon agenda</a></p>
+<p><a class="btn" id="btnLive" href="#">▶ Voir le live sur YouTube</a><a class="btn clair" id="btnRappel" href="#">📅 Ajouter à mon agenda (Google)</a><a class="btn clair" id="btnIcs" href="#" download="live-diwera.ics">📅 Autre agenda (iPhone, Outlook…)</a></p>
 <div class="atelier" id="atelier"></div>
 </main>
 <script>
-const COL=['#ffffff','#ffe27a','#ffb3d9','#9fd8ff','#c8b3ff','#b6f2c2'];
-for(let i=0;i<46;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${10+Math.random()*26}px;color:${COL[i%6]};animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
+const COL=['#ffffff'];
+for(let i=0;i<46;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${10+Math.random()*26}px;color:#ffffff;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
 fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
   document.getElementById('titre').textContent=P.titre; document.getElementById('quand').textContent=P.sous_titre+' · '+P.quand;
   document.getElementById('img').src=P.image; document.getElementById('btnLive').href=P.lien_live;
@@ -50,6 +50,8 @@ fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
   const cible=new Date(P.date_iso).getTime();
   const d=new Date(cible), z=n=>String(n).padStart(2,'0'), f=x=>x.getUTCFullYear()+z(x.getUTCMonth()+1)+z(x.getUTCDate())+'T'+z(x.getUTCHours())+z(x.getUTCMinutes())+'00Z';
   document.getElementById('btnRappel').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(P.titre)+'&dates='+f(d)+'/'+f(new Date(cible+90*60000))+'&details='+encodeURIComponent('Live : '+P.lien_live);
+  const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Diwera//Live//FR\r\nBEGIN:VEVENT\r\nUID:live-'+cible+'@diweradevienne.github.io\r\nDTSTAMP:'+f(new Date())+'\r\nDTSTART:'+f(d)+'\r\nDTEND:'+f(new Date(cible+90*60000))+'\r\nSUMMARY:'+P.titre+'\r\nDESCRIPTION:Live : '+P.lien_live+'\r\nURL:'+P.lien_live+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Le live commence dans 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  document.getElementById('btnIcs').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
   const tick=()=>{let r=Math.floor((cible-Date.now())/1000);
     if(r<=0){document.getElementById('tcr').textContent=r>-5400?'🔴 Le live est en cours !':'Le live est terminé — le replay est sur YouTube';document.getElementById('cr').style.display='none';document.getElementById('btnLive').textContent=r>-5400?'▶ Rejoindre le live maintenant':'▶ Voir le replay';return;}
     document.getElementById('j').textContent=Math.floor(r/86400);document.getElementById('h').textContent=z(Math.floor(r%86400/3600));document.getElementById('m').textContent=z(Math.floor(r%3600/60));document.getElementById('s').textContent=z(r%60);};

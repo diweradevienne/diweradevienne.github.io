@@ -547,7 +547,7 @@ const SOINS = [
     accroche:"Dissoudre les emprises énergétiques pour retrouver votre plein libre arbitre.",
     pourVous:["Vous sentez votre liberté comme freinée","Des liens lourds ou des habitudes d'auto-sabotage persistent"] },
   /*ATELIERS-ICI*/
-  { id:"atelier-noel", cat:"Ateliers", cache:true, atelier:true, avec:"Diwéra et Cécile", titre:"Atelier Noël autrement : libération et transformation intérieure", prix:15,
+  { id:"atelier-noel", cat:"Ateliers", atelier:true, avec:"Diwéra et Cécile", titre:"Atelier Noël autrement : libération et transformation intérieure", prix:15,
     img:"seances/atelier-noel-autrement.jpg",
     accroche:"En direct avec Diwéra et Cécile, mercredi 16 décembre à 20h30 : un atelier d'1 à 2 heures pour vivre Noël en liberté, sans faire semblant. 25 places.",
     pourVous:["Vous ressentez de la pression ou de la culpabilité à l'approche des fêtes","Vous souhaitez vous respecter et retrouver votre liberté intérieure"] },
@@ -708,7 +708,7 @@ $("#prixIntegrale").textContent = VEDETTE.promo ? VEDETTE.promo + " : " + euros(
 
 // filtres
 const PROGRAMMES = SOINS.filter(s => !s.vedette && s.cat === "Programmes");
-const AUTRES = SOINS.filter(s => !s.vedette && s.cat !== "Programmes" && !s.cache);   // cache:true = atelier pas encore annoncé (accessible seulement par son lien)
+const AUTRES = SOINS.filter(s => !s.vedette && s.cat !== "Programmes");
 const ABUS_PROG = ["pack1", "programme2", "programme"];
 const ABUS = ["ame-abus", "salie", "humiliation", "injustice", "intrusion", "trahison", "devalorisation", "confiance", "integrite", "illegitimite", "cristal"];
 const familles = ["Tous", ...new Set(AUTRES.map(s => s.cat))];

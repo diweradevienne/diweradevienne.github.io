@@ -652,7 +652,7 @@ const SOINS = [
 /* PROMOTIONS AUTOMATIQUES (09/12/2026) : le prix barré et le prix réduit s'affichent tout seuls entre « du » et « au » (dates incluses) ;
    après la date, le prix normal revient sans rien faire. Pour changer : modifier remise, du, au ou texte. */
 const PROMOS_AUTO = [
-  { seances: ["integrale"], remise: 20, du: "2026-12-09", au: "2027-01-02", texte: "−20 % pour les fêtes de Noël" }
+  { seances: ["integrale"], remise: 20, du: "2026-12-09", au: "2027-01-15", texte: "−20 % pour les fêtes de Noël" }
 ];
 (function(){ const d = new Date(), j = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   PROMOS_AUTO.forEach(p => { if (j < p.du || j > p.au) return; SOINS.forEach(s => { if (p.seances !== "toutes" && !p.seances.includes(s.id)) return;

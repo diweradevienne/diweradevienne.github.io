@@ -42,9 +42,11 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 <script>
 const COL=['#ffffff'];
 for(let i=0;i<80;i++){const e=document.createElement('div');e.className='etoile';e.textContent='✦';e.style.cssText+=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${16+Math.random()*34}px;color:#ffffff;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*2.4}s`;document.body.appendChild(e);}
-fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
+fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{ // (pour un atelier : la copie de cette page dans son dossier lit « atelier.json »)
+  if((P.decor||new URLSearchParams(location.search).get('decor'))==='sapin'){const sc=document.createElement('script');sc.src='sapin.js';sc.onload=()=>window.__sapin();document.head.appendChild(sc);}
+  if(P.zones)window.__setZones(P.zones); const MOT=P.mot||'live', LE=MOT==='atelier'?"L'atelier":'Le live';
   document.getElementById('titre').textContent=P.titre; document.getElementById('quand').textContent=P.sous_titre+' · '+P.quand;
-  document.getElementById('img').src=P.image; document.getElementById('btnLive').href=P.lien_live;
+  document.getElementById('img').src=P.image; document.getElementById('btnLive').href=P.lien_live; if(P.bouton_texte)document.getElementById('btnLive').textContent=P.bouton_texte; document.getElementById('tcr').textContent=LE+' commence dans';
   document.title=P.titre+' — compte à rebours';
   const at=document.getElementById('atelier'); at.innerHTML=P.lien_atelier?`✨ ${P.texte_atelier}<br><a class="btn" href="${P.lien_atelier}">Je découvre l'atelier</a>`:''; if(!P.lien_atelier) at.remove();
   const cible=new Date(P.date_iso).getTime();
@@ -53,16 +55,16 @@ fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{
   const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Diwera//Live//FR\r\nBEGIN:VEVENT\r\nUID:live-'+cible+'@diweradevienne.github.io\r\nDTSTAMP:'+f(new Date())+'\r\nDTSTART:'+f(d)+'\r\nDTEND:'+f(new Date(cible+90*60000))+'\r\nSUMMARY:'+P.titre+'\r\nDESCRIPTION:Live : '+P.lien_live+'\r\nURL:'+P.lien_live+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Le live commence dans 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
   document.getElementById('btnIcs').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
   const tick=()=>{let r=Math.floor((cible-Date.now())/1000);
-    if(r<=0){document.getElementById('tcr').textContent=r>-5400?'🔴 Le live est en cours !':'Le live est terminé — le replay est sur YouTube';document.getElementById('cr').style.display='none';document.getElementById('btnLive').textContent=r>-5400?'▶ Rejoindre le live maintenant':'▶ Voir le replay';return;}
+    if(r<=0){document.getElementById('tcr').textContent=r>-5400?'🔴 '+LE+' est en cours !':LE+(MOT==='atelier'?' est terminé':' est terminé — le replay est sur YouTube');document.getElementById('cr').style.display='none';if(MOT!=='atelier')document.getElementById('btnLive').textContent=r>-5400?'▶ Rejoindre le live maintenant':'▶ Voir le replay';return;}
     document.getElementById('j').textContent=Math.floor(r/86400);document.getElementById('h').textContent=z(Math.floor(r%86400/3600));document.getElementById('m').textContent=z(Math.floor(r%3600/60));document.getElementById('s').textContent=z(r%60);};
   tick();setInterval(tick,1000);
 });
 
 // éclats fins (blancs et or) par-dessus la photo, jamais sur les visages
 (function(){const cv=document.getElementById('gl'),c=cv.getContext('2d');
- const ZONES=[[0.07,0.14,0.29,0.62],[0.32,0.13,0.54,0.60]];
+ let ZONES=[[0.07,0.14,0.29,0.62],[0.32,0.13,0.54,0.60]];window.__setZones=z=>{ZONES=z;P.length=0;rempli()};
  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
- const P=[];while(P.length<120){const x=rnd(),y=rnd();if(ZONES.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]))continue;P.push({x,y,r:.7+rnd()*2.4,v:.7+rnd()*2.2,p:rnd()*6.28,c:['255,255,255','255,246,190','255,214,90'][Math.floor(rnd()*3)],g:rnd()<.3});}
+ const P=[];function rempli(){seed=7;while(P.length<120){const x=rnd(),y=rnd();if(ZONES.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]))continue;P.push({x,y,r:.7+rnd()*2.4,v:.7+rnd()*2.2,p:rnd()*6.28,c:['255,255,255','255,246,190','255,214,90'][Math.floor(rnd()*3)],g:rnd()<.3});}}rempli();
  function taille(){const d=window.devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
  addEventListener('resize',taille);document.getElementById('img').addEventListener('load',taille);taille();
  function dessin(t){const W=cv.width,H=cv.height,k=W/1100;c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';

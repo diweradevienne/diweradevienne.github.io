@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mon atelier — bienvenue</title>
+<style>
+body{margin:0;min-height:100vh;font:18px/1.55 Georgia,serif;color:#2a1a4a;text-align:center;background:radial-gradient(circle at 85% 0,#fff0ad 0,transparent 40%),linear-gradient(180deg,#d9ecff,#fdfaff 55%,#fff1f8)}
+main{max-width:440px;margin:0 auto;padding:12px 16px 30px;position:relative;z-index:1}
+.arc{height:6px;border-radius:6px;background:linear-gradient(90deg,#f39bb0,#f3b86f,#e6c337,#8fcf9f,#7fb3ea,#b48ae6)}
+img{width:100%;border-radius:20px;margin:12px 0;box-shadow:0 6px 24px rgba(120,80,170,.28)}
+h1{font-size:25px;color:#200174;margin:6px 0}
+.carte{background:#fff;border:2px solid #eadffa;border-radius:18px;padding:14px 16px;margin:12px 0}
+.bouton{display:block;width:100%;box-sizing:border-box;border:0;border-radius:40px;padding:17px;font:bold 20px Georgia,serif;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(60,20,110,.5);background:linear-gradient(90deg,#f39bb0,#f3b86f,#8fcf9f,#7fb3ea,#b48ae6)}
+.attente{background:#f3ecff;color:#4a2f86;text-shadow:none}
+.etoile{position:fixed;color:#fff;text-shadow:0 0 8px #e6c337;animation:scintille 3s infinite;pointer-events:none}
+@keyframes scintille{50%{opacity:.2;transform:scale(.7)}}
+</style>
+<main>
+<div class="arc"></div>
+<h1>✦ Bienvenue chez nous ✦</h1>
+<img src="photo.jpg" alt="Notre atelier">
+<div id="etat" class="bouton attente">🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span></div>
+<div class="carte"><b>Pendant ce temps, installez-vous</b><br>Un endroit calme, un stylo, du papier,<br>un verre d'eau et votre petit objet.</div>
+<div class="carte"><b>Micro et caméra : c'est vous qui choisissez.</b><br>Ils sont éteints à votre arrivée. Vous pouvez rester invisible et simplement écouter, ou les allumer avec les deux boutons.</div>
+<p>Lumineusement,<br><b>Diwéra &amp; Cécile</b></p>
+</main>
+<script>
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='etoile';e.textContent='✦';e.style.cssText=`left:${i%2?Math.random()*6:92+Math.random()*6}%;top:${Math.random()*96}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(e);}
+const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
+const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cle=hote||q.get('k'), etat=document.getElementById('etat');
+const appeler=a=>fetch(APPLI+'?salle='+a+'&c='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
+const bouton=(texte,lien)=>{const a=document.createElement('a');a.className='bouton';a.textContent=texte;if(lien)a.href=lien;else a.href='#';a.style.marginBottom='10px';return a;};
+let vu=null;
+function montrer(o){
+  const signe=JSON.stringify(o); if(signe===vu)return; vu=signe;
+  etat.className=''; etat.innerHTML='';
+  if(hote){
+    const un=bouton('① J’entre dans ma salle',o.lien); un.target='_blank';
+    const deux=bouton(o.ouvert?'✅ Tout le monde peut entrer':'② Je fais entrer tout le monde');
+    deux.onclick=e=>{e.preventDefault();deux.textContent='Un instant…';vu=null;appeler('ouvrir').then(montrer);};
+    etat.append(un,deux);
+    if(o.ouvert){const f=document.createElement('button');f.textContent='Refermer la salle';f.onclick=()=>{vu=null;appeler('fermer').then(montrer);};etat.append(f);}
+  } else if(o.ouvert){ etat.append(bouton('▶ Entrer dans l’atelier',o.lien)); }
+  else { etat.className='bouton attente'; etat.innerHTML='🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span>'; }
+}
+function suivre(){appeler('etat').then(o=>{if(o.ok)montrer(o);else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}}).catch(()=>{});}
+if(cle){suivre();setInterval(suivre,20000);}else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}
+addEventListener('hashchange',()=>location.reload());
+</script></html>

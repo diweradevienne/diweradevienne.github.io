@@ -505,6 +505,18 @@ body{font-weight:400}
   <small>Ils complètent un avis ou un traitement médical : votre médecin reste votre premier allié.</small>
 </section>
 
+<!-- 14/12/2026 (Diwéra) : petit bouton rond pour remonter tout en haut, visible seulement quand on est descendu -->
+<button id="enHaut" type="button" aria-label="Revenir en haut de la page" title="Revenir en haut" hidden>↑</button>
+<script>
+(() => { const b = document.getElementById("enHaut");
+  addEventListener("scroll", () => { b.hidden = scrollY < innerHeight * 1.5; }, { passive: true });
+  b.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" })); })();
+</script>
+<style>
+#enHaut{position:fixed;left:16px;bottom:18px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,201,92,.55);
+  background:rgba(40,14,120,.82);color:#f6c95c;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+#enHaut:hover{background:rgba(60,24,150,.95)}
+</style>
 <div class="panier-bouton"><button id="ouvrirPanier" aria-label="Ouvrir mon panier">Mon panier <span class="nb" id="nbPanier">0</span></button></div>
 <dialog id="dlg"><div class="dlg" id="contenuDlg"></div></dialog>
 

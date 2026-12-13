@@ -228,6 +228,8 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .vedette h3{font-size:clamp(36px,4.4vw,54px);margin:12px 0 16px}
 .vedette p{color:var(--doux);margin:0 0 20px}
 .vedette .bas{border-top:1px solid var(--trait)}
+.compte-integrale{color:var(--or)!important;font-size:17px;margin:-6px 0 10px!important}.compte-integrale b{color:#fff}
+.noms-integrale{font-size:13px!important;line-height:1.55;margin:0 0 18px!important;opacity:.85}
 @media (max-width:860px){.vedette{grid-template-columns:1fr;gap:20px}.vedette .texte{padding:0 6px 6px}}
 
 /* Trouver mon soin */
@@ -729,6 +731,15 @@ $("#lienSite").href = REGLAGES.site;
 $("#contactPied").href = "mailto:" + REGLAGES.email; $("#contactPied").textContent = REGLAGES.email;
 
 const VEDETTE = SOINS.find(s => s.vedette);
+// 14/12/2026 : l'Intégrale = toutes les séances vidéo à l'unité (pas les programmes, ateliers, enseignements, stages, constellations)
+const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !FAMILLES_DATEES.includes(x.cat));
+const fmtEuro = n => n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
+function detailIntegrale(v) {
+  const L = SEANCES_INTEGRALE(), n = L.length, parSeance = Math.round(v.prix / n * 100) / 100;
+  const remise = v.prixAvant ? Math.round((1 - v.prix / v.prixAvant) * 100) : 0;
+  return `<p class="compte-integrale"><b>${n} séances réunies</b> · ${remise ? `avec la remise de −${remise} %, ` : ""}chaque séance vous revient à <b>${fmtEuro(parSeance)}</b></p>
+    <p class="noms-integrale">${L.map(x => x.titre.replace(/^Séance (de |d')/, "")).join(" · ")}</p>`;
+}
 $("#arche").innerHTML = `<img src="${image(VEDETTE.img, 1000)}" alt="${VEDETTE.titre}">`;
 $("#prixIntegrale").textContent = VEDETTE.promo ? VEDETTE.promo + " : " + euros(VEDETTE.prix) + " au lieu de " + euros(VEDETTE.prixAvant) : euros(VEDETTE.prix);
 
@@ -875,15 +886,15 @@ function afficher(){
   $("#grilleProgrammes").innerHTML = PROGRAMMES.map(carteSoin).join("");
   $("#vedette").innerHTML = `<article class="vedette soin">
       <div class="image" data-voir="${v.id}"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
-      <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${pourVous(v)}
+      <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}${pourVous(v)}
         <div class="bas"><span class="prix">${prixHTML(v)}</span>${bouton(v)}</div></div></article>`;
   const liste = AUTRES.filter(s => (filtre === "Tous" || s.cat === filtre) &&
     (!recherche || sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ")).includes(recherche)));
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
-  // 13/12/2026 : dans « Constellations familiales », on ne montre qu'elles (séances de groupe), sans les autres familles
-  const seul = filtre === "Constellations familiales";
+  // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles
+  const seul = FAMILLES_DATEES.includes(filtre);
   $("#filtres").hidden = seul; $(".recherche").hidden = seul; $("#retourTous").hidden = !seul; $("#programmes").hidden = seul;
-  $("#surTitreListe").textContent = seul ? "Séances de groupe" : "Les séances à l'unité";
+  $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";
   $("#rien").hidden = liste.length > 0;
   $("#rien").textContent = FAMILLES_DATEES.includes(filtre) && !recherche
     ? (filtre === "Constellations familiales" ? "Les prochaines " : "Les prochains ") + filtre.toLowerCase() + " arrivent bientôt ✨ Revenez très vite, ou écrivez-moi pour être prévenu(e) : je vous réponds avec plaisir."
@@ -1033,7 +1044,7 @@ dlg.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === 
 // Tarif proche (33 €) : la boutique vérifie toute seule, avant le paiement, que la personne a déjà reçu la séance
 // (même adresse e-mail, plein tarif, code promo ou pack) ou qu'elle la prend pour elle dans cette commande.
 const contenuDe = id => { if (id.endsWith("@proche")) return []; const s = soinPar(id);
-  return s.contenu || (s.id === "integrale" ? SOINS.filter(x => x.cat !== "Programmes").map(x => x.id) : []); };
+  return s.contenu || (s.id === "integrale" ? SEANCES_INTEGRALE().map(x => x.id) : []); };
 const mailProche = titres => { const nom = ($("#prenom") || {}).value || "", mail = ($("#mail") || {}).value || "";
   return "mailto:" + REGLAGES.email + "?subject=" + encodeURIComponent("Tarif proche 33 € : " + titres.replace(/[«»]/g, "").trim()) +
     "&body=" + encodeURIComponent("Bonjour Diwéra,\n\nJ'ai déjà acheté " + titres + " et je souhaite l'offrir à un proche au tarif de " + PRIX_PROCHE + " €.\n\n" +

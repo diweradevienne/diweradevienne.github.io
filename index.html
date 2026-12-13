@@ -738,8 +738,13 @@ const VEDETTE = SOINS.find(s => s.vedette);
 // 14/12/2026 : l'Intégrale = toutes les séances vidéo à l'unité (pas les programmes, ateliers, enseignements, stages, constellations)
 const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !FAMILLES_DATEES.includes(x.cat));
 const fmtEuro = n => n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
+// 14/12/2026 (Diwéra) : séances déjà comptées dans l'Intégrale mais pas encore en vente seule (vidéo en préparation).
+// Quand la vraie séance est ajoutée à la boutique (titre qui contient ce nom), elle n'est plus comptée deux fois.
+const INTEGRALE_EN_PLUS = ["Séance de libération du karma amoureux"];
 function detailIntegrale(v) {
-  const L = SEANCES_INTEGRALE(), n = L.length, parSeance = Math.round(v.prix / n * 100) / 100;
+  const vraies = SEANCES_INTEGRALE();
+  const L = vraies.concat(INTEGRALE_EN_PLUS.filter(t => !vraies.some(x => sansAccent(x.titre).includes(sansAccent(t.replace(/^Séance de libération (du |de la |des )?/, "")))))
+    .map(t => ({ titre: t }))), n = L.length, parSeance = Math.round(v.prix / n * 100) / 100;
   const remise = v.prixAvant ? Math.round((1 - v.prix / v.prixAvant) * 100) : 0;
   return `<p class="compte-integrale"><b>${n} séances réunies</b> · ${remise ? `avec la remise de −${remise} %, ` : ""}chaque séance vous revient à <b>${fmtEuro(parSeance)}</b></p>
     <p class="noms-integrale">${L.map(x => x.titre.replace(/^Séance (de |d')/, "")).join(" · ")}</p>`;

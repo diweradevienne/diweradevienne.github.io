@@ -168,7 +168,9 @@ header,main,section,footer,.page{position:relative;z-index:1}
 .section{padding:84px 0 40px}
 /* marge sur les côtés, pour que le début des lettres ne soit jamais coupé (13/12) */
 .section{padding-left:16px;padding-right:16px}
-@media (max-width:640px){.page{padding-left:20px;padding-right:20px}}
+@media (max-width:640px){.page{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
+/* sur iPhone, l'arc-en-ciel dépassait à droite et la page glissait de côté : on l'empêche (13/12) */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .entete-section{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
 .entete-section h2{font-size:clamp(38px,5vw,58px);margin-top:10px}
 nav.filtres{display:flex;gap:6px;flex-wrap:wrap}

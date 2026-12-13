@@ -180,12 +180,12 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .soin > :not(.image){padding-left:6px;padding-right:6px}
 .soin .image{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--fond2);margin-bottom:18px}
 /* flocons ronds qui scintillent + éclats d'étoiles or autour des visages (bords et haut de la photo de l'atelier, jamais sur les visages) */
-.soin .image:has(img[src^="seances/atelier-"])::before,.soin .image:has(img[src^="seances/atelier-"])::after,.pf::before,.pf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #f6c95c);animation:scintAt 2.6s ease-in-out infinite}
-.soin .image:has(img[src^="seances/atelier-"])::before,.pf::before{background:radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 12px) 5% 10%/24px 24px no-repeat,radial-gradient(circle,#fff 0 10px,rgba(255,255,255,.55) 11px,transparent 14px) 95% 17%/28px 28px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 3% 42%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 97% 48%/26px 26px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 50% 3%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 6% 80%/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 11% 30%/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 90% 6%/20px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 92% 66%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 16% 93%/18px 18px no-repeat}
-.soin .image:has(img[src^="seances/atelier-"])::after,.pf::after{animation-delay:1.3s;background:radial-gradient(circle,#fff 0 10px,rgba(255,255,255,.55) 11px,transparent 14px) 92% 5%/28px 28px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 3% 26%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 97% 33%/26px 26px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 5% 62%/22px 22px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 94% 84%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 28% 2%/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 4% 15%/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 96% 42%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 72% 3%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 86% 92%/18px 18px no-repeat}
+.soin .image:has(img[src^="seances/atelier-"])::before,.soin .image:has(img[src^="seances/atelier-"])::after,.soin .image:has(img[src^="seances/enseignement-"])::before,.soin .image:has(img[src^="seances/enseignement-"])::after,.pf::before,.pf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #f6c95c);animation:scintAt 2.6s ease-in-out infinite}
+.soin .image:has(img[src^="seances/atelier-"])::before,.soin .image:has(img[src^="seances/enseignement-"])::before,.pf::before{background:radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 12px) 5% 10%/24px 24px no-repeat,radial-gradient(circle,#fff 0 10px,rgba(255,255,255,.55) 11px,transparent 14px) 95% 17%/28px 28px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 3% 42%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 97% 48%/26px 26px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 50% 3%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 6% 80%/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 11% 30%/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 90% 6%/20px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 92% 66%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 16% 93%/18px 18px no-repeat}
+.soin .image:has(img[src^="seances/atelier-"])::after,.soin .image:has(img[src^="seances/enseignement-"])::after,.pf::after{animation-delay:1.3s;background:radial-gradient(circle,#fff 0 10px,rgba(255,255,255,.55) 11px,transparent 14px) 92% 5%/28px 28px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 3% 26%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 97% 33%/26px 26px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 5% 62%/22px 22px no-repeat,radial-gradient(circle,#fff 0 8px,rgba(255,255,255,.55) 9px,transparent 11px) 94% 84%/22px 22px no-repeat,radial-gradient(circle,#fff 0 9px,rgba(255,255,255,.55) 10px,transparent 13px) 28% 2%/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 4% 15%/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 96% 42%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 72% 3%/16px 16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%23f6c95c'/%3E%3C/svg%3E") 86% 92%/18px 18px no-repeat}
 .pf{position:relative;margin-bottom:18px}.pf img{margin-bottom:0}
-.fiche .pf:has(img[src^="seances/atelier-"]){max-width:520px;margin:0 auto 18px}.fiche .pf:has(img[src^="seances/atelier-"]) img{aspect-ratio:941/1030}
-.soin .image:has(img[src^="seances/atelier-"]){aspect-ratio:941/1030}
+.fiche .pf:has(img[src^="seances/atelier-"]),.fiche .pf:has(img[src^="seances/enseignement-"]){max-width:520px;margin:0 auto 18px}.fiche .pf:has(img[src^="seances/atelier-"]) img,.fiche .pf:has(img[src^="seances/enseignement-"]) img{aspect-ratio:941/1030}
+.soin .image:has(img[src^="seances/atelier-"]),.soin .image:has(img[src^="seances/enseignement-"]){aspect-ratio:941/1030}
 @keyframes scintAt{0%,100%{opacity:.15;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
 .pf{position:relative;margin-bottom:18px}.pf img{margin-bottom:0}
 .soin .image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -371,8 +371,8 @@ body{font-weight:400}
   <div class="page">
     <div class="barre">
       <a class="marque script" style="font-size:clamp(26px,3.4vw,34px)" href="#">L'Atelier fait d'Étoiles</a>
-      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#abus">Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
-      <a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
+      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#abus">Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a href="#soins" class="lien-ateliers" data-enseignements>📖 Mes enseignements</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
+      <a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="#soins" data-enseignements>📖 Mes enseignements</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
     </div>
     <div class="ouverture-grille">
       <div>
@@ -515,7 +515,7 @@ body{font-weight:400}
              votre médecin reste votre premier allié.</p>
         </details>
         <details><summary>Données personnelles</summary>
-          <p>Votre prénom, votre nom et votre e-mail servent seulement à traiter votre commande et à vous envoyer votre séance ou le lien de votre atelier.
+          <p>Votre prénom, votre nom et votre e-mail servent seulement à traiter votre commande et à vous envoyer votre séance ou le lien de votre atelier ou de votre enseignement.
              Ils restent privés. Vous pouvez demander leur suppression à tout moment par e-mail.</p>
         </details>
       </div>
@@ -730,11 +730,12 @@ const PROGRAMMES = SOINS.filter(s => !s.vedette && s.cat === "Programmes");
 const AUTRES = SOINS.filter(s => !s.vedette && s.cat !== "Programmes");
 const ABUS_PROG = ["pack1", "programme2", "programme"];
 const ABUS = ["ame-abus", "salie", "humiliation", "injustice", "intrusion", "trahison", "devalorisation", "confiance", "integrite", "illegitimite", "cristal"];
-const familles = ["Tous", ...new Set(AUTRES.map(s => s.cat))];
+const familles = ["Tous", ...new Set([...AUTRES.map(s => s.cat), "Ateliers", "Enseignements"])];   // 13/12/2026 : « Enseignements » toujours là, même vide
 let filtre = "Tous";
 // « Mes ateliers » (menu du haut) : un clic affiche directement la famille « Ateliers » (tous les ateliers, présents et à venir)
-document.querySelectorAll("[data-ateliers]").forEach(a => a.addEventListener("click", e => {
-  e.preventDefault(); const b = document.querySelector('#filtres button[data-f="Ateliers"]'); if (b) b.click();
+// « Mes enseignements » : pareil, pour la famille « Enseignements » (13/12/2026)
+document.querySelectorAll("[data-ateliers],[data-enseignements]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); const b = document.querySelector('#filtres button[data-f="' + (a.hasAttribute("data-enseignements") ? "Enseignements" : "Ateliers") + '"]'); if (b) b.click();
   setTimeout(() => document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }));
 $("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}">${f}</button>`).join("");
@@ -783,8 +784,8 @@ function vueFiche(id){
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
-    <div class="pratique">${s.atelier ? "<b>Format</b><span>Atelier en direct, mercredi 16 décembre à 20h30 (1 à 2 heures)</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : ""}</span></div>
-    <p style="color:var(--doux);font-size:14px;margin-top:18px">Cette séance accompagne votre chemin ; votre médecin reste votre premier allié.</p>
+    <div class="pratique">${s.atelier ? "<b>Format</b><span>" + (s.cat === "Enseignements" ? "Enseignement" : "Atelier") + " en direct, " + (s.quand || "mercredi 16 décembre à 20h30") + " (" + (s.duree || "1 à 2 heures") + ")</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : ""}</span></div>
+    <p style="color:var(--doux);font-size:14px;margin-top:18px">${s.atelier ? (s.cat === "Enseignements" ? "Cet enseignement" : "Cet atelier") : "Cette séance"} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -815,6 +816,9 @@ function afficher(){
     (!recherche || sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ")).includes(recherche)));
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
   $("#rien").hidden = liste.length > 0;
+  $("#rien").textContent = (filtre === "Enseignements" || filtre === "Ateliers") && !recherche
+    ? "Les prochains " + filtre.toLowerCase() + " arrivent bientôt ✨ Revenez très vite, ou écrivez-moi pour être prévenu(e) : je vous réponds avec plaisir."
+    : "Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.";
   $("#grille").innerHTML = liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");
@@ -882,13 +886,13 @@ function vuePanier(){
     ${messageCode ? `<p style="margin:0 0 8px;color:var(--doux)">${messageCode}</p>` : ""}
     <form id="formCommande">
       <label for="prenom">Votre prénom et votre nom</label><input type="text" id="prenom" required autocomplete="name" placeholder="ex. : Marie Dupont">
-      <label for="mail">Votre e-mail, pour recevoir votre séance ou le lien de l'atelier</label><input type="email" id="mail" required autocomplete="email">
+      <label for="mail">Votre e-mail, pour recevoir votre séance ou le lien de l'atelier ou de l'enseignement</label><input type="email" id="mail" required autocomplete="email">
       <label for="tel">Votre téléphone (facultatif, en cas de panne d'Internet)</label><input type="tel" id="tel" autocomplete="tel">
       <label for="adresse">Votre adresse postale (facultative, en cas de panne d'Internet)</label><input type="text" id="adresse" autocomplete="street-address" placeholder="ex. : 12 rue des Lilas, 75000 Paris">
       ${panier.some(id => id.endsWith("@proche") && !panier.includes(id.split("@")[0])) ? `<label for="origine">Référence de votre commande précédente (DIW-…), si vous l'avez</label><input type="text" id="origine" autocomplete="off">` : ""}
       <div id="msgProche"></div>
       <input type="text" id="piege" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <label class="case"><input type="checkbox" required> J'accepte les conditions de vente et je souhaite recevoir ma séance (ou le lien de mon atelier) dès le paiement reçu ; je renonce ainsi au délai de rétractation de 14 jours.</label>
+      <label class="case"><input type="checkbox" required> J'accepte les conditions de vente et je souhaite recevoir ma séance (ou le lien de mon atelier ou de mon enseignement) dès le paiement reçu ; je renonce ainsi au délai de rétractation de 14 jours.</label>
       <div class="actions"><button type="button" class="lien" data-a="fermer">Continuer mes achats</button><button class="btn" type="submit">Je commande</button></div>
     </form>`;
 }
@@ -912,7 +916,7 @@ function vuePaiement(prenom, mail, extra = {}){
       <br><img src="wero-qr.png" alt="QR code Wero de Diwéra Devienne" style="width:260px;max-width:80%;border-radius:12px;margin-top:8px"></p>
       <p style="margin:14px 0 0">Ou par virement bancaire, avec la référence <b>${ref}</b> en libellé.
       ${REGLAGES.rib ? `<br><img class="rib" src="${REGLAGES.rib}" alt="RIB de Diwéra Devienne" style="background:#fff;margin-top:10px">` : `<br><span style="color:var(--doux)">Les coordonnées bancaires vous sont envoyées par e-mail en réponse à votre commande.</span>`}</p></div>
-    <div class="encadre"><b>3 — Recevez votre séance ou votre lien</b><br>Dès le paiement reçu, votre séance (ou le lien de votre atelier) arrive par e-mail, en général sous 48 h ; pour un atelier, avant le début.</div>
+    <div class="encadre"><b>3 — Recevez votre séance ou votre lien</b><br>Dès le paiement reçu, votre séance (ou le lien de votre atelier ou de votre enseignement) arrive par e-mail, en général sous 48 h ; pour un atelier, avant le début.</div>
     <div class="actions"><button class="btn" data-a="fini">Revenir à la boutique</button></div>`;
   if (REGLAGES.commande) {
     const donnees = { ref, prenom, mail, tel: extra.tel || "", adresse: extra.adresse || "", piege: extra.piege || "",

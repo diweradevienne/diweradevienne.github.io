@@ -893,7 +893,10 @@ function afficher(){
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
   // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles
   const seul = FAMILLES_DATEES.includes(filtre);
-  $("#filtres").hidden = seul; $(".recherche").hidden = seul; $("#retourTous").hidden = !seul; $("#programmes").hidden = seul;
+  // 14/12/2026 (Diwéra) : la recherche reste dans les enseignements, et dit « Rechercher un enseignement »
+  $("#filtres").hidden = seul; $(".recherche").hidden = seul && filtre !== "Enseignements";
+  $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : "Rechercher une séance : karma, confiance, protection…";
+  $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul; $("#programmes").hidden = seul;
   $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";
   $("#rien").hidden = liste.length > 0;
   $("#rien").textContent = FAMILLES_DATEES.includes(filtre) && !recherche

@@ -875,9 +875,9 @@ function vueAvenir(s){
     <div class="pf"><img src="${image(s.img, 1000, 625)}" alt="${s.titre}"></div>
     <div class="sur-titre">${s.categorie}</div><h2>${s.titre}</h2><p style="color:var(--or);font-style:italic">${s.sous}</p>
     <p style="color:var(--doux)">${s.accroche}</p>
-    ${s.apprendre.length ? `<h4>${s.titreListe}</h4><ul>${s.apprendre.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
-    ${s.commun.length ? `<div class="descriptif">${s.commun.map(x => `<p>✨ ${x}</p>`).join("")}</div>` : ""}
-    ${Object.keys(s.infos).length ? `<h4>Informations pratiques</h4><div class="pratique">${Object.entries(s.infos).map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}
+    ${(s.apprendre || []).length ? `<h4>${s.titreListe || "Au programme"}</h4><ul>${s.apprendre.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    ${(s.commun || []).length ? `<div class="descriptif">${s.commun.map(x => `<p>✨ ${x}</p>`).join("")}</div>` : ""}
+    ${Object.keys(s.infos || {}).length ? `<h4>Informations pratiques</h4><div class="pratique">${Object.entries(s.infos).map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${mot} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${ecrireDiwera(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();

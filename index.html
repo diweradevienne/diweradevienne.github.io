@@ -229,6 +229,13 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .vedette p{color:var(--doux);margin:0 0 20px}
 .vedette .bas{border-top:1px solid var(--trait)}
 .intro-famille{margin:-10px 0 30px}.noms-ens{font-size:13.5px;line-height:1.9;color:var(--doux);margin:0 0 12px}
+.voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
+.voir-tout{margin:6px 0 14px}
+.int-seance{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
+.int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
+.int-bientot{display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.06);cursor:default}
+@media (max-width:560px){.int-seance{grid-template-columns:96px 1fr;gap:12px}.int-seance h3{font-size:18px}}
 .noms-ens .lien{display:block;font-size:13.5px;line-height:1.5;color:var(--doux);padding:2px 0;margin:0;text-decoration:none;text-align:left;border:0}
 .autres-ens{font-size:15px;color:var(--or);margin:0}.autres-ens a{color:#fff;font-weight:bold}
 .compte-integrale{color:var(--or)!important;font-size:17px;margin:-6px 0 10px!important}.compte-integrale b{color:#fff}
@@ -397,11 +404,11 @@ body{font-weight:400}
           Chaque séance se regarde chez vous, autant de fois que vous le souhaitez.</p>
         <p class="protection">Les échanges présentés ici relèvent d'une démarche de bien-être et de développement personnel.
           Ces séances ne remplacent jamais un avis ou un traitement médical : votre médecin reste votre premier allié.</p>
-        <div class="boutons"><a class="btn" href="#soins">Découvrir les séances</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
+        <div class="boutons"><a class="btn" href="#vedette" data-integrale-haut>Découvrir les séances</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
       </div>
       <div style="position:relative;justify-self:center;width:min(470px,100%);z-index:1">
-        <div class="arche" id="arche"></div>
-        <div class="etiquette-arche"><small>Le chemin complet</small><b>L'intégrale des séances</b><small id="prixIntegrale"></small></div>
+        <div class="arche" id="arche" data-integrale role="button" tabindex="0" aria-label="Voir toutes les séances de l'intégrale" style="cursor:pointer"></div>
+        <div class="etiquette-arche" data-integrale style="cursor:pointer"><small>Le chemin complet</small><b>L'intégrale des séances</b><small id="prixIntegrale"></small><small class="voir-integrale">Voir toutes les séances →</small></div>
       </div>
     </div>
   </div>
@@ -884,7 +891,29 @@ function vueFiche(id){
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
+// 14/12/2026 (Diwéra) : l'Intégrale cliquable : toutes ses séances, chacune avec son image et son descriptif.
+// La liste se fait toute seule à partir des séances de la boutique : une nouvelle vidéo y apparaît d'elle-même.
+function vueIntegrale(){
+  const v = VEDETTE, L = LISTE_INTEGRALE(), n = L.length, par = Math.round(v.prix / n * 100) / 100;
+  $("#contenuDlg").innerHTML = `<div class="fiche integrale-detail">
+    <div class="pf"><img src="${image(v.img, 1000, 625)}" alt="${v.titre}"></div>
+    <div class="sur-titre">Le chemin complet</div><h2>${v.titre}</h2>
+    <p class="compte-integrale"><b>${n} séances réunies</b> · ${v.prixAvant ? `<s>${euros(v.prixAvant)}</s> ` : ""}<b>${euros(v.prix)}</b>${v.promo ? ` (${v.promo})` : ""}<br>
+      soit environ <b>${fmtEuro(par)}</b> par séance vidéo</p>
+    <p style="color:var(--doux)">${v.accroche}</p>
+    <div class="actions" style="margin:14px 0 26px"><span></span>${bouton(v)}</div>
+    ${L.map((x, k) => x.id ? `<section class="int-seance">
+      <div class="int-img" data-voir="${x.id}"><img loading="lazy" src="${image(x.img, 640)}" alt="${x.titre}"></div>
+      <div><div class="sur-titre">Séance ${k + 1} · ${x.cat}</div><h3 data-voir="${x.id}">${x.titre}</h3><p>${x.accroche}</p>
+      <details><summary>Lire le descriptif</summary>${DESCRIPTIFS[x.id] ? `<div class="descriptif">${DESCRIPTIFS[x.id]}</div>` : `<ul>${(x.pourVous || []).map(y => `<li>${y}</li>`).join("")}</ul>`}</details></div>
+    </section>` : `<section class="int-seance"><div class="int-img int-bientot">✨</div>
+      <div><div class="sur-titre">Séance ${k + 1} · bientôt disponible</div><h3>${x.titre}</h3><p>La vidéo est en préparation : elle sera ajoutée à votre Intégrale dès sa sortie, sans rien payer de plus.</p></div></section>`).join("")}
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
+  if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
+}
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }
+  if (e.target.closest("[data-integrale]")) { vueIntegrale(); return; }
   const v = e.target.closest("[data-voir]"); if (!v) return;
   vueFiche(v.dataset.voir);
 });
@@ -927,7 +956,7 @@ function afficher(){
   $("#grilleProgrammes").innerHTML = PROGRAMMES.map(carteSoin).join("");
   $("#vedette").innerHTML = `<article class="vedette soin">
       <div class="image" data-voir="${v.id}"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
-      <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}${pourVous(v)}
+      <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}<button type="button" class="btn voir-tout" data-integrale>Voir les ${LISTE_INTEGRALE().length} séances en détail</button>${pourVous(v)}
         <div class="bas"><span class="prix">${prixHTML(v)}</span>${bouton(v)}</div></div></article>`;
   const liste = AUTRES.filter(s => (filtre === "Tous" || s.cat === filtre) &&
     (!recherche || trouve(sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));

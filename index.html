@@ -229,6 +229,9 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .vedette p{color:var(--doux);margin:0 0 20px}
 .vedette .bas{border-top:1px solid var(--trait)}
 .intro-famille{margin:-10px 0 30px}.noms-ens{font-size:13.5px;line-height:1.9;color:var(--doux);margin:0 0 12px}
+.soin.cliquable{cursor:pointer;transition:transform .2s}.soin.cliquable:hover{transform:translateY(-3px)}
+.voir-famille{display:inline-block;margin-top:8px;color:var(--or);font-weight:600}
+.noms-integrale .lien{font:inherit;color:inherit;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
 .int-seance{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -456,6 +459,21 @@ body{font-weight:400}
   <div class="intro-famille" id="introFamille" hidden></div>
   <div class="grille" id="grille"></div>
 
+  <section id="autres-services" style="padding-top:60px">
+    <div class="sur-titre">M'accompagner autrement</div>
+    <h2 style="font-size:clamp(32px,4.5vw,48px);margin:10px 0 10px">Les autres chemins que je propose</h2>
+    <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
+    <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
+      <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p></article>
+      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Jean-Frédéric<br>✨ Séance en duo avec Cécile</p></article>
+      <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
+      <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Voir les constellations →</span></article>
+      <article class="soin cliquable" data-ateliers><h3>Ateliers</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien : tarot, pendule, tableaux vibratoires, programmation énergétique, libération des lieux…</p><span class="voir-famille">Voir tous les ateliers →</span></article>
+      <article class="soin cliquable" data-enseignements><h3>Enseignements pour thérapeutes et futurs thérapeutes</h3><p>Des ateliers et des enseignements, en groupe ou en individuel, pour transmettre toutes les techniques que je connais : pour devenir thérapeute, ou pour avoir de nouvelles techniques.</p><span class="voir-famille">Voir tous les enseignements →</span></article>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="mailto:diwera.devienne@gmail.com">Écrire à Diwéra</a></p>
+  </section>
+
   <section id="abus" class="abus">
     <div class="sur-titre">Un espace à part, avec douceur</div>
     <h2>Si vous avez vécu un abus sexuel</h2>
@@ -473,27 +491,7 @@ body{font-weight:400}
     <ul id="listeAbus" style="columns:2 260px;max-width:760px;padding-left:20px;color:var(--doux)"></ul>
   </section>
 
-  <section id="autres-services" style="padding-top:60px">
-    <div class="sur-titre">M'accompagner autrement</div>
-    <h2 style="font-size:clamp(32px,4.5vw,48px);margin:10px 0 10px">Les autres chemins que je propose</h2>
-    <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
-    <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
-      <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez.</p></article>
-      <article class="soin"><h3>Séances énergétiques de couple</h3><p>Un espace à deux pour apaiser ce qui se joue dans votre lien, en douceur et en vérité.</p></article>
-      <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
-      <article class="soin"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p></article>
-      <article class="soin"><h3>Ateliers et enseignements</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien, et des enseignements pour apprendre, pas à pas, à pratiquer les soins énergétiques, pour celles et ceux que ce chemin appelle.</p></article>
-      <article class="soin"><h3>Enseignements pour thérapeutes ou futurs thérapeutes</h3><p>Des ateliers et des enseignements, en groupe ou en individuel, pour transmettre toutes les techniques que je connais : pour devenir thérapeute, ou pour avoir de nouvelles techniques.</p></article>
-    </div>
-    <p style="text-align:center;margin-top:24px"><a class="btn" href="mailto:diwera.devienne@gmail.com">Écrire à Diwéra</a></p>
-  </section>
 
-  <section id="meditations" class="meditations">
-    <div class="sur-titre">Mes cadeaux</div>
-    <h2>Méditations offertes</h2>
-    <p class="meditations-intro">Des méditations gratuites, à écouter sur ma chaîne YouTube, pour prendre soin de votre énergie chaque jour.</p>
-    <div class="grille-medit" id="grilleMedit"></div>
-  </section>
 
   <section id="comment" style="padding-top:110px">
     <div class="sur-titre">Comment ça marche</div>
@@ -503,6 +501,13 @@ body{font-weight:400}
       <div class="etape"><div class="num">02</div><h3>Je commande</h3><p>Je laisse mon prénom, mon nom et mon e-mail, je reçois ma référence.</p></div>
       <div class="etape"><div class="num">03</div><h3>Je reçois</h3><p>Je paie par PayPal ou par virement ; ma séance arrive par e-mail.</p></div>
     </div>
+  </section>
+
+  <section id="meditations" class="meditations">
+    <div class="sur-titre">Mes cadeaux</div>
+    <h2>Méditations offertes</h2>
+    <p class="meditations-intro">Des méditations gratuites, à écouter sur ma chaîne YouTube, pour prendre soin de votre énergie chaque jour.</p>
+    <div class="grille-medit" id="grilleMedit"></div>
   </section>
 </main>
 
@@ -782,7 +787,7 @@ function detailIntegrale(v) {
   const L = LISTE_INTEGRALE(), n = L.length, parSeance = Math.round(v.prix / n * 100) / 100;
   const remise = v.prixAvant ? Math.round((1 - v.prix / v.prixAvant) * 100) : 0;
   return `<p class="compte-integrale"><b>${n} séances réunies</b> · ${remise ? `avec la remise de −${remise} %, ` : ""}chaque séance vous revient à <b>${fmtEuro(parSeance)}</b></p>
-    <p class="noms-integrale">${L.map(x => x.titre.replace(/^Séance (de |d')/, "")).join(" · ")}</p>`;
+    <p class="noms-integrale">${L.map(x => { const t = x.titre.replace(/^Séance (de |d')/, ""); return x.id ? `<button type="button" class="lien" data-voir="${x.id}">${t}</button>` : `<span>${t} (bientôt)</span>`; }).join(" · ")}</p>`;
 }
 $("#arche").innerHTML = `<img src="${image(VEDETTE.img, 1000)}" alt="${VEDETTE.titre}">`;
 $("#prixIntegrale").textContent = VEDETTE.promo ? VEDETTE.promo + " : " + euros(VEDETTE.prix) + " au lieu de " + euros(VEDETTE.prixAvant) : euros(VEDETTE.prix);
@@ -835,7 +840,7 @@ document.querySelectorAll("[data-ateliers],[data-enseignements],[data-famille]")
   e.preventDefault(); const b = document.querySelector('#filtres button[data-f="' + (a.dataset.famille || (a.hasAttribute("data-enseignements") ? "Enseignements" : "Ateliers")) + '"]'); if (b) b.click();
   setTimeout(() => document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }));
-$("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}">${f}</button>`).join("");
+$("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}"${FAMILLES_DATEES.includes(f) ? " hidden" : ""}>${f}</button>`).join("");   // 14/12/2026 : ateliers, enseignements… s'ouvrent depuis « M'accompagner autrement »
 $("#retourTous").addEventListener("click", () => { const b = document.querySelector('#filtres button[data-f="Tous"]'); if (b) b.click(); });
 $("#filtres").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f;
@@ -953,12 +958,12 @@ const carteSoin = s => s.avenir ? carteAvenir(s) : `
     </article>`;
 function afficher(){
   const v = VEDETTE;
-  $("#grilleProgrammes").innerHTML = PROGRAMMES.map(carteSoin).join("");
+  $("#grilleProgrammes").innerHTML = PROGRAMMES.filter(x => !ABUS_PROG.includes(x.id)).map(carteSoin).join("");
   $("#vedette").innerHTML = `<article class="vedette soin">
       <div class="image" data-voir="${v.id}"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
       <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}<button type="button" class="btn voir-tout" data-integrale>Voir les ${LISTE_INTEGRALE().length} séances en détail</button>${pourVous(v)}
         <div class="bas"><span class="prix">${prixHTML(v)}</span>${bouton(v)}</div></div></article>`;
-  const liste = AUTRES.filter(s => (filtre === "Tous" || s.cat === filtre) &&
+  const liste = AUTRES.filter(s => (filtre === "Tous" ? !FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier : s.cat === filtre) &&
     (!recherche || trouve(sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
   // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles

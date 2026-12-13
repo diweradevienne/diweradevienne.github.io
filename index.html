@@ -736,7 +736,9 @@ $("#contactPied").href = "mailto:" + REGLAGES.email; $("#contactPied").textConte
 
 const VEDETTE = SOINS.find(s => s.vedette);
 // 14/12/2026 : l'Intégrale = toutes les séances vidéo à l'unité (pas les programmes, ateliers, enseignements, stages, constellations)
-const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !FAMILLES_DATEES.includes(x.cat));
+// Hors Intégrale (Diwéra, 14/12/2026) : la séance « Incubes et succubes », et toute séance marquée horsIntegrale:true
+const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !FAMILLES_DATEES.includes(x.cat)
+  && !x.horsIntegrale && !/incube|succube/i.test(x.titre));
 const fmtEuro = n => n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
 // 14/12/2026 (Diwéra) : séances déjà comptées dans l'Intégrale mais pas encore en vente seule (vidéo en préparation).
 // Quand la vraie séance est ajoutée à la boutique (titre qui contient ce nom), elle n'est plus comptée deux fois.

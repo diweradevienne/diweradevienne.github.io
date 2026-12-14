@@ -930,6 +930,45 @@ const AVENIR = [
 ];
 SOINS.push(...AVENIR);
 /*SUJETS-AVENIR-FIN*/
+// 14/12/2026 (Diwéra) : BEAUCOUP de mots-clés (archanges, maîtres ascensionnés, divinités, pendule, anges…) pour que la recherche trouve
+// le bon atelier, enseignement ou séance. Clé = morceau du code (id) ; pour en ajouter, écrire les mots sans accent, séparés par des espaces.
+const MOTS_CLES = {
+  "parler-avec-ses-guides": "ange anges ange-gardien archange archanges maitre maitres ascensionne ascensionnes archange archanges ange anges michael mickael michel gabriel raphael uriel metatron sandalphon chamuel jophiel zadkiel haniel raziel ariel azrael jeremiel raguel barachiel jegudiel samael guide guides spirituel spirituels presence presences etre etres lumiere gardien gardiens channeling canalisation canaliser message messages intuition voyance clairvoyance clairaudience medium mediumnite au-dela invisible ciel maitre maitres ascensionne ascensionnes saint-germain germain jesus christ sananda marie mere-marie marie-madeleine madeleine morya kuthumi nada serapis hilarion lanto venitien kwan quan guan yin bouddha maitreya portia pallas athena djwal khul melchisedech babaji yogananda",
+  "communiquer-et-faire-des-seances-avec-le": "divinite divinites deesse deesses dieu dieux isis osiris hathor horus anubis thot sekhmet maat bastet kali lakshmi ganesh shiva krishna vishnu durga parvati saraswati athena aphrodite artemis demeter hera apollon zeus freya odin brigid morrigane cerridwen pachamama gaia oshun yemaya tara lilith pantheon egyptien egyptienne grec grecque hindou celte maitre maitres ascensionne ascensionnes saint-germain germain jesus christ sananda marie mere-marie marie-madeleine madeleine morya kuthumi nada serapis hilarion lanto venitien kwan quan guan yin bouddha maitreya portia pallas athena djwal khul melchisedech babaji yogananda archange archanges ange anges michael mickael michel gabriel raphael uriel metatron sandalphon chamuel jophiel zadkiel haniel raziel ariel azrael jeremiel raguel barachiel jegudiel samael",
+  "12-reconnexions-metatroni": "metatron archange cube geometrie sacree reconnexion reconnexions archange archanges ange anges michael mickael michel gabriel raphael uriel metatron sandalphon chamuel jophiel zadkiel haniel raziel ariel azrael jeremiel raguel barachiel jegudiel samael",
+  "12-rayons-sacres": "rayon rayons couleur couleurs flamme violette chohan chohans maitre maitres ascensionne ascensionnes saint-germain germain jesus christ sananda marie mere-marie marie-madeleine madeleine morya kuthumi nada serapis hilarion lanto venitien kwan quan guan yin bouddha maitreya portia pallas athena djwal khul melchisedech babaji yogananda archange archanges ange anges michael mickael michel gabriel raphael uriel metatron sandalphon chamuel jophiel zadkiel haniel raziel ariel azrael jeremiel raguel barachiel jegudiel samael",
+  "12-rayons-aura": "aura auras chakra chakras corps energetique energetiques couleur couleurs rayon rayons",
+  "accompagner-une-ame-vers-la-lumiere": "defunt defunts deces deuil mort mourir passage ame errante fantome fantomes esprit esprits psychopompe fin-de-vie lumiere",
+  "enseignement-le-karma": "karma karmique vies anterieures vie anterieure reincarnation dette contrat pacte voeu serment",
+  "karma-amoureux": "amour amoureux amoureuse couple relation ame-soeur flamme jumelle rupture separation sentimental sentimentale coeur",
+  "transgenerationnel": "lignee ancetre ancetres ancestral famille familial genealogie arbre genealogique heritage loyaute loyautes",
+  "multidimensionnel": "dimension dimensions plan plans corps subtil subtils multidimension",
+  "sonotherapie": "son sons bol bols tibetain tibetains chant voix musique vibration vibrations diapason gong sonore",
+  "ecoute-intuitive": "intuition intuitif intuitive ecoute message messages channeling canalisation clairaudience ressenti voyance guide guides",
+  "magnetisme": "magnetisme magnetiseur magnetiseuse mains imposition animal animaux chat chien cheval douleur brulure barreur coupeur feu",
+  "enseignement-liberation-des-blessures": "blessure blessures ame enfance rejet abandon trahison injustice humiliation",
+  "constellations-familiales-avec-des-p": "constellation constellations famille playmobil figurine figurines systemique",
+  "12-plans-d": "karma karmique nettoyage plan plans incarnation vies anterieures",
+  "domaine-par-domain": "karma karmique nettoyage domaine argent abondance amour sante travail",
+  "chocs-traumatismes": "choc chocs trauma traumatisme traumatismes accident peur stress post-traumatique reparation realite",
+  "purification-et-liberation-des-entites": "entite entites parasite parasites esprit esprits possession attachement larve larves purification protection",
+  "atelier-tarot": "tarot cartes carte oracle oracles tirage divination marseille",
+  "atelier-pendule": "pendule pendules radiesthesie radiesthesiste baguette antenne",
+  "tableaux-vibratoires": "tableau tableaux vibratoire peinture dessin art creation symbole symboles",
+  "programmation-energetique": "programmation programmer pierre pierres cristaux lithotherapie objet objets intention intentions bijou bijoux",
+  "liberation-des-lieux": "lieu lieux maison appartement habitation nettoyage purification sauge encens fantome fantomes",
+  "avenir-stage": "stage stages presentiel week-end",
+  "constellation-en-groupe": "constellation constellations familiale familiales famille groupe systemique ancetres",
+  "atelier-noel": "noel fetes fete fin-annee famille deuil solitude",
+  "egypte": "egypte egyptien egyptienne pharaon isis osiris anubis hathor horus",
+  "emprises": "emprise manipulation manipulateur pervers narcissique controle domination dependance toxique",
+  "envoutement": "envoutement envouter sort sorts malediction magie noire mauvais-oeil sortilege maraboutage jalousie protection",
+  "entites": "entite parasite parasites possession esprit esprits attachement fantome protection",
+  "cristal": "choc chocs trauma traumatisme memoire cristallisation decristallisation peur",
+  "transgen": "lignee ancetre ancetres famille familial genealogie arbre heritage loyaute",
+  "karma": "karma karmique vies anterieures implant implante dette"
+};
+SOINS.forEach(s => Object.keys(MOTS_CLES).forEach(k => { if (s.id === k || (k.length > 6 && s.id.includes(k))) s.motsCles = (s.motsCles || "") + " " + MOTS_CLES[k]; }));
 const PROGRAMMES = SOINS.filter(s => !s.vedette && s.cat === "Programmes");
 const AUTRES = SOINS.filter(s => !s.vedette && s.cat !== "Programmes");
 const ABUS_PROG = ["pack1", "programme2", "programme"];
@@ -995,8 +1034,12 @@ let recherche = "";
 const sansAccent = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 // 14/12/2026 : chaque mot cherché doit se trouver, même au pluriel ou au féminin (« problème sentimental » trouve « problèmes sentimentaux »)
 const MOTS_VIDES = new Set("les des une pour avec dans sur par qui que mon mes ses son est aux".split(" "));
-const trouve = texte => recherche.split(/[\s,;'’-]+/).filter(w => w.length > 2 && !MOTS_VIDES.has(w))
-  .every(w => texte.includes(w.length > 7 ? w.slice(0, -2) : w.replace(/s$/, "")));
+// 14/12/2026 (Diwéra) : un mot court (« ange ») doit commencer un mot (pas « échange ») ; si aucun résultat avec TOUS les mots, on montre ceux qui en ont AU MOINS UN
+let unSeulMot = false;
+const motTrouve = (texte, w) => { const r = w.length > 7 ? w.slice(0, -2) : w.replace(/s$/, "");
+  return w.length > 4 ? texte.includes(r) : (" " + texte.replace(/[^a-z0-9]+/g, " ")).includes(" " + r); };
+const trouve = texte => { const mots = recherche.split(/[\s,;'’-]+/).filter(w => w.length > 2 && !MOTS_VIDES.has(w));
+  return unSeulMot ? mots.some(w => motTrouve(texte, w)) : mots.every(w => motTrouve(texte, w)); };
 $("#recherche").addEventListener("input", e => { recherche = sansAccent(e.target.value.trim()); afficher(); });
 
 // fiche d'un soin
@@ -1224,8 +1267,16 @@ function afficher(){
         ${v.promo ? `<small>${v.promo} : <strong>${euros(v.prix)}</strong> au lieu de ${euros(v.prixAvant)}</small>` : `<small><strong>${euros(v.prix)}</strong></small>`}
         <small class="par-video"><b>${nI} vidéos</b> · chacune revient à <b>${fmtEuro(parI)}</b>${remI ? ` avec la remise de ${remI} %` : ""}</small>
         <small class="voir-integrale">Voir toutes les séances →</small></div></div>`;
-  const liste = AUTRES.filter(s => (filtre === "Tous" ? !FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier && (recherche || !estDuo(s)) : s.cat === filtre) &&
-    (!recherche || trouve(sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));
+  // 14/12/2026 (Diwéra) : une recherche dans « Toutes les séances » cherche AUSSI dans les ateliers, enseignements, stages et constellations
+  const filtrer = () => AUTRES.filter(s => (filtre === "Tous" ? recherche || (!FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier && !estDuo(s)) : s.cat === filtre) &&
+    (!recherche || trouve(sansAccent(s.titre + " " + (s.sous || "") + " " + (s.accroche || "") + " " + s.cat + " " + (s.pourVous || []).join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));
+  unSeulMot = false; let liste = filtrer(); if (!liste.length && recherche) { unSeulMot = true; liste = filtrer(); unSeulMot = false; }
+  // d'abord ce dont c'est le sujet : mot dans le titre, puis mot cité tôt dans ses mots-clés (« ange » → Parler avec ses guides en premier)
+  if (recherche) { const m1 = recherche.split(/[\s,;'’-]+/).filter(w => w.length > 2 && !MOTS_VIDES.has(w));
+    const rang = s => { const ti = sansAccent(s.titre), mc = " " + sansAccent(s.motsCles || "");
+      if (m1.some(w => (ti + " " + sansAccent(s.cat)).includes(w.replace(/s$/, "")))) return -1;
+      const ps = m1.map(w => mc.indexOf(" " + w.replace(/s$/, ""))).filter(i => i >= 0); return ps.length ? Math.max(...ps) / mc.length : 1e9; };
+    liste = liste.map((s, i) => [rang(s), i, s]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]); }
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
   // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles
   const seul = FAMILLES_DATEES.includes(filtre);
@@ -1250,7 +1301,7 @@ function afficher(){
   const enListe = filtre === "Tous" || filtre === "Ateliers" || filtre === "Enseignements";
   $("#grille").className = enListe ? "liste-unite" : "grille";
   $("#grille").innerHTML = enListe
-    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");

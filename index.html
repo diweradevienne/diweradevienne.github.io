@@ -257,7 +257,7 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
-.liste-unite .liste-integrale .lien{font-size:17.5px;text-decoration:underline solid rgba(244,201,106,.75);text-decoration-thickness:1.5px}.liste-unite .liste-integrale li::marker{color:var(--or)}.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
+.liste-unite .liste-integrale .lien{font-size:17.5px;text-decoration:underline solid rgba(244,201,106,.75);text-decoration-thickness:1.5px}.liste-unite .liste-integrale li::marker{color:var(--or)}#retourTous:not([hidden]){position:fixed;top:12px;right:12px;z-index:60;margin:0!important;font-size:14px;padding:6px 14px}.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
@@ -893,7 +893,7 @@ document.querySelectorAll("[data-ouvrir-abus]").forEach(a => a.addEventListener(
 // 14/12/2026 (Diwéra) : « ✕ Fermer » referme la famille et ramène là où l'on était avant de l'ouvrir
 let posAvantFamille = null;
 $("#retourTous").addEventListener("click", () => { const y = posAvantFamille; const b = document.querySelector('#filtres button[data-f="Tous"]'); if (b) b.click();
-  const revenir = () => window.scrollTo({ top: y === null ? 0 : y, behavior: "instant" }); revenir(); requestAnimationFrame(revenir); setTimeout(revenir, 150); posAvantFamille = null; });
+  const revenir = () => window.scrollTo({ top: 0, behavior: "instant" }); /* 14/12/2026 (Diwéra) : « Fermer » ramène en haut, à l'en-tête */ revenir(); requestAnimationFrame(revenir); setTimeout(revenir, 150); posAvantFamille = null; });
 $("#filtres").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f;
   document.querySelectorAll("#filtres button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filtre));

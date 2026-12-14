@@ -955,7 +955,7 @@ function vueFiche(id){
     <p style="color:var(--doux)">${s.accroche}</p>
     ${parVideoPack(s)}
     ${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}
-    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, en prenant plusieurs packs : −5 % dès 2 packs · −10 % dès 3 packs (à demander dans le panier)</p>` : ""}
+    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, en prenant plusieurs packs : −5 % sur le 2ᵉ pack · −10 % sur le 3ᵉ et les suivants (à demander dans le panier)</p>` : ""}
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si :</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
@@ -1144,7 +1144,7 @@ function vueAvenir(s){
 const carteSoin = s => s.avenir ? carteAvenir(s) : `
     <article class="soin">
       <div class="image" data-voir="${s.id}"><img loading="lazy" src="${image(s.img, 640)}" alt="${s.titre}">${s.ruban ? `<span class="ruban">${s.ruban}</span>` : ""}</div>
-      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus : −5 % dès 2 packs · −10 % dès 3 packs</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
+      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus : −5 % sur le 2ᵉ pack · −10 % sur le 3ᵉ et les suivants</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
       <div class="bas"><span class="prix">${prixHTML(s)}</span>${bouton(s)}</div>${boutonProche(s)}
     </article>`;
@@ -1253,6 +1253,16 @@ const packsComptes = () => packsDuPanier().filter(x => detailPack(x).aPayer > 0)
 let remisePacksVoulue = false;
 const remisePossible = () => REMISE_PACKS[Math.min(packsComptes(), REMISE_PACKS.length - 1)];
 const remisePacks = () => remisePacksVoulue ? remisePossible() : 0;
+/* 14/12/2026 (Diwéra) : la remise en plus dépend du RANG du pack : 1er pack 0 %, 2e pack −5 %, 3e pack et suivants −10 %.
+   Le 1er pack (sans remise en plus) est le plus cher du panier ; les remises vont sur les suivants. */
+const RANG_REMISE = [0, 5, 10];
+function remiseDuPack(id){
+  if (!remisePacksVoulue || !estPackRemise(id) || !detailPack(id).aPayer) return 0;
+  const L = packsDuPanier().filter(x => detailPack(x).aPayer > 0).map((x, i) => ({ x, i, b: detailPack(x).base }))
+    .sort((a, b) => b.b - a.b || a.i - b.i);
+  const r = L.findIndex(o => o.x === id);
+  return r < 0 ? 0 : RANG_REMISE[Math.min(r, RANG_REMISE.length - 1)];
+}
 function detailPack(id){
   const s = soinPar(id), tous = s.contenu || [], packs = packsDuPanier(), i = packs.indexOf(id);
   const avant = new Set(packs.slice(0, i).flatMap(x => soinPar(x).contenu || []));
@@ -1267,13 +1277,13 @@ function prixPanier(id){
   if (SANS_PROMO.includes(id.split("@")[0])) return article(id).prix;   // programmes abus : leur prix, sans aucune promo
   const c = codeValide(codePromo);
   if (concerne(c, id)) p = c.moins ? p - c.moins : p * (100 - (c.remise || 0)) / 100;
-  if (pack) { p = p * (100 - remisePacks()) / 100; p = Math.max(p, PRIX_MIN_VIDEO * pack.aPayer); }
+  if (pack) { p = p * (100 - remiseDuPack(id)) / 100; p = Math.max(p, PRIX_MIN_VIDEO * pack.aPayer); }
   // Plancher pour TOUT code promo futur : une vidéo jamais sous 33 € (sauf si le prix de base est déjà plus bas)
   const sp = soinPar(id), nVid = sp && sp.contenu ? sp.contenu.length : sp && sp.id === "integrale" ? LISTE_INTEGRALE().length : 1;
   if (sp && !sp.atelier && !pack) p = Math.max(p, Math.min(article(id).prix, PRIX_MIN_VIDEO * nVid));
   return Math.max(0, Math.round(p * 100) / 100);
 }
-const titrePanier = id => article(id).titre + (estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? " (" + (remisePacks() ? "remise packs −" + remisePacks() + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
+const titrePanier = id => article(id).titre + (estPackRemise(id) && (remiseDuPack(id) || detailPack(id).enDouble) ? " (" + (remiseDuPack(id) ? "remise " + (remiseDuPack(id) === 5 ? "2e" : "3e") + " pack −" + remiseDuPack(id) + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
 const total = () => Math.round(panier.reduce((t, id) => t + prixPanier(id), 0) * 100) / 100;
 // 14/12/2026 (Diwéra) : le panier montre le calcul : prix normal − remise du pack (20 %) = prix du pack, puis la remise en plus
 const prixNormal = id => { const sp = soinPar(id); return sp && sp.contenu && !id.endsWith("@proche") ? sp.contenu.map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0) : article(id).prix; };
@@ -1285,7 +1295,7 @@ function detailLigne(id){
   const pc = n ? Math.round((1 - s.prix / n) * 100) : 0;
   let t = `Prix normal ${euros(n)} − ${pc} % (remise du pack) = ${euros(s.prix)}`;
   if (d.enDouble) t += ` · ${d.enDouble} séance${d.enDouble > 1 ? "s" : ""} déjà dans un autre pack : ${euros(d.base)}`;
-  if (remisePacks()) t += ` · −${remisePacks()} % en plus = <b>${euros(prixPanier(id))}</b>`;
+  if (remiseDuPack(id)) t += ` · −${remiseDuPack(id)} % en plus (${remiseDuPack(id) === 5 ? "2ᵉ pack" : "3ᵉ pack ou plus"}) = <b>${euros(prixPanier(id))}</b>`;
   return `<small ${st}>${t}</small>`;
 }
 function recapRemise(){
@@ -1304,10 +1314,10 @@ function vuePanier(){
     ${recapRemise()}
     <div class="total"><span>Total</span><span>${euros(total())}</span></div>
     ${panier.some(id => SANS_PROMO.includes(id.split("@")[0])) ? `<p class="remise-packs">💛 Le programme après un abus a déjà un prix très réduit : il ne peut pas bénéficier de promotions ou de remises supplémentaires.</p>` : ""}
-    ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −20 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur vos packs, et −10 % dès 3 packs.</p>`
+    ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −20 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur celui-ci, et −10 % sur le 3ᵉ pack et les suivants.</p>`
       : packsComptes() >= 2 ? (remisePacksVoulue
-      ? `<p class="remise-packs">🎁 Remise en plus sur vos packs : −${remisePacks()} % ✓${packsComptes() < 3 ? " · avec un 3ᵉ pack, −10 % en plus" : ""}</p>`
-      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise en plus sur les packs : −${remisePossible()} %</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">En plus des −20 % de chaque pack : −5 % pour 2 packs · −10 % dès 3 packs</p>`) : ""}
+      ? `<p class="remise-packs">🎁 Remise en plus appliquée ✓ : −5 % sur le 2ᵉ pack${packsComptes() >= 3 ? ", −10 % sur le 3ᵉ pack et les suivants" : " · avec un 3ᵉ pack, −10 % en plus sur celui-ci"}</p>`
+      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise en plus sur mes packs</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">En plus des −20 % de chaque pack : −5 % sur le 2ᵉ pack · −10 % sur le 3ᵉ pack et les suivants</p>`) : ""}
     <div class="code-promo" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px">
       <label for="code" style="margin:0">Code promo</label>
       <input type="text" id="code" value="${codePromo}" autocomplete="off" style="flex:1;min-width:120px;text-transform:uppercase">

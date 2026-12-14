@@ -500,7 +500,7 @@ body{font-weight:400}
     <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
     <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
       <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p></article>
-      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Jean-Frédéric<br>✨ Séance en duo avec Cécile</p></article>
+      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Cécile</p><button type="button" class="voir-famille" data-duo style="border:0;cursor:pointer;margin-top:6px">Séances en duo avec Jean-Frédéric ›</button></article>
       <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
       <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Découvrir les constellations ›</span></article>
       <article class="soin cliquable" data-ateliers><h3>Ateliers</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien : tarot, pendule, tableaux vibratoires, programmation énergétique, libération des lieux…</p><span class="voir-famille">Découvrir les ateliers ›</span></article>
@@ -964,7 +964,9 @@ function vueDuo(){
     <div class="sur-titre">Séances vidéo</div><h2>Séances en duo avec Jean-Frédéric</h2>
     <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric, pour une énergie encore plus complète. Touchez une séance pour voir sa photo et son descriptif.</p>
     <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+    <div class="sur-titre" style="margin-top:26px">En direct</div><h3 style="margin:6px 0 8px">Séance en duo en visioconférence avec Jean-Frédéric</h3>
+    <p style="color:var(--doux)">Une séance en direct, à deux thérapeutes, Diwéra et Jean-Frédéric, en visioconférence depuis chez vous. Écrivez-moi pour que nous fixions ensemble le moment qui vous convient.</p>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo en visioconférence avec Jean-Frédéric")}">Écrire à Diwéra</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 document.addEventListener("click", e => {

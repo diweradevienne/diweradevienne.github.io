@@ -741,6 +741,10 @@ const LISTE_INTEGRALE = () => { const vraies = SEANCES_INTEGRALE();
 // 14/12/2026 (Diwéra) : une affiche large n'est jamais coupée : le cadre de la carte prend la forme de l'image
 document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !i.naturalHeight) return;
   const c = i.closest(".soin .image"); if (c && i.naturalWidth / i.naturalHeight > 1.25) c.style.aspectRatio = i.naturalWidth + "/" + i.naturalHeight; }, true);
+// 14/12/2026 (Diwéra) : chaque fois que la fenêtre change de contenu, elle repart du début (la photo)
+new MutationObserver(() => { const d = document.getElementById("dlg"), c = document.getElementById("contenuDlg");
+  if (d) d.scrollTop = 0; if (c) c.scrollTop = 0; requestAnimationFrame(() => { if (d) d.scrollTop = 0; if (c) c.scrollTop = 0; });
+}).observe(document.getElementById("contenuDlg") || document.body, { childList: true });
 // 14/12/2026 : une image qui n'arrive pas (téléphone qui a gardé une version ratée pendant une mise en ligne) est redemandée toute seule, 2 fois au plus
 document.addEventListener("error", e => { const i = e.target; if (i.tagName !== "IMG") return;
   const n = +(i.dataset.essai || 0); if (n >= 2) return; i.dataset.essai = n + 1;

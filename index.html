@@ -1140,7 +1140,7 @@ function vueIntegrale(){
     <ol class="liste-integrale">${L.map(x => x.id
       ? `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`
       : `<li><span>${x.titre}</span> <small>(bientôt disponible : la vidéo sera ajoutée sans rien payer de plus)</small></li>`).join("")}</ol>
-    ${sansPromesse(null, "integrale")}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
   if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
 }
 function vueDuo(){
@@ -1149,7 +1149,7 @@ function vueDuo(){
     <div class="sur-titre">Séances vidéo</div><h2>Séances vidéo en duo avec Jean-Frédéric</h2>
     <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric : deux énergies complémentaires, pour un soin plus complet. Touchez une séance pour voir sa photo et son descriptif.</p>
     <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
-    ${sansPromesse(null, "duo-jf")}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 function vueGuidance(){
@@ -1170,7 +1170,7 @@ function vueGuidance(){
     <p>Les messages que je vous transmets dépendent des énergies du moment, et ces énergies évoluent sans cesse : nos prises de conscience, nos choix, mais aussi les événements du quotidien peuvent modifier la trajectoire d'une situation. Il peut donc exister une marge d'erreur d'environ 25 %. Le plus important, c'est votre ressenti : ce qui résonne vraiment en vous.</p>
     <div class="pratique"><b>Durée</b><span>1 heure</span><b>Tarif</b><span>55 € la séance de guidance<br>90 € la séance plus poussée, où l'on peut aussi nettoyer du karma, ou recevoir des énergies pour libérer des blessures ou autre, si c'est nécessaire</span><b>Où</b><span>En visioconférence, confortablement installé(e) chez vous</span><b>Rendez-vous</b><span>Par e-mail : diwera.devienne@gmail.com</span></div>
     <p style="margin-top:14px">Si vous ressentez l'appel… ce n'est pas un hasard. C'est peut-être le moment de comprendre, de débloquer, et de vous réaligner.</p>
-    ${sansPromesse(null, "guidance")}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Rendez-vous : guidance avec les cartes")}">✉️ Prendre rendez-vous</a></div>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Rendez-vous : guidance avec les cartes")}">✉️ Prendre rendez-vous</a></div>
   </div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -1198,7 +1198,7 @@ function vueDuoCecile(){
     <p style="color:var(--doux)">La séance se fait en visioconférence ou par téléphone, depuis chez vous, dans un cadre doux et bienveillant.</p>
     <p style="margin:16px 0 4px"><b>120 €</b> la séance en duo</p>
     <p style="color:var(--doux);margin:0 0 6px">Écrivez-moi pour que nous fixions ensemble le moment qui vous convient : diwera.devienne@gmail.com</p>
-    ${sansPromesse(null, "duo-cecile")}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo avec Cécile (visioconférence ou téléphone)")}">Écrire à Diwéra</a></div></div>`;
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo avec Cécile (visioconférence ou téléphone)")}">Écrire à Diwéra</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 function vueDuoChoix(){
@@ -1278,45 +1278,32 @@ const carteAvenir = s => `
       <div class="bas"><span></span>${ecrireDiwera(s)}</div>
     </article>`;
 // 14/12/2026 (Diwéra) : sur TOUT ce qu'elle propose, dire clairement qu'aucun résultat n'est promis : elle s'adapte à chacun, chacun avance à son rythme.
-function sansPromesse(s, cle){
-  // une phrase DIFFÉRENTE selon la fiche (même sens à chaque fois), choisie toujours pareil pour une même fiche
-  const id = s ? s.id : (cle || "x"), n = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const txt = sansAccent(s ? s.titre + " " + (s.sous || "") + " " + (s.motsCles || "") : "");
-  const ex = /tarot|carte/.test(txt) ? "guider les autres avec le tarot ou les cartes"
+function sansPromesse(s){
+  // 14/12/2026 (Diwéra) : SEULEMENT sur les ateliers et les enseignements (pas sur les vidéos, les packs, les duos, la guidance).
+  // Beaucoup de phrases différentes, même sens ; toujours la même pour une même fiche.
+  if (!s || !(s.cat === "Enseignements" || s.cat === "Ateliers" || s.atelier)) return "";
+  const n = [...s.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const txt = sansAccent(s.titre + " " + (s.sous || "") + " " + (s.motsCles || ""));
+  const ex = /tarot|carte/.test(txt) ? "guider quelqu'un avec le tarot ou les cartes"
     : /pendule/.test(txt) ? "obtenir des réponses justes avec le pendule"
-    : /guide|ange|intuiti|divinit|metatron|rayon/.test(txt) ? "comprendre les messages des anges, des archanges, des maîtres ascensionnés ou de vos guides"
-    : "pratiquer vous-même avec les résultats que vous espérez";
-  const mot = s && s.atelier && !s.avenir ? "atelier" : s && (s.cat === "Enseignements" || s.cat === "Ateliers") ? "apprendre" : s && s.cat === "Stages" ? "stage" : s && s.cat === "Constellations familiales" ? "constellation" : "seance";
-  const ce = s && s.cat === "Enseignements" ? "cet enseignement" : "cet atelier";
-  const V = {
-    apprendre: [
-      `<b>Chacun avance à son rythme.</b> J'adapte ${ce} à chaque personne et je vous transmets des outils et des protocoles concrets, avec tout mon cœur. Je ne peux pas vous promettre qu'à la fin vous saurez ${ex} : cela dépend de chacun.`,
-      `<b>Chaque chemin est unique.</b> Je vous accompagne avec bienveillance et j'adapte ${ce} à vous. Ce que chacun en retire lui est propre : savoir ${ex} vient avec le temps, à votre rythme, sans garantie de ma part.`,
-      `<b>Je vous transmets, vous cheminez.</b> ${ce[0].toUpperCase() + ce.slice(1)} vous donne des clés et des protocoles ; la façon dont ils s'ouvrent en vous dépend de votre chemin. Personne ne peut promettre qu'on saura ${ex} à la fin.`,
-      `<b>À votre rythme, avec douceur.</b> Certaines personnes ressentent tout de suite, d'autres ont besoin de plus de temps : je m'adapte à chacun. Je ne garantis pas qu'après ${ce} vous saurez ${ex}.`,
-      `<b>Une porte qui s'ouvre, à votre façon.</b> J'ajuste ${ce} à chaque personne, avec tout mon cœur. Les capacités de chacun se développent différemment : je ne peux pas vous assurer qu'à la fin vous saurez ${ex}.`
-    ],
-    atelier: [
-      "<b>Chacun vit l'atelier à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme.",
-      "<b>Ce moment est le vôtre.</b> Chacun y reçoit ce qui est juste pour lui, à son rythme ; je vous accompagne avec bienveillance, sans pouvoir garantir un résultat."
-    ],
-    stage: [
-      "<b>Chacun vit le stage à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme.",
-      "<b>Deux jours pour vous, à votre rythme.</b> Chacun y reçoit ce qui est juste pour lui ; je vous accompagne avec bienveillance, sans pouvoir garantir un résultat."
-    ],
-    constellation: [
-      "<b>Chacun vit la constellation à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme.",
-      "<b>Votre histoire, votre rythme.</b> Ce que la constellation met en lumière est propre à chacun ; je vous accompagne avec douceur, sans pouvoir garantir un résultat."
-    ],
-    seance: [
-      "<b>Chacun ressent les séances à sa façon.</b> Je m'adapte à chaque personne et je vous accompagne avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme.",
-      "<b>Votre ressenti vous appartient.</b> Certaines personnes sentent un changement tout de suite, d'autres plus tard ou autrement : je ne peux pas garantir de résultat, mais je mets tout mon cœur à vous accompagner.",
-      "<b>À votre rythme.</b> Chaque séance agit différemment selon chacun et selon le moment : je vous accompagne avec bienveillance, sans pouvoir vous promettre un résultat précis.",
-      "<b>Un accompagnement, pas une promesse.</b> Je m'adapte à vous avec tout mon cœur ; ce que vous vivrez pendant et après la séance est propre à vous, et je ne peux pas en garantir le résultat.",
-      "<b>Chaque chemin est unique.</b> Ce qui se libère, et quand, dépend de chacun : je vous accompagne avec douceur, sans pouvoir assurer un résultat précis.",
-      "<b>Accueillez ce qui vient.</b> Chacun reçoit la séance à sa manière et à son rythme ; je fais de mon mieux pour vous, sans pouvoir garantir de résultat."
-    ]
-  }[mot];
+    : /guide|ange|intuiti|divinit|metatron|rayon/.test(txt) ? "recevoir et comprendre les messages des anges, des maîtres ascensionnés ou de vos guides"
+    : /magnetis|sono|soin|libera|nettoy|karma|transgen|entite|ame|constellation|blessure|trauma|multidim/.test(txt) ? "mener seul(e) des séances auprès d'autres personnes"
+    : "mettre en pratique seul(e) tout ce que nous aurons vu";
+  const ce = s.cat === "Enseignements" ? "cet enseignement" : "cet atelier", Ce = ce[0].toUpperCase() + ce.slice(1);
+  const V = [
+    `<b>Chacun avance à son rythme.</b> J'adapte ${ce} à chaque personne et je vous transmets des outils concrets. Je ne peux pas vous promettre qu'à la fin vous saurez ${ex} : cela dépend de chacun.`,
+    `<b>Chaque chemin est unique.</b> Savoir ${ex} vient avec le temps, la pratique et votre propre ouverture : je ne peux pas le garantir à l'issue de ${ce}.`,
+    `<b>Je vous transmets, vous cheminez.</b> ${Ce} vous donne des clés et des protocoles ; la façon dont ils s'ouvrent en vous vous appartient. Personne ne peut promettre qu'on saura ${ex} en sortant.`,
+    `<b>À votre rythme, avec douceur.</b> Certaines personnes ressentent tout de suite, d'autres ont besoin de plus de temps. Je ne garantis pas qu'après ${ce} vous saurez ${ex}.`,
+    `<b>Une porte qui s'ouvre, à votre façon.</b> Les capacités de chacun se développent différemment : je ne peux pas vous assurer qu'à la fin vous saurez ${ex}.`,
+    `<b>Un apprentissage, pas une promesse.</b> ${Ce} est un point de départ. Être capable de ${ex} demande souvent de la pratique, et cela reste propre à chacun.`,
+    `<b>Je fais ma part, vous faites la vôtre.</b> Je partage ce que je sais et je réponds à vos questions ; le chemin pour ${ex} se poursuit ensuite chez vous, à votre rythme, sans résultat garanti.`,
+    `<b>Chacun repart avec ce qui est juste pour lui.</b> Pour certains ce sera une première expérience, pour d'autres une vraie pratique : je ne peux pas promettre que vous saurez ${ex}.`,
+    `<b>Votre sensibilité vous est propre.</b> ${Ce} vous aide à la découvrir et à l'écouter, sans pouvoir garantir que vous saurez ${ex} dès la fin.`,
+    `<b>Patience et bienveillance envers vous-même.</b> On ne devient pas capable de ${ex} du jour au lendemain : ${ce} vous accompagne sur ce chemin, sans promesse de résultat.`,
+    `<b>Ici, pas d'obligation de réussite.</b> Vous apprenez, vous essayez, vous ressentez. Savoir ${ex} dépend de votre pratique et de votre chemin, et je ne peux pas vous le garantir.`,
+    `<b>Chaque personne est différente.</b> J'ajuste mes explications à ce que vous vivez, mais je ne peux pas vous assurer que ${ce} suffira pour ${ex}.`
+  ];
   return `<p class="sans-promesse" style="color:var(--doux);font-size:14.5px;margin-top:16px;border-left:3px solid var(--or);padding:4px 0 4px 12px">🌱 ${V[n % V.length]}</p>`;
 }
 function vueAvenir(s){

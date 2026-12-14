@@ -235,8 +235,8 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .noms-integrale .lien{font:inherit;color:inherit;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
 .bloc-abus-prog{margin:22px 0 30px;text-align:center}.boutons-prog{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #grilleProgrammes{margin-top:22px;text-align:left}
-.ouvrir-abus{padding:14px 22px;border-radius:999px;border:1px solid rgba(246,201,92,.6);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;cursor:pointer}
-.ouvrir-abus b{color:var(--or)}.ouvrir-abus:hover{background:rgba(255,255,255,.12)}
+.ouvrir-abus{padding:13px 22px;border-radius:999px;border:0;background:linear-gradient(90deg,#f6c95c,#f48fb1);color:#2a0a6e;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ouvrir-abus b{color:#2a0a6e;font-weight:800}.ouvrir-abus:hover{filter:brightness(1.06)}
 #grilleAbusProgHaut{margin-top:22px;text-align:left}
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
@@ -399,7 +399,7 @@ body{font-weight:400}
   <div class="page">
     <div class="barre">
       <a class="marque script" style="font-size:clamp(26px,3.4vw,34px)" href="#">L'Atelier fait d'Étoiles</a>
-      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#abus">Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a href="#soins" class="lien-ateliers" data-enseignements>📖 Mes enseignements</a><a href="#soins" class="lien-ateliers" data-famille="Stages">🌈 Mes stages</a><a href="#soins" class="lien-ateliers" data-famille="Constellations familiales">🌳 Constellations familiales</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
+      <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#blocProg" data-ouvrir-abus>Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a href="#soins" class="lien-ateliers" data-enseignements>📖 Mes enseignements</a><a href="#soins" class="lien-ateliers" data-famille="Stages">🌈 Mes stages</a><a href="#soins" class="lien-ateliers" data-famille="Constellations familiales">🌳 Constellations familiales</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
       <a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="#soins" data-enseignements>📖 Mes enseignements</a><a class="espace-tel" href="#soins" data-famille="Stages">🌈 Mes stages</a><a class="espace-tel" href="#soins" data-famille="Constellations familiales">🌳 Constellations familiales</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
     </div>
     <div class="ouverture-grille">
@@ -455,10 +455,10 @@ body{font-weight:400}
     <p class="programmes-intro">Plusieurs séances réunies pour avancer pas à pas, en profondeur.</p>
     <div id="vedette"></div>
     <!-- 14/12/2026 (Diwéra) : sous l'Intégrale, un bouton qui ouvre les programmes après un abus sexuel -->
-    <div class="bloc-abus-prog">
+    <div class="bloc-abus-prog" id="blocProg">
       <div class="boutons-prog">
         <button type="button" class="ouvrir-abus" data-ouvre="grilleProgrammes" aria-expanded="false">Les packs de séances : <b>découvrir ›</b></button>
-        <button type="button" class="ouvrir-abus" data-ouvre="grilleAbusProgHaut" aria-expanded="false">Si vous avez vécu un abus sexuel : <b>découvrir les programmes ›</b></button>
+        <button type="button" class="ouvrir-abus" id="boutonAbus" data-ouvre="grilleAbusProgHaut" aria-expanded="false">Si vous avez vécu un abus sexuel : <b>découvrir les programmes ›</b></button>
       </div>
       <div class="grille grille-programmes" id="grilleProgrammes" hidden></div>
       <div class="grille grille-programmes" id="grilleAbusProgHaut" hidden></div>
@@ -488,7 +488,7 @@ body{font-weight:400}
     <p style="text-align:center;margin-top:24px"><a class="btn" href="mailto:diwera.devienne@gmail.com">Écrire à Diwéra</a></p>
   </section>
 
-  <section id="abus" class="abus">
+  <section id="abus" class="abus" hidden>
     <div class="sur-titre">Un espace à part, avec douceur</div>
     <h2>Si vous avez vécu un abus sexuel</h2>
     <p class="abus-intro">Vous êtes ici dans un espace protégé. Toutes les séances qui accompagnent la libération des blessures laissées par un abus sexuel
@@ -855,6 +855,7 @@ document.querySelectorAll("[data-ateliers],[data-enseignements],[data-famille]")
   setTimeout(() => document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }));
 $("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}"${FAMILLES_DATEES.includes(f) ? " hidden" : ""}>${f}</button>`).join("");   // 14/12/2026 : ateliers, enseignements… s'ouvrent depuis « M'accompagner autrement »
+document.querySelectorAll("[data-ouvrir-abus]").forEach(a => a.addEventListener("click", () => { if ($("#grilleAbusProgHaut").hidden) $("#boutonAbus").click(); }));
 // 14/12/2026 (Diwéra) : packs et programmes abus repliés sous l'Intégrale ; un bouton ouvre l'un (et referme l'autre)
 document.querySelectorAll("[data-ouvre]").forEach(b => { b.dataset.texte = b.querySelector("b").textContent; b.addEventListener("click", () => {
   const ouvrir = $("#" + b.dataset.ouvre).hidden;
@@ -888,7 +889,7 @@ $("#ressentis").addEventListener("click", e => {
   c.innerHTML = `${encart}
     <div class="mini">${g.soins.map(soinPar).filter(Boolean).map(s => `<button type="button" data-voir="${s.id}"><img src="${image(s.img, 160)}" alt=""><span>${s.titre}<small>${euros(s.prix)}</small></span></button>`).join("")}</div>
     ${g.abus ? `<p class="abus-aide" style="margin:18px 0 0">Vous préférez avancer une étape à la fois ? Chaque séance de ces programmes existe aussi à l'unité : vous pouvez choisir seulement celle qui résonne en vous, puis revenir quand vous en ressentez l'appel.</p>
-    <p style="text-align:center;margin-top:14px"><a class="btn clair" href="#abus">Voir les séances à l'unité</a></p>` : ""}`;
+    <p style="text-align:center;margin-top:14px"><a class="btn clair" href="#titreListe">Voir les séances à l'unité</a></p>` : ""}`;
   c.hidden = false;
 });
 
@@ -990,7 +991,7 @@ function afficher(){
   // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles
   const seul = FAMILLES_DATEES.includes(filtre);
   // 14/12/2026 (Diwéra) : la recherche reste dans les enseignements, et dit « Rechercher un enseignement »
-  $("#filtres").hidden = seul; $(".recherche").hidden = seul && filtre !== "Enseignements";
+  $("#filtres").hidden = true;   // 14/12/2026 (Diwéra) : plus d'onglets Karma / Protection / Blessures / Après une agression $(".recherche").hidden = seul && filtre !== "Enseignements";
   $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : "Rechercher une séance : karma, confiance, protection…";
   $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul; $("#programmes").hidden = seul;
   $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";

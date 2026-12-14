@@ -40,6 +40,9 @@ a{color:inherit}
 .ciel .phrase{font-family:"Kaushan Script",cursive;font-size:clamp(22px,3.4vw,30px);line-height:1.25;color:#fff;text-shadow:0 1px 10px rgba(32,1,116,.5)}
 .retour{display:inline-block;margin-top:16px;font-size:14px;letter-spacing:.06em;color:#200174;text-decoration:none;background:rgba(255,255,255,.88);border-radius:99px;padding:7px 18px;box-shadow:0 4px 14px -6px rgba(32,1,116,.45)}
 .retour:hover{background:#fff}
+/* 14/12/2026 (Diwéra) : « chaque fenêtre qu'on ouvre, on doit pouvoir la refermer » */
+.fermer-espace{position:fixed;top:12px;right:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(90deg,#f6c95c,#f48fb1);color:#2a0a6e;font:600 14px Jost,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(244,143,177,.45)}
+@media(max-width:700px){#ciel{padding-top:52px!important}}
 .scintilles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 /* Étoiles comme le générique de début : croix fines dorées et blanches, un ciel pailleté */
 .scintille{position:absolute;opacity:0;animation:brille 3s ease-in-out infinite;transform:translate(-50%,-50%)}
@@ -103,6 +106,7 @@ input.code{letter-spacing:.5em;text-align:center;font-size:26px}
 </head>
 <body>
 
+<a class="fermer-espace" href="../" aria-label="Fermer mon espace et revenir à la boutique">✕ Fermer</a>
 <header class="ciel" id="ciel">
   <div class="cadre-haut" aria-hidden="true"></div>
   <div class="arc-ciel" aria-hidden="true"></div>

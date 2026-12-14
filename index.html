@@ -486,7 +486,7 @@ body{font-weight:400}
     </div>
   </section>
   <div class="entete-section">
-    <div><div class="sur-titre" id="surTitreListe">Les séances à l'unité</div><h2 id="titreListe">Toutes les séances</h2><button type="button" class="lien" id="retourTous" hidden style="margin-top:6px">← Voir toutes les séances</button></div>
+    <div><div class="sur-titre" id="surTitreListe">Les séances à l'unité</div><h2 id="titreListe">Toutes les séances</h2><button type="button" class="fermer-x" id="retourTous" hidden style="margin-top:10px">✕ Fermer</button></div>
     <nav class="filtres" id="filtres" aria-label="Choisir une famille de séances"></nav>
   </div>
   <div class="recherche"><input type="search" id="recherche" placeholder="Rechercher une séance : karma, confiance, protection…" aria-label="Rechercher une séance"></div>
@@ -885,12 +885,15 @@ let filtre = "Tous";
 // « Mes enseignements » : pareil, pour la famille « Enseignements » (13/12/2026)
 // « Mes stages » et « Constellations familiales » : pareil, avec data-famille (13/12/2026)
 document.querySelectorAll("[data-ateliers],[data-enseignements],[data-famille]").forEach(a => a.addEventListener("click", e => {
-  e.preventDefault(); const b = document.querySelector('#filtres button[data-f="' + (a.dataset.famille || (a.hasAttribute("data-enseignements") ? "Enseignements" : "Ateliers")) + '"]'); if (b) b.click();
+  e.preventDefault(); if (!FAMILLES_DATEES.includes(filtre)) posAvantFamille = window.scrollY; const b = document.querySelector('#filtres button[data-f="' + (a.dataset.famille || (a.hasAttribute("data-enseignements") ? "Enseignements" : "Ateliers")) + '"]'); if (b) b.click();
   setTimeout(() => document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }));
 $("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}"${FAMILLES_DATEES.includes(f) ? " hidden" : ""}>${f}</button>`).join("");   // 14/12/2026 : ateliers, enseignements… s'ouvrent depuis « M'accompagner autrement »
 document.querySelectorAll("[data-ouvrir-abus]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#boutonsAbus").scrollIntoView({ behavior: "smooth", block: "center" }); }));
-$("#retourTous").addEventListener("click", () => { const b = document.querySelector('#filtres button[data-f="Tous"]'); if (b) b.click(); });
+// 14/12/2026 (Diwéra) : « ✕ Fermer » referme la famille et ramène là où l'on était avant de l'ouvrir
+let posAvantFamille = null;
+$("#retourTous").addEventListener("click", () => { const y = posAvantFamille; const b = document.querySelector('#filtres button[data-f="Tous"]'); if (b) b.click();
+  const revenir = () => window.scrollTo({ top: y === null ? 0 : y, behavior: "instant" }); revenir(); requestAnimationFrame(revenir); setTimeout(revenir, 150); posAvantFamille = null; });
 $("#filtres").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f;
   document.querySelectorAll("#filtres button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filtre));
@@ -1144,7 +1147,7 @@ function afficher(){
   // 14/12/2026 (Diwéra) : la recherche reste dans les enseignements, et dit « Rechercher un enseignement »
   $("#filtres").hidden = true;   // 14/12/2026 (Diwéra) : plus d'onglets Karma / Protection / Blessures / Après une agression $(".recherche").hidden = seul && filtre !== "Enseignements";
   $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : filtre === "Ateliers" ? "Rechercher un atelier : tarot, pendule, Noël…" : "Rechercher une séance : karma, confiance, protection…";
-  $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = true;   // 14/12/2026 (Diwéra) : plus de « Voir toutes les séances » nulle part (ateliers, enseignements, stages, constellations)   // 14/12/2026 (Diwéra) : pas de « Voir toutes les séances » dans les ateliers
+  $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul;   // 14/12/2026 (Diwéra) : plus de « Voir toutes les séances », mais un bouton « ✕ Fermer » dans ateliers, enseignements, stages, constellations   // 14/12/2026 (Diwéra) : pas de « Voir toutes les séances » dans les ateliers
   $("#programmes").hidden = seul;
   $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";
   // 14/12/2026 (Diwéra) : dans « Enseignements », la liste de tout ce qui est proposé en petit, et l'invitation à demander les autres

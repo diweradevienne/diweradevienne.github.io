@@ -491,6 +491,7 @@ body{font-weight:400}
   <div class="recherche"><input type="search" id="recherche" placeholder="Rechercher une séance : karma, confiance, protection…" aria-label="Rechercher une séance"></div>
   <p class="rien" id="rien" hidden>Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.</p>
   <div class="intro-famille" id="introFamille" hidden></div>
+  <div class="bloc-abus-prog" id="blocDuo" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus" data-duo><span>Séances vidéo en duo avec Jean-Frédéric</span> <b>›</b></button></div></div>
   <div class="grille" id="grille"></div>
 
   <section id="autres-services" style="padding-top:60px">
@@ -610,7 +611,7 @@ const SOINS = [
     accroche:"Toutes mes séances réunies : blessures de l'âme, mémoires karmiques et familiales, karma amoureux, libération des blocages. Un chemin complet, à suivre à votre rythme, tranquillement chez vous.",
     pourVous:["Vous aimez avancer en profondeur, étape par étape","Vous souhaitez un accompagnement complet, à revoir quand vous en ressentez l'appel"] },
 
-  { id:"karma", cat:"Karma et lignée", horsIntegrale:true /* 14/12/2026 (Diwéra) : les karmas implantés ne font pas partie de l'Intégrale */, titre:"Et si ça n'était pas votre karma ?", prix:70,
+  { id:"karma", cat:"Karma et lignée", duo:"Jean-Frédéric" /* 14/12/2026 (Diwéra) : séance en duo avec Jean-Frédéric (karmas implantés) : hors Intégrale */, titre:"Et si ça n'était pas votre karma ?", prix:70,
     img:"8c1cfb_06be27bc90644447b5f2b7107c42dfe0~mv2.jpg",
     accroche:"Et si une partie de ce que vous vivez venait d'ailleurs ? Une séance pour libérer ce qui a été posé sur votre chemin et retrouver le vôtre, libre et lumineux.",
     pourVous:["Vous avez l'impression de porter un poids qui vous dépasse","Vous avez envie de retrouver votre propre chemin"] },
@@ -732,7 +733,9 @@ const SOINS = [
 const INTEGRALE_EN_PLUS = ["Séance de libération du karma amoureux"];
 const PRIX_SEANCE_INTEGRALE = 33.25, REMISE_INTEGRALE = 20;
 const simple = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !x.horsIntegrale
+// Séances vidéo en duo (Diwéra + Jean-Frédéric…) : champ duo:"Prénom", ou « en duo » dans le titre. Jamais dans l'Intégrale (14/12/2026).
+const estDuo = x => !!x.duo || /\ben duo\b/i.test(x.titre || "");
+const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !x.horsIntegrale && !estDuo(x)
   && !["Ateliers", "Enseignements", "Stages", "Constellations familiales"].includes(x.cat));
 const LISTE_INTEGRALE = () => { const vraies = SEANCES_INTEGRALE();
   return vraies.concat(INTEGRALE_EN_PLUS.filter(t => !vraies.some(x => simple(x.titre).includes(simple(t.replace(/^Séance de libération (du |de la |des )?/, "")))))
@@ -925,7 +928,8 @@ $("#recherche").addEventListener("input", e => { recherche = sansAccent(e.target
 // fiche d'un soin
 function vueFiche(id){
   const s = soinPar(id); if (s.avenir) return vueAvenir(s);
-  const retour = dlg.open && $("#contenuDlg .integrale-detail") ? `<button type="button" class="retour-integrale" data-integrale>← Revenir à l'Intégrale</button>` : "";
+  const retour = dlg.open && $("#contenuDlg .integrale-detail") ? `<button type="button" class="retour-integrale" data-integrale>← Revenir à l'Intégrale</button>`
+    : dlg.open && $("#contenuDlg .duo-detail") ? `<button type="button" class="retour-integrale" data-duo>← Revenir aux séances en duo</button>` : "";
   $("#contenuDlg").innerHTML = `<div class="fiche">${retour}
     <div class="pf"><img src="${image(s.img, 1000, 625)}" alt="${s.titre}"></div>
     <div class="sur-titre">${s.cat}</div><h2>${s.titre}</h2>
@@ -954,7 +958,17 @@ function vueIntegrale(){
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
   if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
 }
+function vueDuo(){
+  const L = SOINS.filter(estDuo);
+  $("#contenuDlg").innerHTML = `<div class="fiche duo-detail">
+    <div class="sur-titre">Séances vidéo</div><h2>Séances en duo avec Jean-Frédéric</h2>
+    <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric, pour une énergie encore plus complète. Touchez une séance pour voir sa photo et son descriptif.</p>
+    <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-duo]")) { vueDuo(); return; }
   if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }
   if (e.target.closest("[data-integrale]") && !e.target.closest(".ajouter,.proche")) { vueIntegrale(); return; }
   const v = e.target.closest("[data-voir]"); if (!v) return;
@@ -1009,7 +1023,7 @@ function afficher(){
         ${v.promo ? `<small>${v.promo} : <strong>${euros(v.prix)}</strong> au lieu de ${euros(v.prixAvant)}</small>` : `<small><strong>${euros(v.prix)}</strong></small>`}
         <small class="par-video"><b>${nI} vidéos</b> · chacune revient à <b>${fmtEuro(parI)}</b>${remI ? ` avec la remise de ${remI} %` : ""}</small>
         <small class="voir-integrale">Voir toutes les séances →</small></div></div>`;
-  const liste = AUTRES.filter(s => (filtre === "Tous" ? !FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier : s.cat === filtre) &&
+  const liste = AUTRES.filter(s => (filtre === "Tous" ? !FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier && (recherche || !estDuo(s)) : s.cat === filtre) &&
     (!recherche || trouve(sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;
   // 13-14/12/2026 (Diwéra) : constellations, stages, ateliers, enseignements : on ne montre qu'eux, sans les petits onglets des autres familles
@@ -1022,6 +1036,7 @@ function afficher(){
   // 14/12/2026 (Diwéra) : dans « Enseignements », la liste de tout ce qui est proposé en petit, et l'invitation à demander les autres
   const ens = filtre === "Enseignements" && !recherche;
   $("#introFamille").hidden = !ens;
+  $("#blocDuo").hidden = !(filtre === "Tous" && !recherche && SOINS.some(estDuo));
   if (ens) $("#introFamille").innerHTML = `<p class="noms-ens">${AUTRES.filter(x => x.cat === "Enseignements").map(x => `<button type="button" class="lien" data-voir="${x.id}">${x.titre}</button>`).join("")}</p>
     <p class="autres-ens">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>`;
   $("#rien").hidden = liste.length > 0;

@@ -848,6 +848,10 @@ for (let i = 0; i < 110; i++) {           // étoiles en croix qui scintillent (
   sc.appendChild(e);
 }
 $("#lienSite").href = REGLAGES.site;
+// 14/12/2026 (Diwéra) : sur un téléphone, les liens vers son site Wix ouvrent la version TÉLÉPHONE du site
+// (?showMobileView=true force Wix à l'envoyer, même si le téléphone demande la version ordinateur). Sur ordinateur : rien ne change.
+{ const estTelephone = Math.min(screen.width, screen.height) < 600 || /iPhone|Android.+Mobile/.test(navigator.userAgent);
+  if (estTelephone) document.querySelectorAll('a[href*="wixsite.com"]').forEach(a => { const u = new URL(a.href); u.searchParams.set("showMobileView", "true"); a.href = u.href; }); }
 $("#contactPied").href = "mailto:" + REGLAGES.email; $("#contactPied").textContent = REGLAGES.email;
 
 const VEDETTE = SOINS.find(s => s.vedette);

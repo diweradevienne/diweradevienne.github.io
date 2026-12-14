@@ -257,6 +257,7 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
+.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
@@ -499,7 +500,7 @@ body{font-weight:400}
     <h2 style="font-size:clamp(32px,4.5vw,48px);margin:10px 0 10px">Les autres chemins que je propose</h2>
     <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
     <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
-      <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p></article>
+      <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p><a class="ouvrir-abus" href="https://latelierfaitdetoiles.wixsite.com/monsite" target="_blank" rel="noopener" style="margin-top:6px;width:100%;text-decoration:none;box-sizing:border-box;display:flex;gap:10px;justify-content:space-between;align-items:center"><span>Découvrir ce que je propose sur mon site</span><b>›</b></a><a class="ouvrir-abus" href="mailto:diwera.devienne@gmail.com?subject=Rendez-vous%20%3A%20s%C3%A9ance%20%C3%A9nerg%C3%A9tique%20individuelle" style="margin-top:6px;width:100%;text-decoration:none;box-sizing:border-box;display:flex;gap:10px;justify-content:space-between;align-items:center"><span>✉️ Prendre rendez-vous par e-mail</span><b>›</b></a></article>
       <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><button type="button" class="ouvrir-abus pack" data-duo-cecile style="margin-top:6px;width:100%"><img src="seances/duo-cecile.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Cécile</span><b>›</b></button><button type="button" class="ouvrir-abus pack" data-duo-visio style="margin-top:6px;width:100%"><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Jean-Frédéric</span><b>›</b></button></article>
       <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
       <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Découvrir les constellations ›</span></article>
@@ -1123,7 +1124,12 @@ function afficher(){
   $("#rien").textContent = FAMILLES_DATEES.includes(filtre) && !recherche
     ? (filtre === "Constellations familiales" ? "Les prochaines " : "Les prochains ") + filtre.toLowerCase() + " arrivent bientôt ✨ Revenez très vite, ou écrivez-moi pour être prévenu(e) : je vous réponds avec plaisir."
     : "Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.";
-  $("#grille").innerHTML = liste.map(carteSoin).join("");
+  // 14/12/2026 (Diwéra) : « Toutes les séances » = une simple liste de noms (comme l'Intégrale) ; la fiche (photo, dessin, texte) s'ouvre seulement en touchant un nom
+  const enListe = filtre === "Tous";
+  $("#grille").className = enListe ? "liste-unite" : "grille";
+  $("#grille").innerHTML = enListe
+    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");
   $("#nbPanier").textContent = panier.length;

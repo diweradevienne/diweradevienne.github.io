@@ -272,6 +272,7 @@ body.famille-seule #soins{padding-top:24px}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
 /* 14/12/2026 (Diwéra) : les ateliers et les enseignements en petits tableaux interactifs, avec des étoiles qui scintillent (toutes saisons, rien de Noël) */
+.cadre-famille{max-width:640px;margin:4px 0 22px;padding:0}.cadre-famille .image{border-radius:18px;overflow:hidden}.cadre-famille img{width:100%;display:block}
 .tableaux-ateliers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:6px 0 24px}
 @media(min-width:760px){.tableaux-ateliers{grid-template-columns:repeat(3,1fr)}}
 .tableau-atelier{position:relative;display:flex;flex-direction:column;padding:0;border:1.5px solid rgba(240,200,110,.75);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;box-shadow:0 6px 22px rgba(10,0,60,.35);transition:transform .25s,box-shadow .25s;animation:carteArrive .5s both}
@@ -1343,8 +1344,11 @@ function afficher(){
     : "Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.";
   // 14/12/2026 (Diwéra) : « Toutes les séances » = une simple liste de noms (comme l'Intégrale) ; la fiche (photo, dessin, texte) s'ouvre seulement en touchant un nom
   // 14/12/2026 (Diwéra) : les ateliers aussi = un petit sommaire de noms cliquables, juste sous la recherche (la fiche s'ouvre au toucher)
-  const enListe = filtre === "Tous";
-  const enTableaux = filtre === "Ateliers" || filtre === "Enseignements";   // 14/12/2026 (Diwéra) : petits tableaux interactifs
+  const enListe = filtre === "Tous" || filtre === "Ateliers" || filtre === "Enseignements";
+  const enTableaux = false;   // 14/12/2026 : les petits tableaux par sujet ont été retirés (pas ce qu'elle voulait)
+  // 14/12/2026 (Diwéra) : UN SEUL grand cadre en haut, avec « Mes enseignements » / « Mes ateliers », étoiles et flocons qui scintillent, puis la liste des noms
+  const cadre = !recherche && ({ Enseignements: "seances/enseignement-cadre.jpg?v=1", Ateliers: "seances/atelier-cadre.jpg?v=1" })[filtre];
+  const cadreHTML = cadre ? `<article class="soin cadre-famille"><div class="image"><img src="${cadre}" alt="${filtre === "Enseignements" ? "Mes enseignements" : "Mes ateliers"}"></div></article>` : "";   // 14/12/2026 (Diwéra) : petits tableaux interactifs
   $("#grille").className = enListe ? "liste-unite" : enTableaux ? "liste-unite" : "grille";
   $("#grille").innerHTML = enTableaux
     ? (liste.length ? `<div class="tableaux-ateliers">${liste.map((x, i) => `<button type="button" class="tableau-atelier" data-voir="${x.id}" style="animation-delay:${i * 70}ms">
@@ -1352,7 +1356,7 @@ function afficher(){
         <span class="t">${x.titre}</span>${x.sous ? `<small>${x.sous}</small>` : ""}
         <span class="etoile e1">✦</span><span class="etoile e2">✧</span><span class="etoile e3">✦</span></button>`).join("")}</div>` : "")
     : enListe
-    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? cadreHTML + (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");

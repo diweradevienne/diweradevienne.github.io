@@ -1225,12 +1225,14 @@ function codeValide(nom){
   const j = aujourdhui(); if ((c.du && j < c.du) || (c.au && j > c.au)) return null;
   return c;
 }
-const concerne = (c, id) => c && (c.seances === "toutes" || (c.seances || []).includes(id.split("@")[0]));
+const concerne = (c, id) => c && !SANS_PROMO.includes(id.split("@")[0]) && (c.seances === "toutes" || (c.seances || []).includes(id.split("@")[0]));
 /* REMISE SUR LES PACKS (14/12/2026, Diwéra) : plus on prend de packs, plus la remise monte.
    1 pack : −5 % · 2 packs : −10 % · 3 packs ou plus : −15 %. Une séance déjà comprise dans un autre pack du panier
    n'est jamais payée deux fois. RÈGLE D'OR : une vidéo ne revient JAMAIS à moins de 33 € (PRIX_MIN_VIDEO).
    Les programmes « après un abus sexuel » ne sont pas concernés (ils sont déjà à moitié prix). */
 const REMISE_PACKS = [0, 5, 10, 15], PRIX_MIN_VIDEO = 33;
+// 14/12/2026 (Diwéra) : les programmes après un abus gardent leur prix (150 € et 300 €) mais n'ont droit à AUCUNE promo ni remise.
+const SANS_PROMO = ["pack1", "programme2", "programme"];
 const estPackRemise = id => /^pack-/.test(id.split("@")[0]) && !id.endsWith("@proche");
 const packsDuPanier = () => panier.filter(estPackRemise);
 const packsComptes = () => packsDuPanier().filter(x => detailPack(x).aPayer > 0).length;   // un pack déjà tout compris dans un autre ne compte pas
@@ -1249,9 +1251,13 @@ function prixPanier(id){
   let p = article(id).prix;
   const pack = estPackRemise(id) ? detailPack(id) : null;
   if (pack) p = pack.base;
+  if (SANS_PROMO.includes(id.split("@")[0])) return article(id).prix;   // programmes abus : leur prix, sans aucune promo
   const c = codeValide(codePromo);
   if (concerne(c, id)) p = c.moins ? p - c.moins : p * (100 - (c.remise || 0)) / 100;
   if (pack) { p = p * (100 - remisePacks()) / 100; p = Math.max(p, PRIX_MIN_VIDEO * pack.aPayer); }
+  // Plancher pour TOUT code promo futur : une vidéo jamais sous 33 € (sauf si le prix de base est déjà plus bas)
+  const sp = soinPar(id), nVid = sp && sp.contenu ? sp.contenu.length : sp && sp.id === "integrale" ? LISTE_INTEGRALE().length : 1;
+  if (sp && !sp.atelier && !pack) p = Math.max(p, Math.min(article(id).prix, PRIX_MIN_VIDEO * nVid));
   return Math.max(0, Math.round(p * 100) / 100);
 }
 const titrePanier = id => article(id).titre + (estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? " (" + (remisePacks() ? "remise packs −" + remisePacks() + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");

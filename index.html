@@ -453,7 +453,7 @@ body{font-weight:400}
     <div class="foyer-titre">Une séance pour tout votre foyer</div>
     <p>Chaque personne qui vit sous le même toit, dans le même foyer, peut profiter de la séance en vidéo, sans rien payer de plus.</p>
     <p>Pour un proche qui vit ailleurs, même de votre famille, la séance lui est proposée à <b>33 €</b> au lieu du plein tarif, pour qu'il puisse en profiter lui aussi.
-      Et si vous souhaitez la lui partager, choisissez simplement « Pour un proche · 33 € » sous la séance.</p>
+      Et si vous souhaitez la lui partager, choisissez simplement « Pour un proche · 33 € » sous la séance. Seule exception : les séances vidéo en duo avec Jean-Frédéric restent au plein tarif ; pour les offrir, demandez-nous d'abord notre accord.</p>
     <p>Ce tarif de 33 € est réservé aux personnes qui ont <b>déjà pris cette séance pour elles-mêmes</b>.</p>
     <p class="echange">Dans un nettoyage karmique, comme dans toute séance énergétique, l'échange fait partie du chemin : toute peine mérite salaire.
       C'est ce qui rend l'ensemble juste, pour vous comme pour moi.</p>
@@ -802,7 +802,7 @@ const promoHTML = s => s.promo ? `<div class="promo">${s.promo} : ${euros(s.prix
 const image = (nom, l, h) => nom.startsWith("seances/") ? nom : `https://static.wixstatic.com/media/${nom}/v1/fill/w_${l},h_${h || l},al_c,q_85,enc_auto/${nom}`;
 const $ = s => document.querySelector(s);
 let panier = [];
-try { panier = JSON.parse(localStorage.getItem("panier-diwera") || "[]").filter(id => SOINS.some(s => s.id === id.split("@")[0])); } catch(e) {}
+try { panier = JSON.parse(localStorage.getItem("panier-diwera") || "[]").filter(id => SOINS.some(s => s.id === id.split("@")[0] && (!id.endsWith("@proche") || !estDuo(s)))); } catch(e) {}
 const sauver = () => { try { localStorage.setItem("panier-diwera", JSON.stringify(panier)); } catch(e) {} };
 
 // étoiles comme le générique de début : un ciel pailleté, plus dense en haut
@@ -899,7 +899,8 @@ $("#filtres").addEventListener("click", e => {
 // trouver mon soin
 const soinPar = id => SOINS.find(s => s.id === id.split("@")[0]);
 const PRIX_PROCHE = 33;
-const pourProche = s => !s.vedette && s.cat !== "Programmes" && s.prix > PRIX_PROCHE;
+// Séances en duo avec Jean-Frédéric : jamais au tarif proche automatique (demande de Diwéra, 14/12/2026) : il faut leur demander d'abord.
+const pourProche = s => !s.vedette && s.cat !== "Programmes" && !estDuo(s) && s.prix > PRIX_PROCHE;
 const article = id => { const s = soinPar(id); return id.endsWith("@proche")
   ? { titre: s.titre + " — pour un proche (autre foyer)", prix: PRIX_PROCHE } : { titre: s.titre, prix: s.prix }; };
 $("#ressentis").innerHTML = GUIDE.map((g, i) => `<button type="button" aria-pressed="false" data-g="${i}">${g.ressenti}</button>`).join("");
@@ -941,7 +942,7 @@ function vueFiche(id){
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si :</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
-    <div class="pratique">${s.atelier ? "<b>Format</b><span>" + (MOT_FAMILLE[s.cat] || ["Atelier"])[0] + " en direct, " + (s.quand || "mercredi 16 décembre à 20h30") + " (" + (s.duree || "1 à 2 heures") + ")</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${s.contenu && s.contenu.length ? "<br>soit " + fmtEuro(s.prix / s.contenu.length) + " la séance (" + s.contenu.length + " séances)" : ""}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : ""}</span></div>
+    <div class="pratique">${s.atelier ? "<b>Format</b><span>" + (MOT_FAMILLE[s.cat] || ["Atelier"])[0] + " en direct, " + (s.quand || "mercredi 16 décembre à 20h30") + " (" + (s.duree || "1 à 2 heures") + ")</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${s.contenu && s.contenu.length ? "<br>soit " + fmtEuro(s.prix / s.contenu.length) + " la séance (" + s.contenu.length + " séances)" : ""}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : estDuo(s) && !s.vedette && s.cat !== "Programmes" ? "<br>Séance en duo avec Jean-Frédéric : pas de tarif à 33 € pour un proche. Pour l'offrir, demandez-nous d'abord notre accord." : ""}</span></div>
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${s.atelier ? (MOT_FAMILLE[s.cat] || [0, "Cet atelier"])[1] : "Cette séance"} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
@@ -1054,7 +1055,8 @@ document.addEventListener("click", e => {
 });
 
 const bouton = s => { const dans = panier.includes(s.id); return `<button class="ajouter${dans ? " ajoute" : ""}" data-id="${s.id}">${dans ? "Dans le panier ✓" : "Ajouter"}</button>`; };
-const boutonProche = s => { if (!pourProche(s)) return ""; const id = s.id + "@proche", dans = panier.includes(id);
+const boutonProche = s => { if (estDuo(s) && !s.vedette && s.cat !== "Programmes") return `<small style="display:block;text-align:right;color:var(--doux);font-size:12.5px;padding-top:6px">Pour l'offrir à un proche, demandez-nous d'abord notre accord</small>`;
+  if (!pourProche(s)) return ""; const id = s.id + "@proche", dans = panier.includes(id);
   return `<button class="proche${dans ? " ajoute" : ""}" data-id="${id}">${dans ? "Pour un proche ✓" : "Pour un proche · " + euros(PRIX_PROCHE)}</button>`; };
 const pourVous = s => `<details><summary>Cette séance est faite pour vous si :</summary><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul></details>`;
 // 13/12/2026 : sujets installés sans date ni prix (AVENIR, installer_sujets.py) : on lit ce qu'on va apprendre, et on peut écrire à Diwéra

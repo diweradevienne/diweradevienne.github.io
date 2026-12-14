@@ -702,23 +702,23 @@ const SOINS = [
     img:"8c1cfb_021f19b152744387868c49e20717c14b~mv2.jpg",
     accroche:"Un espace doux et protégé pour commencer à déposer la douleur et retrouver la confiance.",
     pourVous:["Une tristesse, une colère ou une douleur restent présentes","Vous avez envie de vous ouvrir de nouveau, à votre rythme"] },
-  { id:"pack-souverainete", cat:"Programmes", contenu:["confiance","illegitimite","devalorisation","integrite","ego","envoutement","emprises","transgen"], titre:"Pack Retrouver sa souveraineté", prix:315,
+  { id:"pack-souverainete", cat:"Programmes", contenu:["confiance","illegitimite","devalorisation","integrite","ego","envoutement","emprises","transgen"], titre:"Pack Retrouver sa souveraineté", prix:345,
     img:"seances/pack_souverainete.jpg",
     accroche:"Huit séances réunies pour reprendre pleinement votre place, retrouver votre libre arbitre, votre confiance et votre paix intérieure. Un chemin de souveraineté, à votre rythme.",
     pourVous:["Vous avez envie de retrouver votre pouvoir intérieur","Vous souhaitez reprendre votre juste place et votre libre arbitre"] },
-  { id:"pack-confiance", cat:"Programmes", contenu:["confiance","devalorisation","illegitimite"], titre:"Pack Je retrouve ma confiance en moi", prix:120,
+  { id:"pack-confiance", cat:"Programmes", contenu:["confiance","devalorisation","illegitimite"], titre:"Pack Je retrouve ma confiance en moi", prix:135,
     img:"seances/pack_confiance.jpg",
     accroche:"Trois séances pour vous accompagner avec douceur sur le chemin de la confiance en vous : libération de la blessure du manque de confiance et d'estime de soi, de la dévalorisation et de l'illégitimité.",
     pourVous:["Vous doutez souvent de vous et de votre valeur","Vous avez envie de vous retrouver, en confiance et en douceur"] },
-  { id:"pack-trahison", cat:"Programmes", contenu:["trahison","injustice","humiliation"], titre:"Pack Me libérer des blessures d'une trahison", prix:120,
+  { id:"pack-trahison", cat:"Programmes", contenu:["trahison","injustice","humiliation"], titre:"Pack Me libérer des blessures d'une trahison", prix:135,
     img:"seances/pack_trahison.jpg",
     accroche:"Trois séances pour libérer les blessures laissées par une trahison, une injustice ou une humiliation. Laisser tomber les chaînes et retrouver la confiance en la vie.",
     pourVous:["Vous portez une blessure de trahison, d'injustice ou d'humiliation","Vous avez envie de vous ouvrir de nouveau, en paix"] },
-  { id:"pack-choc", cat:"Programmes", contenu:["cristal","integrite","intrusion"], titre:"Pack Apaiser un choc présent", prix:120,
+  { id:"pack-choc", cat:"Programmes", contenu:["cristal","integrite","intrusion"], titre:"Pack Apaiser un choc présent", prix:135,
     img:"seances/pack_choc.jpg",
     accroche:"Trois séances pour libérer en douceur les mémoires d'un choc qui reste présent : dé-cristallisation des mémoires traumatiques, libération de la blessure d'intrusion et de la perte d'intégrité.",
     pourVous:["Un choc, un souvenir difficile reste très présent","Vous avez envie de retrouver légèreté et sentiment de sécurité"] },
-  { id:"pack-emprises", cat:"Programmes", contenu:["emprises","envoutement","entites","cristal"], titre:"Pack Me libérer des emprises et des influences", prix:175,
+  { id:"pack-emprises", cat:"Programmes", contenu:["emprises","envoutement","entites","cristal"], titre:"Pack Me libérer des emprises et des influences", prix:198,
     img:"seances/pack_emprises.jpg",
     accroche:"Quatre séances pour vous libérer de ce qui pèse sur vous de l'extérieur et retrouver votre espace intérieur : libération des emprises, désenvoûtement, libération des entités, et dé-cristallisation des mémoires traumatiques pour apaiser ce qui reste.",
     pourVous:["Vous vous sentez sous l'emprise d'une personne, d'une situation ou d'une énergie qui n'est pas la vôtre","Vous avez envie de retrouver votre espace, votre liberté et votre paix intérieure"] },
@@ -977,7 +977,8 @@ function vueFiche(id){
 }
 // 14/12/2026 (Diwéra) : l'Intégrale cliquable : toutes ses séances, chacune avec son image et son descriptif.
 // La liste se fait toute seule à partir des séances de la boutique : une nouvelle vidéo y apparaît d'elle-même.
-// 14/12/2026 (Diwéra) : sur chaque pack, le prix d'une vidéo et l'économie par rapport aux séances prises une à une
+// 14/12/2026 (Diwéra) : sur chaque pack, la remise et l'économie par rapport aux séances prises une à une.
+// JAMAIS le prix d'une vidéo devant les clients sur les packs (sa demande du 14/12). SEULE EXCEPTION, voulue par elle : l'Intégrale garde « chaque vidéo revient à … ».
 function messageSansPromo(s){
   const seul = (s.contenu || []).map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0), pc = seul ? Math.round((1 - s.prix / seul) * 100) : 0;
   return `<p class="remise-packs">💛 Ce programme est déjà ${pc >= 50 ? "à moitié prix" : `à −${pc} %`} par rapport aux séances prises une à une, pour vous accompagner au mieux. C'est pourquoi il ne peut pas bénéficier de promotions ou de remises supplémentaires.</p>`;
@@ -986,7 +987,7 @@ function parVideoPack(s){
   const L = (s.contenu || []).map(soinPar).filter(Boolean); if (!L.length) return "";
   const par = Math.round(s.prix / L.length * 100) / 100, seul = L.reduce((t, x) => t + x.prix, 0), gain = Math.round((seul - s.prix) * 100) / 100;
   const pc = seul ? Math.round((1 - s.prix / seul) * 100) : 0;
-  return `${pc > 0 && !SANS_PROMO.includes(s.id) ? `<p class="par-video-pack" style="font-size:16.5px">✨ <b>En prenant le pack, vous avez −${pc} % de remise</b> : ${fmtEuro(s.prix)} au lieu de ${fmtEuro(seul)}</p>` : ""}<p class="par-video-pack"><b>${L.length} vidéos</b> · chacune vous revient à <b>${fmtEuro(par)}</b>${gain > 0 ? ` au lieu de ${fmtEuro(Math.round(seul / L.length * 100) / 100)} · <b>${fmtEuro(gain)} économisés</b> par rapport aux séances prises une à une` : ""}</p>`;
+  return `${pc > 0 && !SANS_PROMO.includes(s.id) ? `<p class="par-video-pack" style="font-size:16.5px">✨ <b>En prenant le pack, vous avez −${pc} % de remise</b> : ${fmtEuro(s.prix)} au lieu de ${fmtEuro(seul)}</p>` : ""}<p class="par-video-pack"><b>${L.length} vidéos</b>${gain > 0 ? ` · <b>${fmtEuro(gain)} économisés</b> par rapport aux séances prises une à une` : ""}</p>`;
 }
 function vueIntegrale(){
   const v = VEDETTE, L = LISTE_INTEGRALE(), n = L.length, par = Math.round(v.prix / n * 100) / 100;
@@ -1251,10 +1252,10 @@ function codeValide(nom){
 }
 const concerne = (c, id) => c && !SANS_PROMO.includes(id.split("@")[0]) && (c.seances === "toutes" || (c.seances || []).includes(id.split("@")[0]));
 /* REMISE SUR LES PACKS (14/12/2026, Diwéra) : plus on prend de packs, plus la remise monte.
-   (modifié le 14/12 : 1 pack : 0 % · 2 packs : −5 % · 3 packs ou plus : −10 %, en plus des −20 % du pack). Une séance déjà comprise dans un autre pack du panier
+   (modifié le 14/12 : 1 pack : 0 % · 2 packs : −5 % · 3 packs ou plus : −10 %, en plus des −10 % du pack ; avant le 14/12 au soir : −20 %). Une séance déjà comprise dans un autre pack du panier
    n'est jamais payée deux fois. RÈGLE D'OR : une vidéo ne revient JAMAIS à moins de 33 € (PRIX_MIN_VIDEO).
    Les programmes « après un abus sexuel » ne sont pas concernés (ils sont déjà à moitié prix). */
-const REMISE_PACKS = [0, 0, 5, 10];   // 14/12 (Diwéra) : chaque pack a déjà −20 % ; 1 pack : rien de plus · 2 packs : −5 % en plus · 3 packs et + : −10 % en plus
+const REMISE_PACKS = [0, 0, 5, 10];   // 14/12 (Diwéra) : chaque pack a déjà −10 % ; 1 pack : rien de plus · 2 packs : −5 % en plus · 3 packs et + : −10 % en plus
 // 14/12/2026 (Diwéra) : les programmes après un abus gardent leur prix (150 € et 300 €) mais n'ont droit à AUCUNE promo ni remise.
 const SANS_PROMO = ["pack1", "programme2", "programme"];
 const estPackRemise = id => /^pack-/.test(id.split("@")[0]) && !id.endsWith("@proche");
@@ -1298,7 +1299,7 @@ function prixPanier(id){
 }
 const titrePanier = id => article(id).titre + (estPackRemise(id) && (remiseDuPack(id) || detailPack(id).enDouble) ? " (" + (remiseDuPack(id) ? "remise " + (remiseDuPack(id) === 5 ? "2e" : "3e") + " pack −" + remiseDuPack(id) + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
 const total = () => Math.round(panier.reduce((t, id) => t + prixPanier(id), 0) * 100) / 100;
-// 14/12/2026 (Diwéra) : le panier montre le calcul : prix normal − remise du pack (20 %) = prix du pack, puis la remise en plus
+// 14/12/2026 (Diwéra) : le panier montre le calcul : prix normal − remise du pack (10 %, depuis le 14/12 ; avant : 20 %) = prix du pack, puis la remise en plus
 const prixNormal = id => { const sp = soinPar(id); return sp && sp.contenu && !id.endsWith("@proche") ? sp.contenu.map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0) : article(id).prix; };
 function detailLigne(id){
   const st = 'style="display:block;color:var(--doux);margin:-6px 0 10px;font-size:13.5px"';
@@ -1327,10 +1328,10 @@ function vuePanier(){
     ${recapRemise()}
     <div class="total"><span>Total</span><span>${euros(total())}</span></div>
     ${panier.some(id => SANS_PROMO.includes(id.split("@")[0])) ? `<p class="remise-packs">💛 Le programme après un abus a déjà un prix très réduit : il ne peut pas bénéficier de promotions ou de remises supplémentaires.</p>` : ""}
-    ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −20 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur celui-ci, et −10 % sur le 3ᵉ pack et les suivants.</p>`
+    ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −10 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur celui-ci, et −10 % sur le 3ᵉ pack et les suivants.</p>`
       : packsComptes() >= 2 ? (remisePacksVoulue
       ? `<p class="remise-packs">🎁 Remise en plus appliquée ✓ : −5 % sur le 2ᵉ pack${packsComptes() >= 3 ? ", −10 % sur le 3ᵉ pack et les suivants" : " · avec un 3ᵉ pack, −10 % en plus sur celui-ci"}</p>`
-      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise en plus sur mes packs</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">En plus des −20 % de chaque pack : −5 % sur le 2ᵉ pack · −10 % sur le 3ᵉ pack et les suivants</p>`) : ""}
+      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise en plus sur mes packs</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">En plus des −10 % de chaque pack : −5 % sur le 2ᵉ pack · −10 % sur le 3ᵉ pack et les suivants</p>`) : ""}
     <div class="code-promo" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px">
       <label for="code" style="margin:0">Code promo</label>
       <input type="text" id="code" value="${codePromo}" autocomplete="off" style="flex:1;min-width:120px;text-transform:uppercase">

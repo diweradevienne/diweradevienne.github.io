@@ -254,6 +254,9 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
 .int-seance{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
+.liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
+.liste-integrale small{color:var(--doux)}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
@@ -607,7 +610,7 @@ const SOINS = [
     accroche:"Toutes mes séances réunies : blessures de l'âme, mémoires karmiques et familiales, karma amoureux, libération des blocages. Un chemin complet, à suivre à votre rythme, tranquillement chez vous.",
     pourVous:["Vous aimez avancer en profondeur, étape par étape","Vous souhaitez un accompagnement complet, à revoir quand vous en ressentez l'appel"] },
 
-  { id:"karma", cat:"Karma et lignée", titre:"Et si ça n'était pas votre karma ?", prix:70,
+  { id:"karma", cat:"Karma et lignée", horsIntegrale:true /* 14/12/2026 (Diwéra) : les karmas implantés ne font pas partie de l'Intégrale */, titre:"Et si ça n'était pas votre karma ?", prix:70,
     img:"8c1cfb_06be27bc90644447b5f2b7107c42dfe0~mv2.jpg",
     accroche:"Et si une partie de ce que vous vivez venait d'ailleurs ? Une séance pour libérer ce qui a été posé sur votre chemin et retrouver le vôtre, libre et lumineux.",
     pourVous:["Vous avez l'impression de porter un poids qui vous dépasse","Vous avez envie de retrouver votre propre chemin"] },
@@ -940,13 +943,10 @@ function vueIntegrale(){
     <div class="sur-titre">Le chemin complet</div><h2>${v.titre}</h2>
     ${promoGrand(v)}
     <p class="compte-integrale"><b>${n} séances réunies</b> · soit environ <b>${fmtEuro(par)}</b> par séance vidéo</p>
-    <p style="color:var(--doux);font-size:14px;margin:4px 0 18px">Touchez une séance pour tout savoir sur elle.</p>
-    ${L.map((x, k) => x.id ? `<section class="int-seance">
-      <div class="int-img" data-voir="${x.id}"><img loading="lazy" src="${image(x.img, 640)}" alt="${x.titre}"></div>
-      <div><h3 data-voir="${x.id}">${x.titre}</h3><div class="int-famille">${x.cat}</div><p>${x.accroche}</p>
-      <details><summary>Lire le descriptif</summary>${DESCRIPTIFS[x.id] ? `<div class="descriptif">${DESCRIPTIFS[x.id]}</div>` : `<ul>${(x.pourVous || []).map(y => `<li>${y}</li>`).join("")}</ul>`}</details></div>
-    </section>` : `<section class="int-seance"><div class="int-img int-bientot">✨</div>
-      <div><h3>${x.titre}</h3><div class="int-famille">Bientôt disponible</div><p>La vidéo est en préparation : elle sera ajoutée à votre Intégrale dès sa sortie, sans rien payer de plus.</p></div></section>`).join("")}
+    <p style="color:var(--doux);font-size:14px;margin:4px 0 18px">Touchez une séance pour voir sa photo et son descriptif.</p>
+    <ol class="liste-integrale">${L.map(x => x.id
+      ? `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`
+      : `<li><span>${x.titre}</span> <small>(bientôt disponible : la vidéo sera ajoutée sans rien payer de plus)</small></li>`).join("")}</ol>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
   if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
 }

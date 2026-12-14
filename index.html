@@ -257,7 +257,7 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
-.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
+.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
@@ -1132,7 +1132,7 @@ function afficher(){
   const enListe = filtre === "Tous";
   $("#grille").className = enListe ? "liste-unite" : "grille";
   $("#grille").innerHTML = enListe
-    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "") + (!recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");

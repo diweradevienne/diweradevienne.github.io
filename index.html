@@ -442,6 +442,14 @@ body{font-weight:400}
 .ouverture .sur-titre{color:#fff;font-weight:600;font-size:13px;text-shadow:0 0 1px rgba(32,1,116,.9),0 1px 3px rgba(32,1,116,.85),0 0 14px rgba(32,1,116,.6)}
 .ouverture .phrase{color:#fff !important;font-weight:500;text-shadow:0 0 1px rgba(32,1,116,.9),0 1px 3px rgba(32,1,116,.85),0 0 16px rgba(32,1,116,.6) !important}
 .ouverture .liens a{font-weight:500}
+#blocProg,#meditations,#comment,#soins{scroll-margin-top:16px}
+/* 14/12/2026 (Diwéra) : sur ordinateur, le menu du haut ressemble à de vrais boutons (avant : simple texte, « pas cliquable » pour elle) */
+@media (min-width:641px){
+.barre .liens{flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.ouverture .barre .liens a{display:inline-block;white-space:nowrap;cursor:pointer;font:500 14px/1.2 Jost,sans-serif;letter-spacing:.03em;color:#200174;
+  background:rgba(255,255,255,.82);border:1.5px solid rgba(255,255,255,.95);border-radius:99px;padding:8px 15px;box-shadow:0 6px 16px -8px rgba(32,1,116,.55);transition:transform .15s,background .15s,box-shadow .15s}
+.ouverture .barre .liens a:hover,.ouverture .barre .liens a:focus-visible{background:linear-gradient(90deg,#ffe6a8,#ffc7e1);transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(32,1,116,.6);color:#200174}
+}
 .protection{font-weight:300}
 .sur-titre,.soin .cat,.fiche h4,.medit .gratuit{font-weight:600}
 .soin .cat,.medit .gratuit,.fiche h4{font-size:12.5px}

@@ -1138,8 +1138,9 @@ function afficher(){
   const seul = FAMILLES_DATEES.includes(filtre);
   // 14/12/2026 (Diwéra) : la recherche reste dans les enseignements, et dit « Rechercher un enseignement »
   $("#filtres").hidden = true;   // 14/12/2026 (Diwéra) : plus d'onglets Karma / Protection / Blessures / Après une agression $(".recherche").hidden = seul && filtre !== "Enseignements";
-  $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : "Rechercher une séance : karma, confiance, protection…";
-  $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul; $("#programmes").hidden = seul;
+  $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : filtre === "Ateliers" ? "Rechercher un atelier : tarot, pendule, Noël…" : "Rechercher une séance : karma, confiance, protection…";
+  $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul || filtre === "Ateliers";   // 14/12/2026 (Diwéra) : pas de « Voir toutes les séances » dans les ateliers
+  $("#programmes").hidden = seul;
   $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";
   // 14/12/2026 (Diwéra) : dans « Enseignements », la liste de tout ce qui est proposé en petit, et l'invitation à demander les autres
   const ens = filtre === "Enseignements" && !recherche;
@@ -1152,10 +1153,11 @@ function afficher(){
     ? (filtre === "Constellations familiales" ? "Les prochaines " : "Les prochains ") + filtre.toLowerCase() + " arrivent bientôt ✨ Revenez très vite, ou écrivez-moi pour être prévenu(e) : je vous réponds avec plaisir."
     : "Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.";
   // 14/12/2026 (Diwéra) : « Toutes les séances » = une simple liste de noms (comme l'Intégrale) ; la fiche (photo, dessin, texte) s'ouvre seulement en touchant un nom
-  const enListe = filtre === "Tous";
+  // 14/12/2026 (Diwéra) : les ateliers aussi = un petit sommaire de noms cliquables, juste sous la recherche (la fiche s'ouvre au toucher)
+  const enListe = filtre === "Tous" || filtre === "Ateliers";
   $("#grille").className = enListe ? "liste-unite" : "grille";
   $("#grille").innerHTML = enListe
-    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "") + (!recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${x.avenir || !x.prix ? "bientôt" : euros(x.prix)}</small></button></li>`).join("")}</ul>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");

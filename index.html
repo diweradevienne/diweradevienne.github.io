@@ -493,7 +493,7 @@ body{font-weight:400}
   <p class="rien" id="rien" hidden>Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.</p>
   <div class="intro-famille" id="introFamille" hidden></div>
   <div class="grille" id="grille"></div>
-  <div class="bloc-abus-prog" id="blocDuo" style="margin-top:18px" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus pack" data-duo-choix><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo avec Jean-Frédéric</span><b>›</b></button></div></div>
+  <div id="blocDuo" hidden></div>
 
   <section id="autres-services" style="padding-top:60px">
     <div class="sur-titre">M'accompagner autrement</div>
@@ -1121,7 +1121,7 @@ function afficher(){
   // 14/12/2026 (Diwéra) : dans « Enseignements », la liste de tout ce qui est proposé en petit, et l'invitation à demander les autres
   const ens = filtre === "Enseignements" && !recherche;
   $("#introFamille").hidden = !ens;
-  $("#blocDuo").hidden = !(filtre === "Tous" && !recherche && SOINS.some(estDuo));
+  // 14/12/2026 (Diwéra) : plus de bouton « Séances en duo avec Jean-Frédéric » sous la liste des séances (à sa demande)
   if (ens) $("#introFamille").innerHTML = `<p class="noms-ens">${AUTRES.filter(x => x.cat === "Enseignements").map(x => `<button type="button" class="lien" data-voir="${x.id}">${x.titre}</button>`).join("")}</p>
     <p class="autres-ens">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>`;
   $("#rien").hidden = liste.length > 0;

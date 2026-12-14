@@ -1190,6 +1190,13 @@ document.addEventListener("click", e => {
 
 // panier
 const dlg = $("#dlg");
+// 14/12/2026 (Diwéra) : en fermant une fenêtre, on revient exactement à l'endroit de la page où on l'avait ouverte (pour toutes les fenêtres)
+(() => { const ouvrirDlg = dlg.showModal.bind(dlg); let posY = null;
+  dlg.showModal = () => { if (!dlg.open) posY = window.scrollY; ouvrirDlg(); };
+  dlg.addEventListener("close", () => { if (posY === null) return; const y = posY; posY = null;
+    const revenir = () => window.scrollTo({ top: y, behavior: "instant" });
+    revenir(); requestAnimationFrame(revenir); setTimeout(revenir, 80); });
+})();
 let codePromo = "", messageCode = "";
 const aujourdhui = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
 function codeValide(nom){

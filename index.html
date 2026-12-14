@@ -1415,6 +1415,15 @@ function prixPanier(id){
 const titrePanier = id => article(id).titre + (estPackRemise(id) && (remiseDuPack(id) || detailPack(id).enDouble) ? " (" + (remiseDuPack(id) ? "remise " + (remiseDuPack(id) === 5 ? "2e" : "3e") + " pack −" + remiseDuPack(id) + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
 const total = () => Math.round(panier.reduce((t, id) => t + prixPanier(id), 0) * 100) / 100;
 // 14/12/2026 (Diwéra) : le panier montre le calcul : prix normal − remise du pack (10 %, depuis le 14/12 ; avant : 20 %) = prix du pack, puis la remise en plus
+// 14/12/2026 (Diwéra) : séance en duo (ex. Jean-Frédéric) achetée seule ou dans un pack : son vrai prix dans CETTE commande (remises comprises),
+// envoyé à l'outil Google, qui écrit tout seul à Diwéra la part à donner (Code.js, partDuo)
+function partsDuo(id){
+  const s = soinPar(id); if (!s) return [];
+  if (s.duo) return [{ nom: s.duo, seance: s.titre, prix: Math.round(prixPanier(id) * 100) / 100 }];
+  if (!s.contenu || !estPackRemise(id)) return [];
+  const ids = detailPack(id).aPayerIds, normal = ids.map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0);
+  return ids.map(soinPar).filter(x => x && x.duo).map(x => ({ nom: x.duo, seance: x.titre, prix: normal ? Math.round(prixPanier(id) * x.prix / normal * 100) / 100 : 0 }));
+}
 const prixNormal = id => { const sp = soinPar(id); return sp && sp.contenu && !id.endsWith("@proche") ? sp.contenu.map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0) : article(id).prix; };
 function detailLigne(id){
   const st = 'style="display:block;color:var(--doux);margin:-6px 0 10px;font-size:13.5px"';
@@ -1489,7 +1498,7 @@ function vuePaiement(prenom, mail, extra = {}){
     <div class="actions"><button class="btn" data-a="fini">Revenir à la boutique</button></div>`;
   if (REGLAGES.commande) {
     const donnees = { ref, prenom, mail, tel: extra.tel || "", adresse: extra.adresse || "", piege: extra.piege || "",
-      lignes: panier.map(id => ({ id: id.split("@")[0], titre: titrePanier(id), prix: prixPanier(id),
+      lignes: panier.map(id => ({ id: id.split("@")[0], titre: titrePanier(id), prix: prixPanier(id), duo: partsDuo(id),
         proche: id.endsWith("@proche"), origine: extra.origine || "", contenu: contenuDe(id) })) };
     const secours = `<b>1 — Votre commande</b><br><span style="color:var(--doux)">L'envoi automatique n'a pas abouti. Envoyez-la en un clic :</span><br>
       <a class="btn" style="margin-top:12px" href="${mailto}">Envoyer ma commande par e-mail</a>`;

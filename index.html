@@ -1088,6 +1088,8 @@ const boutonProche = s => { if (estDuo(s) && !s.vedette && s.cat !== "Programmes
   return `<button class="proche${dans ? " ajoute" : ""}" data-id="${id}">${dans ? "Pour un proche ✓" : "Pour un proche · " + euros(PRIX_PROCHE)}</button>`; };
 const pourVous = s => `<details><summary>Cette séance est faite pour vous si :</summary><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul></details>`;
 // 13/12/2026 : sujets installés sans date ni prix (AVENIR, installer_sujets.py) : on lit ce qu'on va apprendre, et on peut écrire à Diwéra
+// 14/12/2026 (Diwéra) : atelier en préparation : « Je souhaite participer » ouvre un e-mail prêt à remplir (besoins, disponibilités, autres personnes)
+const participerAtelier = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Je souhaite participer à l'atelier « " + s.titre + " »")}&body=${encodeURIComponent("Bonjour Diwéra,\n\nJe souhaite participer à l'atelier « " + s.titre + " ».\n\nCe que j'aimerais y apprendre, mes besoins :\n\nMes disponibilités (jours, horaires) :\n\nD'autres personnes de mon entourage intéressées :\n\nMerci !")}">✉️ Je souhaite participer</a>`;
 const ecrireDiwera = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent(s.titre)}">Écrire à Diwéra</a>`;
 const carteAvenir = s => `
     <article class="soin">
@@ -1105,8 +1107,11 @@ function vueAvenir(s){
     ${(s.apprendre || []).length ? `<h4>${s.titreListe || "Au programme"}</h4><ul>${s.apprendre.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     ${(s.commun || []).length ? `<div class="descriptif">${s.commun.map(x => `<p>✨ ${x}</p>`).join("")}</div>` : ""}
     ${Object.keys(s.infos || {}).length ? `<h4>Informations pratiques</h4><div class="pratique">${Object.entries(s.infos).map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}
+    ${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? `<div class="descriptif" style="margin-top:16px">
+      <p>✨ <b>Cet atelier est en préparation.</b> Vous souhaitez y participer ? Écrivez-moi en m'indiquant ce qui vous intéresse et ce dont vous avez besoin : dès que nous serons assez nombreux, nous formerons un groupe, et je vous enverrai la date, l'horaire et le tarif.</p>
+      <p>💛 Si vous connaissez d'autres personnes qui aimeraient y participer, parlez-leur-en : elles peuvent m'écrire aussi.</p></div>` : ""}
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${mot} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${ecrireDiwera(s)}</div></div>`;
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? participerAtelier(s) : ecrireDiwera(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 const carteSoin = s => s.avenir ? carteAvenir(s) : `
@@ -1157,7 +1162,7 @@ function afficher(){
   const enListe = filtre === "Tous" || filtre === "Ateliers";
   $("#grille").className = enListe ? "liste-unite" : "grille";
   $("#grille").innerHTML = enListe
-    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${x.avenir || !x.prix ? "bientôt" : euros(x.prix)}</small></button></li>`).join("")}</ul>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");

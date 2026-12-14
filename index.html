@@ -500,7 +500,7 @@ body{font-weight:400}
     <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
     <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
       <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p></article>
-      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Cécile</p><button type="button" class="ouvrir-abus pack" data-duo-visio style="margin-top:6px;width:100%"><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Jean-Frédéric</span><b>›</b></button></article>
+      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><button type="button" class="ouvrir-abus" data-duo-cecile style="margin-top:6px;width:100%"><span>Séances en duo, en visioconférence ou par téléphone, avec Cécile</span> <b>›</b></button><button type="button" class="ouvrir-abus pack" data-duo-visio style="margin-top:6px;width:100%"><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Jean-Frédéric</span><b>›</b></button></article>
       <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
       <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Découvrir les constellations ›</span></article>
       <article class="soin cliquable" data-ateliers><h3>Ateliers</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien : tarot, pendule, tableaux vibratoires, programmation énergétique, libération des lieux…</p><span class="voir-famille">Découvrir les ateliers ›</span></article>
@@ -971,6 +971,25 @@ function vueDuo(){
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
+function vueDuoCecile(){
+  $("#contenuDlg").innerHTML = `<div class="fiche duo-cecile">
+    <div class="sur-titre">En direct, en visioconférence ou par téléphone</div><h2>Séance en duo avec Cécile</h2>
+    <p style="font-size:19px"><b>🌸 Deux thérapeutes, deux énergies très différentes… et profondément complémentaires 🌸</b></p>
+    <p style="color:var(--doux)">Cécile et moi, nous sommes deux personnes complètement différentes. Et c'est justement ce qui fait la force de nos séances à deux : chacune apporte son regard, sa sensibilité et ses outils, et ensemble nous allons plus loin pour vous libérer de ce qui vous pèse.</p>
+    <h4>Cécile</h4>
+    <ul><li>Agréée en Fleurs de Bach</li><li>Spécialisée dans l'émotionnel : accueillir, comprendre et apaiser ce que vous ressentez</li><li>Formée à la PNL (programmation neuro-linguistique), pour transformer les schémas et les pensées qui vous enferment</li></ul>
+    <h4>Diwéra</h4>
+    <ul><li>Une présence intuitive, réparatrice et enveloppante, qui crée un espace de sécurité</li><li>Les libérations énergétiques et le magnétisme</li><li>Les blessures de l'âme, les mémoires karmiques et transgénérationnelles</li><li>Les emprises, les influences et les énergies qui ne vous appartiennent pas</li></ul>
+    <h4>Ensemble, sur tous les plans</h4>
+    <p style="color:var(--doux)">Cécile ne s'arrête pas à l'émotionnel : comme moi, elle travaille aussi sur tous les autres plans. Et moi, je travaille aussi sur les plans où elle excelle. Nous ne nous partageons pas la séance : nous la vivons à deux, chacune avec son énergie, pour que la libération soit encore plus profonde et plus complète.</p>
+    <p style="color:var(--doux)">Deux énergies différentes, hyper complémentaires, réunies pour vous : le corps, le cœur, l'âme et l'esprit sont accompagnés en même temps, avec douceur.</p>
+    <h4>Pour qui ?</h4>
+    <ul><li>Vous traversez une période émotionnellement difficile et vous avez besoin d'être vraiment accompagné(e)</li><li>Vous sentez que quelque chose se répète, malgré tous vos efforts</li><li>Vous portez des blessures anciennes, des peurs ou des schémas que vous aimeriez enfin libérer</li><li>Vous avez envie de repartir plus léger(ère), plus apaisé(e), et à nouveau aligné(e) avec vous-même</li></ul>
+    <p style="color:var(--doux)">La séance se fait en visioconférence ou par téléphone, depuis chez vous, dans un cadre doux et bienveillant.</p>
+    <p style="color:var(--doux);margin:14px 0 6px">Écrivez-moi pour que nous fixions ensemble le moment qui vous convient : diwera.devienne@gmail.com</p>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo avec Cécile (visioconférence ou téléphone)")}">Écrire à Diwéra</a></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
 function vueDuoChoix(){
   $("#contenuDlg").innerHTML = `<div class="fiche duo-choix">
     <img src="seances/duo-jean-frederic.jpg" alt="Diwéra et Jean-Frédéric" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
@@ -1020,6 +1039,7 @@ function vueDuoVisio(){
   if (!dlg.open) dlg.showModal();
 }
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-duo-cecile]")) { vueDuoCecile(); return; }
   if (e.target.closest("[data-duo-choix]")) { vueDuoChoix(); return; }
   if (e.target.closest("[data-duo-visio]")) { vueDuoVisio(); return; }
   if (e.target.closest("[data-duo]")) { vueDuo(); return; }

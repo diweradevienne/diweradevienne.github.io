@@ -491,7 +491,7 @@ body{font-weight:400}
   <div class="recherche"><input type="search" id="recherche" placeholder="Rechercher une séance : karma, confiance, protection…" aria-label="Rechercher une séance"></div>
   <p class="rien" id="rien" hidden>Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.</p>
   <div class="intro-famille" id="introFamille" hidden></div>
-  <div class="bloc-abus-prog" id="blocDuo" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus" data-duo><span>Séances vidéo en duo avec Jean-Frédéric</span> <b>›</b></button></div></div>
+  <div class="bloc-abus-prog" id="blocDuo" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus" data-duo><span>Séances vidéo en duo avec Jean-Frédéric</span> <b>›</b></button><button type="button" class="ouvrir-abus" data-duo-visio><span>Séance en duo en visioconférence avec Jean-Frédéric</span> <b>›</b></button></div></div>
   <div class="grille" id="grille"></div>
 
   <section id="autres-services" style="padding-top:60px">
@@ -500,7 +500,7 @@ body{font-weight:400}
     <p style="color:var(--doux);max-width:760px">En plus des séances énergétiques en vidéo, je vous accompagne aussi en direct, avec douceur, sur le chemin qui est le vôtre. Écrivez-moi : nous regardons ensemble ce qui résonne pour vous.</p>
     <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
       <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez : soins énergétiques, magnétisme, libérations.</p></article>
-      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Cécile</p><button type="button" class="voir-famille" data-duo style="border:0;cursor:pointer;margin-top:6px">Séances en duo avec Jean-Frédéric ›</button></article>
+      <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><p>✨ Séance en duo avec Cécile</p><button type="button" class="voir-famille" data-duo style="border:0;cursor:pointer;margin-top:6px">Séances vidéo en duo avec Jean-Frédéric ›</button><button type="button" class="voir-famille" data-duo-visio style="border:0;cursor:pointer;margin-top:8px">Séance en duo en visioconférence avec Jean-Frédéric ›</button></article>
       <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
       <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Découvrir les constellations ›</span></article>
       <article class="soin cliquable" data-ateliers><h3>Ateliers</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien : tarot, pendule, tableaux vibratoires, programmation énergétique, libération des lieux…</p><span class="voir-famille">Découvrir les ateliers ›</span></article>
@@ -961,10 +961,15 @@ function vueIntegrale(){
 function vueDuo(){
   const L = SOINS.filter(estDuo);
   $("#contenuDlg").innerHTML = `<div class="fiche duo-detail">
-    <div class="sur-titre">Séances vidéo</div><h2>Séances en duo avec Jean-Frédéric</h2>
-    <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric, pour une énergie encore plus complète. Touchez une séance pour voir sa photo et son descriptif.</p>
+    <div class="sur-titre">Séances vidéo</div><h2>Séances vidéo en duo avec Jean-Frédéric</h2>
+    <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric : deux énergies complémentaires, pour un soin plus complet. Touchez une séance pour voir sa photo et son descriptif.</p>
     <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
-    <div class="sur-titre" style="margin-top:26px">En direct, en visioconférence</div><h3 style="margin:6px 0 10px">Séance en duo en visioconférence avec Jean-Frédéric</h3>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function vueDuoVisio(){
+  $("#contenuDlg").innerHTML = `<div class="fiche duo-visio">
+    <div class="sur-titre">En direct, en visioconférence</div><h2>Séance en duo en visioconférence avec Jean-Frédéric</h2>
     <img src="seances/duo-jean-frederic.jpg" alt="Diwéra et Jean-Frédéric" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
     <p><b>Accompagnement à deux : couples conscients, couples sacrés… et relations en crise.</b></p>
     <p style="color:var(--doux)">Pour les couples, mais aussi pour celles et ceux qui traversent une relation marquée par la confusion, les conflits, l'emprise ou des schémas qui se répètent. Dans un couple, ce n'est pas seulement « l'autre » le problème : c'est souvent un mélange de blessures, de mémoires, de karmas relationnels et de blocages transgénérationnels (loyautés invisibles, répétitions familiales, non-dits…). Parfois aussi des influences extérieures : jalousie, mauvais œil, énergie intrusive. Et surtout : ça se nettoie.</p>
@@ -987,6 +992,7 @@ function vueDuo(){
   if (!dlg.open) dlg.showModal();
 }
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-duo-visio]")) { vueDuoVisio(); return; }
   if (e.target.closest("[data-duo]")) { vueDuo(); return; }
   if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }
   if (e.target.closest("[data-integrale]") && !e.target.closest(".ajouter,.proche")) { vueIntegrale(); return; }

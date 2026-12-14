@@ -266,7 +266,7 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
-.liste-unite .liste-integrale .lien{font-size:17.5px;text-decoration:underline solid rgba(244,201,106,.75);text-decoration-thickness:1.5px}.liste-unite .liste-integrale li::marker{color:var(--or)}#retourTous:not([hidden]){position:fixed;top:12px;right:12px;z-index:60;margin:0!important;font-size:14px;padding:6px 14px}.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
+.liste-unite .liste-integrale .lien{font-size:17.5px;text-decoration:underline solid rgba(244,201,106,.75);text-decoration-thickness:1.5px}.liste-unite .liste-integrale li::marker{color:var(--or)}#retourTous:not([hidden]){position:fixed;top:12px;right:12px;z-index:60;margin:0!important;font-size:14px;padding:6px 14px}.remise-packs{margin:8px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(246,201,92,.18),rgba(244,143,177,.18));border:1px solid rgba(246,201,92,.45);color:var(--or);font-size:14.5px}.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
@@ -953,6 +953,7 @@ function vueFiche(id){
     <div class="pf"><img src="${image(s.img, 1000, 625)}" alt="${s.titre}"></div>
     <div class="sur-titre">${s.cat}</div><h2>${s.titre}</h2>
     <p style="color:var(--doux)">${s.accroche}</p>
+    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 Remise à demander dans le panier : −5 % pour ce pack · −10 % dès 2 packs · −15 % dès 3 packs</p>` : ""}
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si :</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
@@ -1130,7 +1131,7 @@ function vueAvenir(s){
 const carteSoin = s => s.avenir ? carteAvenir(s) : `
     <article class="soin">
       <div class="image" data-voir="${s.id}"><img loading="lazy" src="${image(s.img, 640)}" alt="${s.titre}">${s.ruban ? `<span class="ruban">${s.ruban}</span>` : ""}</div>
-      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
+      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 Remise à demander dans le panier : −5 % · −10 % dès 2 packs · −15 % dès 3</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
       <div class="bas"><span class="prix">${prixHTML(s)}</span>${bouton(s)}</div>${boutonProche(s)}
     </article>`;
@@ -1225,13 +1226,35 @@ function codeValide(nom){
   return c;
 }
 const concerne = (c, id) => c && (c.seances === "toutes" || (c.seances || []).includes(id.split("@")[0]));
-function prixPanier(id){
-  const p = article(id).prix, c = codeValide(codePromo);
-  if (!concerne(c, id)) return p;
-  const n = c.moins ? p - c.moins : p * (100 - (c.remise || 0)) / 100;
-  return Math.max(0, Math.round(n * 100) / 100);
+/* REMISE SUR LES PACKS (14/12/2026, Diwéra) : plus on prend de packs, plus la remise monte.
+   1 pack : −5 % · 2 packs : −10 % · 3 packs ou plus : −15 %. Une séance déjà comprise dans un autre pack du panier
+   n'est jamais payée deux fois. RÈGLE D'OR : une vidéo ne revient JAMAIS à moins de 33 € (PRIX_MIN_VIDEO).
+   Les programmes « après un abus sexuel » ne sont pas concernés (ils sont déjà à moitié prix). */
+const REMISE_PACKS = [0, 5, 10, 15], PRIX_MIN_VIDEO = 33;
+const estPackRemise = id => /^pack-/.test(id.split("@")[0]) && !id.endsWith("@proche");
+const packsDuPanier = () => panier.filter(estPackRemise);
+const packsComptes = () => packsDuPanier().filter(x => detailPack(x).aPayer > 0).length;   // un pack déjà tout compris dans un autre ne compte pas
+// 14/12/2026 (Diwéra) : la remise n'est PAS automatique : la personne la demande avec un bouton dans le panier
+let remisePacksVoulue = false;
+const remisePossible = () => REMISE_PACKS[Math.min(packsComptes(), REMISE_PACKS.length - 1)];
+const remisePacks = () => remisePacksVoulue ? remisePossible() : 0;
+function detailPack(id){
+  const s = soinPar(id), tous = s.contenu || [], packs = packsDuPanier(), i = packs.indexOf(id);
+  const avant = new Set(packs.slice(0, i).flatMap(x => soinPar(x).contenu || []));
+  const aPayer = tous.filter(x => !avant.has(x)).length, enDouble = tous.length - aPayer;
+  const base = Math.round(s.prix * aPayer / tous.length * 100) / 100;
+  return { base, aPayer, enDouble };
 }
-const titrePanier = id => article(id).titre + (prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
+function prixPanier(id){
+  let p = article(id).prix;
+  const pack = estPackRemise(id) ? detailPack(id) : null;
+  if (pack) p = pack.base;
+  const c = codeValide(codePromo);
+  if (concerne(c, id)) p = c.moins ? p - c.moins : p * (100 - (c.remise || 0)) / 100;
+  if (pack) { p = p * (100 - remisePacks()) / 100; p = Math.max(p, PRIX_MIN_VIDEO * pack.aPayer); }
+  return Math.max(0, Math.round(p * 100) / 100);
+}
+const titrePanier = id => article(id).titre + (estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? " (" + (remisePacks() ? "remise packs −" + remisePacks() + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
 const total = () => Math.round(panier.reduce((t, id) => t + prixPanier(id), 0) * 100) / 100;
 function vuePanier(){
   if (!panier.length) {
@@ -1240,8 +1263,11 @@ function vuePanier(){
     return;
   }
   $("#contenuDlg").innerHTML = `<h2>Mon panier</h2>
-    ${panier.map(id => { const s = article(id), p = prixPanier(id); return `<div class="ligne"><span>${s.titre}</span><span style="white-space:nowrap">${euros(p)}${p !== s.prix ? ` <small style="color:var(--doux)">(code ${codePromo})</small>` : ""} <button data-retirer="${id}" aria-label="Retirer">retirer</button></span></div>`; }).join("")}
+    ${panier.map(id => { const s = article(id), p = prixPanier(id); return `<div class="ligne"><span>${s.titre}</span><span style="white-space:nowrap">${euros(p)}${p !== s.prix && !estPackRemise(id) ? ` <small style="color:var(--doux)">(code ${codePromo})</small>` : ""} <button data-retirer="${id}" aria-label="Retirer">retirer</button></span></div>${estPackRemise(id) && !detailPack(id).aPayer ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(déjà tout compris dans un autre pack de votre panier : vous pouvez le retirer)</small>` : estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(au lieu de ${euros(s.prix)}${remisePacks() ? ` : −${remisePacks()} %` : ""}${detailPack(id).enDouble ? `, ${detailPack(id).enDouble} séance${detailPack(id).enDouble > 1 ? "s" : ""} déjà dans un autre pack` : ""})</small>` : ""}`; }).join("")}
     <div class="total"><span>Total</span><span>${euros(total())}</span></div>
+    ${packsComptes() ? (remisePacksVoulue
+      ? `<p class="remise-packs">🎁 Remise sur les packs : −${remisePacks()} % ✓${packsComptes() < 3 ? ` · avec ${packsComptes() === 1 ? "un 2ᵉ pack, −10 %" : "un 3ᵉ pack, −15 %"} sur tous vos packs` : ""}</p>`
+      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise sur les packs : −${remisePossible()} %</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">−5 % pour 1 pack · −10 % pour 2 packs · −15 % dès 3 packs</p>`) : ""}
     <div class="code-promo" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px">
       <label for="code" style="margin:0">Code promo</label>
       <input type="text" id="code" value="${codePromo}" autocomplete="off" style="flex:1;min-width:120px;text-transform:uppercase">
@@ -1296,7 +1322,7 @@ function vuePaiement(prenom, mail, extra = {}){
         : secours; })
       .catch(() => { $("#etatEnvoi").innerHTML = secours; });
   }
-  panier = []; codePromo = ""; messageCode = ""; sauver(); afficher();
+  panier = []; codePromo = ""; messageCode = ""; remisePacksVoulue = false; sauver(); afficher();
 }
 $("#ouvrirPanier").addEventListener("click", () => { vuePanier(); dlg.showModal(); });
 (() => { const q = new URLSearchParams(location.search), aj = q.get("ajouter"), vo = q.get("voir");
@@ -1309,6 +1335,7 @@ dlg.addEventListener("click", e => {
   if (r) { panier = panier.filter(x => x !== r.dataset.retirer); sauver(); afficher(); vuePanier(); return; }
   const a = e.target.closest("[data-a]"); if (!a) return;
   if (a.dataset.a === "code") return appliquerCode();
+  if (a.dataset.a === "remise-packs") { remisePacksVoulue = true; return vuePanier(); }
   if (a.dataset.a === "fermer" || a.dataset.a === "fini") dlg.close();
   if (a.dataset.a === "copier") { const t = dlg.querySelector("textarea"); t.select(); try { navigator.clipboard.writeText(t.value); a.textContent = "Copié ✓"; } catch(e) {} }
 });

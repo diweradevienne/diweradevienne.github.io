@@ -73,6 +73,14 @@ a{color:inherit}
 .liens a:hover{color:var(--encre)}
 @media (max-width:640px){.liens{display:none}}
 .lien-ateliers{color:var(--or)!important;font-weight:600}
+.raccourcis-tel{display:none}
+@media (max-width:640px){.raccourcis-tel{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 22px}
+.raccourcis-tel .espace-tel{font:400 19px/1.2 "Kaushan Script",cursive!important;letter-spacing:0!important;color:#fff!important;text-shadow:0 1px 3px rgba(32,1,116,.55);padding:9px 18px!important;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 6px 16px -6px rgba(32,1,116,.5)}
+.raccourcis-tel .espace-tel:nth-child(1){background:linear-gradient(135deg,#f6c95c,#f48fb1)!important}
+.raccourcis-tel .espace-tel:nth-child(2){background:linear-gradient(135deg,#f48fb1,#c77dff)!important}
+.raccourcis-tel .espace-tel:nth-child(3){background:linear-gradient(135deg,#ff9a5a,#f6c95c)!important}
+.raccourcis-tel .espace-tel:nth-child(4){background:linear-gradient(135deg,#4fbf7f,#4fb3d9)!important}
+.raccourcis-tel .espace-tel:nth-child(5){width:100%;text-align:center;background:linear-gradient(90deg,#ff7a7a,#ffb35c,#e8c94a,#5fc485,#5cb8f0,#b07cf0)!important}}
 .espace-tel{display:none;font-size:14px;letter-spacing:.04em;text-decoration:none;color:#200174;background:rgba(255,255,255,.85);border-radius:99px;padding:6px 16px}
 @media (max-width:640px){.espace-tel{display:inline-block}}
 
@@ -421,7 +429,6 @@ body{font-weight:400}
     <div class="barre">
       <a class="marque script" style="font-size:clamp(26px,3.4vw,34px)" href="#">L'Atelier fait d'Étoiles</a>
       <nav class="liens" aria-label="Menu"><a href="#soins">Les séances</a><a href="#blocProg" data-ouvrir-abus>Après un abus sexuel</a><a href="#meditations">Méditations offertes</a><a href="#comment">Comment ça marche</a><a href="#soins" class="lien-ateliers" data-ateliers>✨ Mes ateliers</a><a href="#soins" class="lien-ateliers" data-enseignements>📖 Mes enseignements</a><a href="#soins" class="lien-ateliers" data-famille="Stages">🌈 Mes stages</a><a href="#soins" class="lien-ateliers" data-famille="Constellations familiales">🌳 Constellations familiales</a><a id="lienSite" href="#">Mon site</a><a href="espace/">Mon espace</a></nav>
-      <a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="#soins" data-enseignements>📖 Mes enseignements</a><a class="espace-tel" href="#soins" data-famille="Stages">🌈 Mes stages</a><a class="espace-tel" href="#soins" data-famille="Constellations familiales">🌳 Constellations familiales</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a>
     </div>
     <div class="ouverture-grille">
       <div>
@@ -434,6 +441,8 @@ body{font-weight:400}
           Chaque séance se regarde chez vous, autant de fois que vous le souhaitez.</p>
         <p class="protection">Les échanges présentés ici relèvent d'une démarche de bien-être et de développement personnel.
           Ces séances ne remplacent jamais un avis ou un traitement médical : votre médecin reste votre premier allié.</p>
+        <!-- 14/12/2026 (Diwéra) : sur téléphone, ces boutons sont ici, sous le texte de protection, et plus au milieu de l'en-tête -->
+        <nav class="raccourcis-tel" aria-label="Mes autres accompagnements"><a class="espace-tel" href="#soins" data-ateliers>🌟 Mes ateliers</a><a class="espace-tel" href="#soins" data-enseignements>📖 Mes enseignements</a><a class="espace-tel" href="#soins" data-famille="Stages">🌈 Mes stages</a><a class="espace-tel" href="#soins" data-famille="Constellations familiales">🌳 Constellations familiales</a><a class="espace-tel" href="espace/">✨ Mon espace : mes séances</a></nav>
         <div class="boutons"><a class="btn" href="#vedette" data-integrale-haut>Découvrir les séances</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
       </div>
       <div style="position:relative;justify-self:center;width:min(470px,100%);z-index:1">
@@ -770,7 +779,7 @@ const DESCRIPTIFS = {"atelier-noel": "<h3>Noël autrement</h3><p><em>Se libérer
 /* TROUVER MON SOIN — ce que la personne traverse → les soins proposés (ids ci-dessus) */
 const GUIDE = [
   { ressenti:"Je doute de moi", soins:["confiance","devalorisation","illegitimite"] },
-  { ressenti:"Je me sens lourde, bloquée", soins:["envoutement","emprises","entites"] },
+  { ressenti:"Je me sens lourde, bloquée", soins:["pack-emprises","envoutement","emprises","entites","cristal"] },   // 14/12/2026 (Diwéra) : le pack spécial emprises/envoûtement/entités en premier, + décristallisation
   { ressenti:"Les mêmes schémas se répètent", soins:["transgen","karma","egypte"] },
   { ressenti:"J'ai été trahie, blessée", soins:["trahison","injustice","humiliation"] },
   { ressenti:"Un choc reste présent", soins:["cristal","integrite","intrusion"] },

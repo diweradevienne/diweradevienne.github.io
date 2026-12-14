@@ -1107,7 +1107,7 @@ function vueFiche(id){
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
     <div class="pratique">${s.atelier ? "<b>Format</b><span>" + (MOT_FAMILLE[s.cat] || ["Atelier"])[0] + " en direct, " + (s.quand || "mercredi 16 décembre à 20h30") + " (" + (s.duree || "1 à 2 heures") + ")</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${s.contenu && s.contenu.length ? "<br>" + s.contenu.length + " séances réunies" : ""}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : estDuo(s) && !s.vedette && s.cat !== "Programmes" ? "<br>Séance en duo avec Jean-Frédéric : pas de tarif à 33 € pour un proche. Pour l'offrir, demandez-nous d'abord notre accord." : ""}</span></div>
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${s.atelier ? (MOT_FAMILLE[s.cat] || [0, "Cet atelier"])[1] : "Cette séance"} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
+    ${sansPromesse(s)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 // 14/12/2026 (Diwéra) : l'Intégrale cliquable : toutes ses séances, chacune avec son image et son descriptif.
@@ -1135,7 +1135,7 @@ function vueIntegrale(){
     <ol class="liste-integrale">${L.map(x => x.id
       ? `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`
       : `<li><span>${x.titre}</span> <small>(bientôt disponible : la vidéo sera ajoutée sans rien payer de plus)</small></li>`).join("")}</ol>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
+    ${sansPromesse(null)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
   if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
 }
 function vueDuo(){
@@ -1144,7 +1144,7 @@ function vueDuo(){
     <div class="sur-titre">Séances vidéo</div><h2>Séances vidéo en duo avec Jean-Frédéric</h2>
     <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric : deux énergies complémentaires, pour un soin plus complet. Touchez une séance pour voir sa photo et son descriptif.</p>
     <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+    ${sansPromesse(null)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 function vueGuidance(){
@@ -1165,7 +1165,7 @@ function vueGuidance(){
     <p>Les messages que je vous transmets dépendent des énergies du moment, et ces énergies évoluent sans cesse : nos prises de conscience, nos choix, mais aussi les événements du quotidien peuvent modifier la trajectoire d'une situation. Il peut donc exister une marge d'erreur d'environ 25 %. Le plus important, c'est votre ressenti : ce qui résonne vraiment en vous.</p>
     <div class="pratique"><b>Durée</b><span>1 heure</span><b>Tarif</b><span>55 € la séance de guidance<br>90 € la séance plus poussée, où l'on peut aussi nettoyer du karma, ou recevoir des énergies pour libérer des blessures ou autre, si c'est nécessaire</span><b>Où</b><span>En visioconférence, confortablement installé(e) chez vous</span><b>Rendez-vous</b><span>Par e-mail : diwera.devienne@gmail.com</span></div>
     <p style="margin-top:14px">Si vous ressentez l'appel… ce n'est pas un hasard. C'est peut-être le moment de comprendre, de débloquer, et de vous réaligner.</p>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Rendez-vous : guidance avec les cartes")}">✉️ Prendre rendez-vous</a></div>
+    ${sansPromesse(null)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Rendez-vous : guidance avec les cartes")}">✉️ Prendre rendez-vous</a></div>
   </div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -1193,7 +1193,7 @@ function vueDuoCecile(){
     <p style="color:var(--doux)">La séance se fait en visioconférence ou par téléphone, depuis chez vous, dans un cadre doux et bienveillant.</p>
     <p style="margin:16px 0 4px"><b>120 €</b> la séance en duo</p>
     <p style="color:var(--doux);margin:0 0 6px">Écrivez-moi pour que nous fixions ensemble le moment qui vous convient : diwera.devienne@gmail.com</p>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo avec Cécile (visioconférence ou téléphone)")}">Écrire à Diwéra</a></div></div>`;
+    ${sansPromesse(null)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo avec Cécile (visioconférence ou téléphone)")}">Écrire à Diwéra</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 function vueDuoChoix(){
@@ -1272,6 +1272,22 @@ const carteAvenir = s => `
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
       <div class="bas"><span></span>${ecrireDiwera(s)}</div>
     </article>`;
+// 14/12/2026 (Diwéra) : sur TOUT ce qu'elle propose, dire clairement qu'aucun résultat n'est promis : elle s'adapte à chacun, chacun avance à son rythme.
+function sansPromesse(s){
+  const txt = sansAccent(s ? s.titre + " " + (s.sous || "") + " " + (s.motsCles || "") : "");
+  const ex = /tarot|carte/.test(txt) ? "guider les autres avec le tarot ou les cartes"
+    : /pendule/.test(txt) ? "obtenir des réponses justes avec le pendule"
+    : /guide|ange|intuiti|divinit|metatron|rayon/.test(txt) ? "comprendre les messages des anges, des archanges, des maîtres ascensionnés ou de vos guides"
+    : "pratiquer vous-même avec les résultats que vous espérez";
+  const mot = s && s.atelier && !s.avenir ? "Atelier en direct" : s && FAMILLES_DATEES.includes(s.cat) ? s.cat : "";
+  const p = mot === "Enseignements" || mot === "Ateliers"
+    ? `🌱 <b>Chacun avance à son rythme.</b> J'adapte ${mot === "Enseignements" ? "cet enseignement" : "cet atelier"} à chaque personne et je vous transmets des outils et des protocoles concrets, avec tout mon cœur. Je ne peux pas vous promettre qu'à la fin vous saurez ${ex} : cela dépend de chacun, de son chemin et de son rythme.`
+    : mot === "Atelier en direct" ? "🌱 <b>Chacun vit l'atelier à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme."
+    : mot === "Stages" ? "🌱 <b>Chacun vit le stage à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme."
+    : mot === "Constellations familiales" ? "🌱 <b>Chacun vit la constellation à sa façon.</b> Je m'adapte à chaque personne, avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme."
+    : "🌱 <b>Chacun ressent les séances à sa façon.</b> Je m'adapte à chaque personne et je vous accompagne avec tout mon cœur ; je ne peux pas promettre de résultat précis : chacun avance à son rythme.";
+  return `<p class="sans-promesse" style="color:var(--doux);font-size:14.5px;margin-top:16px;border-left:3px solid var(--or);padding:4px 0 4px 12px">${p}</p>`;
+}
 function vueAvenir(s){
   const mot = (MOT_FAMILLE[s.cat] || [0, "Cet atelier"])[1];
   $("#contenuDlg").innerHTML = `<div class="fiche">
@@ -1284,6 +1300,7 @@ function vueAvenir(s){
     ${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? `<div class="descriptif" style="margin-top:16px">
       <p>✨ <b>Cet atelier est en préparation.</b> Vous souhaitez y participer ? Écrivez-moi, <b>sans engagement</b>, en m'indiquant ce qui vous intéresse et ce dont vous avez besoin : dès que nous serons assez nombreux, nous formerons un groupe, et je vous enverrai la date, l'horaire et le tarif.</p>
       <p>💛 Si vous connaissez d'autres personnes qui aimeraient y participer, parlez-leur-en : elles peuvent m'écrire aussi.</p></div>` : ""}
+    ${sansPromesse(s)}
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${mot} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? participerAtelier(s) : ecrireDiwera(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();

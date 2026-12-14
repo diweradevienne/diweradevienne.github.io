@@ -271,6 +271,19 @@ body.famille-seule #soins{padding-top:24px}
 .liste-integrale{margin:0 0 22px;padding-left:26px}.liste-integrale li{margin:0 0 8px;color:var(--or)}
 .liste-integrale .lien{font:500 16px Jost,sans-serif;color:#fff;text-align:left;padding:0;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
 .liste-integrale small{color:var(--doux)}
+/* 14/12/2026 (Diwéra) : les ateliers et les enseignements en petits tableaux interactifs, avec des étoiles qui scintillent (toutes saisons, rien de Noël) */
+.tableaux-ateliers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:6px 0 24px}
+@media(min-width:760px){.tableaux-ateliers{grid-template-columns:repeat(3,1fr)}}
+.tableau-atelier{position:relative;display:flex;flex-direction:column;padding:0;border:1.5px solid rgba(240,200,110,.75);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;box-shadow:0 6px 22px rgba(10,0,60,.35);transition:transform .25s,box-shadow .25s;animation:carteArrive .5s both}
+.tableau-atelier:hover,.tableau-atelier:focus-visible{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 30px rgba(240,200,110,.35)}
+.tableau-atelier:active{transform:scale(.97)}
+.tableau-atelier img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#1d0a5c;display:block}
+.tableau-atelier .t{font:600 16px/1.25 Jost,sans-serif;padding:10px 12px 2px}
+.tableau-atelier small{color:var(--doux);font-size:12.5px;line-height:1.35;padding:0 12px 12px;display:block}
+.tableau-atelier .prix-t{position:absolute;top:8px;left:8px;background:linear-gradient(90deg,#f6d77d,#f3b86f);color:#2a1060;font:700 13px Jost,sans-serif;padding:3px 10px;border-radius:20px}
+.tableau-atelier .etoile{position:absolute;color:#ffe9a8;text-shadow:0 0 8px #fff3c4;pointer-events:none;animation:scintille 2.4s ease-in-out infinite}
+.tableau-atelier .e1{top:10px;right:12px;font-size:18px}.tableau-atelier .e2{top:38%;left:10px;font-size:12px;animation-delay:.8s}.tableau-atelier .e3{top:24%;right:22%;font-size:10px;animation-delay:1.5s}
+@media(prefers-reduced-motion:reduce){.tableau-atelier,.tableau-atelier .etoile{animation:none}}
 .liste-unite .liste-integrale .lien{font-size:17.5px;text-decoration:underline solid rgba(244,201,106,.75);text-decoration-thickness:1.5px}.liste-unite .liste-integrale li::marker{color:var(--or)}#retourTous:not([hidden]){position:fixed;top:12px;right:12px;z-index:60;margin:0!important;font-size:14px;padding:6px 14px}.par-video-pack{margin:8px 0;font-size:15px;color:var(--encre)}.par-video-pack b{color:var(--or)}.remise-packs{margin:8px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(246,201,92,.18),rgba(244,143,177,.18));border:1px solid rgba(246,201,92,.45);color:var(--or);font-size:14.5px}.liste-unite{max-width:760px;margin:10px auto 0;text-align:left}.liste-unite .liste-integrale{padding-left:22px}.liste-unite .liste-integrale li{margin:0 0 9px}.liste-unite .titre-duo-liste{font:600 22px/1.3 Cormorant,Georgia,serif;color:var(--or);margin:26px 0 12px}.liste-unite .liste-integrale .lien{line-height:1.45;vertical-align:top}.liste-unite .liste-integrale .lien small{display:inline-block;text-decoration:none}
 .int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
@@ -1330,9 +1343,15 @@ function afficher(){
     : "Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.";
   // 14/12/2026 (Diwéra) : « Toutes les séances » = une simple liste de noms (comme l'Intégrale) ; la fiche (photo, dessin, texte) s'ouvre seulement en touchant un nom
   // 14/12/2026 (Diwéra) : les ateliers aussi = un petit sommaire de noms cliquables, juste sous la recherche (la fiche s'ouvre au toucher)
-  const enListe = filtre === "Tous" || filtre === "Ateliers" || filtre === "Enseignements";
-  $("#grille").className = enListe ? "liste-unite" : "grille";
-  $("#grille").innerHTML = enListe
+  const enListe = filtre === "Tous";
+  const enTableaux = filtre === "Ateliers" || filtre === "Enseignements";   // 14/12/2026 (Diwéra) : petits tableaux interactifs
+  $("#grille").className = enListe ? "liste-unite" : enTableaux ? "liste-unite" : "grille";
+  $("#grille").innerHTML = enTableaux
+    ? (liste.length ? `<div class="tableaux-ateliers">${liste.map((x, i) => `<button type="button" class="tableau-atelier" data-voir="${x.id}" style="animation-delay:${i * 70}ms">
+        ${x.img ? `<img src="${image(x.img, 500, 500)}" alt="" loading="lazy">` : ""}${x.avenir || !x.prix ? "" : `<span class="prix-t">${euros(x.prix)}</span>`}
+        <span class="t">${x.titre}</span>${x.sous ? `<small>${x.sous}</small>` : ""}
+        <span class="etoile e1">✦</span><span class="etoile e2">✧</span><span class="etoile e3">✦</span></button>`).join("")}</div>` : "")
+    : enListe
     ? (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");

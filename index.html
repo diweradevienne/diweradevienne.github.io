@@ -852,6 +852,15 @@ for (let i = 0; i < 110; i++) {           // étoiles en croix qui scintillent (
   sc.appendChild(e);
 }
 $("#lienSite").href = REGLAGES.site;
+// 14/12/2026 (Diwéra) : les téléphones gardent l'ancienne page jusqu'à 10 minutes après une mise à jour.
+// À l'ouverture, la boutique compare sa page avec celle du site ; si le site a changé, elle se recharge toute seule (une fois au plus par minute).
+(async () => { try {
+  const u = location.pathname, k = "rechargeBoutique", d = +sessionStorage.getItem(k) || 0;
+  if (Date.now() - d < 60000) return;
+  const vieille = await (await fetch(u, { cache: "force-cache" })).text();
+  const neuve = await (await fetch(u, { cache: "reload" })).text();
+  if (neuve && vieille && neuve !== vieille) { sessionStorage.setItem(k, Date.now()); location.reload(); }
+} catch (e) {} })();
 // 14/12/2026 (Diwéra) : sur un téléphone, les liens vers son site Wix ouvrent la version TÉLÉPHONE du site
 // (?showMobileView=true force Wix à l'envoyer, même si le téléphone demande la version ordinateur). Sur ordinateur : rien ne change.
 { const estTelephone = Math.min(screen.width, screen.height) < 600 || /iPhone|Android.+Mobile/.test(navigator.userAgent);

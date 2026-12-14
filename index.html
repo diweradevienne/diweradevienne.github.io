@@ -955,7 +955,7 @@ function vueFiche(id){
     <p style="color:var(--doux)">${s.accroche}</p>
     ${parVideoPack(s)}
     ${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}
-    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 Remise à demander dans le panier : −5 % pour ce pack · −10 % dès 2 packs · −15 % dès 3 packs</p>` : ""}
+    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, remise à demander dans le panier : −5 % pour ce pack · −10 % dès 2 packs · −15 % dès 3 packs</p>` : ""}
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si :</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
@@ -974,7 +974,8 @@ function messageSansPromo(s){
 function parVideoPack(s){
   const L = (s.contenu || []).map(soinPar).filter(Boolean); if (!L.length) return "";
   const par = Math.round(s.prix / L.length * 100) / 100, seul = L.reduce((t, x) => t + x.prix, 0), gain = Math.round((seul - s.prix) * 100) / 100;
-  return `<p class="par-video-pack"><b>${L.length} vidéos</b> · chacune vous revient à <b>${fmtEuro(par)}</b>${gain > 0 ? ` au lieu de ${fmtEuro(Math.round(seul / L.length * 100) / 100)} · <b>${fmtEuro(gain)} économisés</b> par rapport aux séances prises une à une` : ""}</p>`;
+  const pc = seul ? Math.round((1 - s.prix / seul) * 100) : 0;
+  return `${pc > 0 && !SANS_PROMO.includes(s.id) ? `<p class="par-video-pack" style="font-size:16.5px">✨ <b>En prenant le pack, vous avez −${pc} % de remise</b> : ${fmtEuro(s.prix)} au lieu de ${fmtEuro(seul)}</p>` : ""}<p class="par-video-pack"><b>${L.length} vidéos</b> · chacune vous revient à <b>${fmtEuro(par)}</b>${gain > 0 ? ` au lieu de ${fmtEuro(Math.round(seul / L.length * 100) / 100)} · <b>${fmtEuro(gain)} économisés</b> par rapport aux séances prises une à une` : ""}</p>`;
 }
 function vueIntegrale(){
   const v = VEDETTE, L = LISTE_INTEGRALE(), n = L.length, par = Math.round(v.prix / n * 100) / 100;
@@ -1143,7 +1144,7 @@ function vueAvenir(s){
 const carteSoin = s => s.avenir ? carteAvenir(s) : `
     <article class="soin">
       <div class="image" data-voir="${s.id}"><img loading="lazy" src="${image(s.img, 640)}" alt="${s.titre}">${s.ruban ? `<span class="ruban">${s.ruban}</span>` : ""}</div>
-      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 Remise à demander dans le panier : −5 % · −10 % dès 2 packs · −15 % dès 3</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
+      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, remise à demander dans le panier : −5 % · −10 % dès 2 packs · −15 % dès 3</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
       <div class="bas"><span class="prix">${prixHTML(s)}</span>${bouton(s)}</div>${boutonProche(s)}
     </article>`;

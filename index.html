@@ -1089,7 +1089,7 @@ const boutonProche = s => { if (estDuo(s) && !s.vedette && s.cat !== "Programmes
 const pourVous = s => `<details><summary>Cette séance est faite pour vous si :</summary><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul></details>`;
 // 13/12/2026 : sujets installés sans date ni prix (AVENIR, installer_sujets.py) : on lit ce qu'on va apprendre, et on peut écrire à Diwéra
 // 14/12/2026 (Diwéra) : atelier en préparation : « Je souhaite participer » ouvre un e-mail prêt à remplir (besoins, disponibilités, autres personnes)
-const participerAtelier = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Je souhaite participer à l'atelier « " + s.titre + " »")}&body=${encodeURIComponent("Bonjour Diwéra,\n\nJe souhaite participer à l'atelier « " + s.titre + " ».\n\nCe que j'aimerais y apprendre, mes besoins :\n\nMes disponibilités (jours, horaires) :\n\nD'autres personnes de mon entourage intéressées :\n\nMerci !")}">✉️ Je souhaite participer</a>`;
+const participerAtelier = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Je souhaite participer à l'atelier « " + s.titre + " » (sans engagement)")}&body=${encodeURIComponent("Bonjour Diwéra,\n\nJe souhaite participer à l'atelier « " + s.titre + " » (sans engagement).\n\nCe que j'aimerais y apprendre, mes besoins :\n\nMes disponibilités (jours, horaires) :\n\nD'autres personnes de mon entourage intéressées :\n\nMerci !")}">✉️ Je souhaite participer · écrire à Diwéra</a><small style="display:block;width:100%;text-align:right;color:var(--doux);margin-top:8px">Sans engagement : c'est simplement pour me dire que vous êtes intéressé(e).</small>`;
 const ecrireDiwera = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent(s.titre)}">Écrire à Diwéra</a>`;
 const carteAvenir = s => `
     <article class="soin">
@@ -1108,7 +1108,7 @@ function vueAvenir(s){
     ${(s.commun || []).length ? `<div class="descriptif">${s.commun.map(x => `<p>✨ ${x}</p>`).join("")}</div>` : ""}
     ${Object.keys(s.infos || {}).length ? `<h4>Informations pratiques</h4><div class="pratique">${Object.entries(s.infos).map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}
     ${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? `<div class="descriptif" style="margin-top:16px">
-      <p>✨ <b>Cet atelier est en préparation.</b> Vous souhaitez y participer ? Écrivez-moi en m'indiquant ce qui vous intéresse et ce dont vous avez besoin : dès que nous serons assez nombreux, nous formerons un groupe, et je vous enverrai la date, l'horaire et le tarif.</p>
+      <p>✨ <b>Cet atelier est en préparation.</b> Vous souhaitez y participer ? Écrivez-moi, <b>sans engagement</b>, en m'indiquant ce qui vous intéresse et ce dont vous avez besoin : dès que nous serons assez nombreux, nous formerons un groupe, et je vous enverrai la date, l'horaire et le tarif.</p>
       <p>💛 Si vous connaissez d'autres personnes qui aimeraient y participer, parlez-leur-en : elles peuvent m'écrire aussi.</p></div>` : ""}
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${mot} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? participerAtelier(s) : ecrireDiwera(s)}</div></div>`;

@@ -1275,6 +1275,24 @@ function prixPanier(id){
 }
 const titrePanier = id => article(id).titre + (estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? " (" + (remisePacks() ? "remise packs −" + remisePacks() + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");
 const total = () => Math.round(panier.reduce((t, id) => t + prixPanier(id), 0) * 100) / 100;
+// 14/12/2026 (Diwéra) : le panier montre le calcul : prix normal − remise du pack (20 %) = prix du pack, puis la remise en plus
+const prixNormal = id => { const sp = soinPar(id); return sp && sp.contenu && !id.endsWith("@proche") ? sp.contenu.map(soinPar).filter(Boolean).reduce((t, x) => t + x.prix, 0) : article(id).prix; };
+function detailLigne(id){
+  const st = 'style="display:block;color:var(--doux);margin:-6px 0 10px;font-size:13.5px"';
+  if (!estPackRemise(id)) return "";
+  const d = detailPack(id), s = article(id), n = prixNormal(id);
+  if (!d.aPayer) return `<small ${st}>(déjà tout compris dans un autre pack de votre panier : vous pouvez le retirer)</small>`;
+  const pc = n ? Math.round((1 - s.prix / n) * 100) : 0;
+  let t = `Prix normal ${euros(n)} − ${pc} % (remise du pack) = ${euros(s.prix)}`;
+  if (d.enDouble) t += ` · ${d.enDouble} séance${d.enDouble > 1 ? "s" : ""} déjà dans un autre pack : ${euros(d.base)}`;
+  if (remisePacks()) t += ` · −${remisePacks()} % en plus = <b>${euros(prixPanier(id))}</b>`;
+  return `<small ${st}>${t}</small>`;
+}
+function recapRemise(){
+  if (!panier.some(estPackRemise)) return "";
+  const normal = Math.round(panier.reduce((t, id) => t + prixNormal(id), 0) * 100) / 100, gain = Math.round((normal - total()) * 100) / 100;
+  return gain > 0 ? `<div class="ligne" style="color:var(--doux)"><span>Prix normal</span><span>${euros(normal)}</span></div><div class="ligne" style="color:var(--or)"><span>Vos remises</span><span>−${euros(gain)}</span></div>` : "";
+}
 function vuePanier(){
   if (!panier.length) {
     $("#contenuDlg").innerHTML = `<h2>Mon panier</h2><p style="color:var(--doux)">Votre panier attend sa première séance.</p>
@@ -1282,7 +1300,8 @@ function vuePanier(){
     return;
   }
   $("#contenuDlg").innerHTML = `<h2>Mon panier</h2>
-    ${panier.map(id => { const s = article(id), p = prixPanier(id); return `<div class="ligne"><span>${s.titre}</span><span style="white-space:nowrap">${euros(p)}${p !== s.prix && !estPackRemise(id) ? ` <small style="color:var(--doux)">(code ${codePromo})</small>` : ""} <button data-retirer="${id}" aria-label="Retirer">retirer</button></span></div>${estPackRemise(id) && !detailPack(id).aPayer ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(déjà tout compris dans un autre pack de votre panier : vous pouvez le retirer)</small>` : estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(au lieu de ${euros(s.prix)}${remisePacks() ? ` : −${remisePacks()} %` : ""}${detailPack(id).enDouble ? `, ${detailPack(id).enDouble} séance${detailPack(id).enDouble > 1 ? "s" : ""} déjà dans un autre pack` : ""})</small>` : ""}`; }).join("")}
+    ${panier.map(id => { const s = article(id), p = prixPanier(id); return `<div class="ligne"><span>${s.titre}</span><span style="white-space:nowrap">${euros(p)}${p !== s.prix && !estPackRemise(id) ? ` <small style="color:var(--doux)">(code ${codePromo})</small>` : ""} <button data-retirer="${id}" aria-label="Retirer">retirer</button></span></div>${detailLigne(id)}`; }).join("")}
+    ${recapRemise()}
     <div class="total"><span>Total</span><span>${euros(total())}</span></div>
     ${panier.some(id => SANS_PROMO.includes(id.split("@")[0])) ? `<p class="remise-packs">💛 Le programme après un abus a déjà un prix très réduit : il ne peut pas bénéficier de promotions ou de remises supplémentaires.</p>` : ""}
     ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −20 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur vos packs, et −10 % dès 3 packs.</p>`

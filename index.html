@@ -236,7 +236,10 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .bloc-abus-prog{margin:22px 0 30px;text-align:center}.boutons-prog{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #grilleProgrammes{margin-top:22px;text-align:left}
 .ouvrir-abus{padding:13px 22px;border-radius:999px;border:0;background:linear-gradient(90deg,#f6c95c,#f48fb1);color:#2a0a6e;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.ouvrir-abus b{color:#2a0a6e;font-weight:800}.ouvrir-abus:hover{filter:brightness(1.06)}
+.ouvrir-abus b{color:#2a0a6e;font-weight:800}.ouvrir-abus small{font-weight:500;opacity:.8}
+.boutons-prog .ouvrir-abus{width:min(100%,560px)}
+.ouvrir-abus.pack{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 18px 8px 8px;border-radius:18px}
+.ouvrir-abus.pack img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}.ouvrir-abus.pack span{flex:1}.boutons-prog{flex-direction:column;align-items:center}.ouvrir-abus:hover{filter:brightness(1.06)}
 #grilleAbusProgHaut{margin-top:22px;text-align:left}
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
@@ -456,12 +459,12 @@ body{font-weight:400}
     <div id="vedette"></div>
     <!-- 14/12/2026 (Diwéra) : sous l'Intégrale, un bouton qui ouvre les programmes après un abus sexuel -->
     <div class="bloc-abus-prog" id="blocProg">
-      <div class="boutons-prog">
-        <button type="button" class="ouvrir-abus" data-ouvre="grilleProgrammes" aria-expanded="false">Les packs de séances : <b>découvrir ›</b></button>
-        <button type="button" class="ouvrir-abus" id="boutonAbus" data-ouvre="grilleAbusProgHaut" aria-expanded="false">Si vous avez vécu un abus sexuel : <b>découvrir les programmes ›</b></button>
-      </div>
-      <div class="grille grille-programmes" id="grilleProgrammes" hidden></div>
-      <div class="grille grille-programmes" id="grilleAbusProgHaut" hidden></div>
+      <!-- 14/12/2026 (Diwéra) : le nom de chaque pack sur un bouton doré ; on touche, la fiche du pack s'ouvre. Les packs abus en dernier. -->
+      <div class="sur-titre" style="margin-bottom:12px">Les packs de séances</div>
+      <div class="boutons-prog" id="boutonsPacks"></div>
+      <div class="sur-titre" style="margin:26px 0 12px">Si vous avez vécu un abus sexuel</div>
+      <div class="boutons-prog" id="boutonsAbus"></div>
+      <div id="grilleProgrammes" hidden></div><div id="grilleAbusProgHaut" hidden></div>
     </div>
   </section>
   <div class="entete-section">
@@ -855,13 +858,7 @@ document.querySelectorAll("[data-ateliers],[data-enseignements],[data-famille]")
   setTimeout(() => document.getElementById("titreListe").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }));
 $("#filtres").innerHTML = familles.map(f => `<button type="button" aria-pressed="${f===filtre}" data-f="${f}"${FAMILLES_DATEES.includes(f) ? " hidden" : ""}>${f}</button>`).join("");   // 14/12/2026 : ateliers, enseignements… s'ouvrent depuis « M'accompagner autrement »
-document.querySelectorAll("[data-ouvrir-abus]").forEach(a => a.addEventListener("click", () => { if ($("#grilleAbusProgHaut").hidden) $("#boutonAbus").click(); }));
-// 14/12/2026 (Diwéra) : packs et programmes abus repliés sous l'Intégrale ; un bouton ouvre l'un (et referme l'autre)
-document.querySelectorAll("[data-ouvre]").forEach(b => { b.dataset.texte = b.querySelector("b").textContent; b.addEventListener("click", () => {
-  const ouvrir = $("#" + b.dataset.ouvre).hidden;
-  document.querySelectorAll("[data-ouvre]").forEach(x => { $("#" + x.dataset.ouvre).hidden = true; x.setAttribute("aria-expanded", "false"); x.querySelector("b").textContent = x.dataset.texte; });
-  if (ouvrir) { $("#" + b.dataset.ouvre).hidden = false; b.setAttribute("aria-expanded", "true"); b.querySelector("b").textContent = "refermer ⌃"; }
-}); });
+document.querySelectorAll("[data-ouvrir-abus]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#boutonsAbus").scrollIntoView({ behavior: "smooth", block: "center" }); }));
 $("#retourTous").addEventListener("click", () => { const b = document.querySelector('#filtres button[data-f="Tous"]'); if (b) b.click(); });
 $("#filtres").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f;
@@ -980,7 +977,9 @@ const carteSoin = s => s.avenir ? carteAvenir(s) : `
 function afficher(){
   const v = VEDETTE;
   $("#grilleProgrammes").innerHTML = PROGRAMMES.filter(x => !ABUS_PROG.includes(x.id)).map(carteSoin).join("");
-  $("#grilleAbusProgHaut").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
+  const boutonPack = x => `<button type="button" class="ouvrir-abus pack" data-voir="${x.id}"><img src="${image(x.img, 160)}" alt=""><span>${x.titre}${x.contenu ? ` <small>(${x.contenu.length} séances)</small>` : ""}</span><b>›</b></button>`;
+  $("#boutonsPacks").innerHTML = PROGRAMMES.filter(x => !ABUS_PROG.includes(x.id)).map(boutonPack).join("");
+  $("#boutonsAbus").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(boutonPack).join("");
   $("#vedette").innerHTML = `<article class="vedette soin">
       <div class="image" data-voir="${v.id}"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
       <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}<button type="button" class="btn voir-tout" data-integrale>Voir les ${LISTE_INTEGRALE().length} séances en détail</button>${pourVous(v)}

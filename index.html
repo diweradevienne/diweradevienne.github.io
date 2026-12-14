@@ -1349,6 +1349,27 @@ $("#grilleMedit").innerHTML = MEDITATIONS.map(m => `
     <div class="texte"><div class="gratuit">Offerte</div><h3>${m.titre}</h3></div>
   </a>`).join("");
 afficher();
+// 14/12/2026 (Diwéra) : partout sur la boutique, une adresse e-mail écrite en clair devient un lien cliquable (aussi dans les fenêtres, et pour tout ce qu'on ajoutera)
+(() => {
+  const MAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+  const lier = racine => {
+    const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.nodeValue.includes("@") && !n.parentElement.closest("a,button,script,style,textarea,input,select,title,noscript")
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const noeuds = []; while (w.nextNode()) noeuds.push(w.currentNode);
+    noeuds.forEach(n => { const t = n.nodeValue; MAIL.lastIndex = 0; if (!MAIL.test(t)) return; MAIL.lastIndex = 0;
+      const f = document.createDocumentFragment(); let i = 0, m;
+      while ((m = MAIL.exec(t))) { f.append(t.slice(i, m.index));
+        const a = document.createElement("a"); a.href = "mailto:" + m[0]; a.textContent = m[0];
+        a.style.cssText = "color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:break-all";
+        f.append(a); i = m.index + m[0].length; }
+      f.append(t.slice(i)); n.replaceWith(f); });
+  };
+  lier(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 1) lier(n); else if (n.nodeType === 3 && n.parentElement) lier(n.parentElement); })))
+    .observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>

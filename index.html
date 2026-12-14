@@ -1257,6 +1257,8 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-duo]")) { vueDuo(); return; }
   if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }
   if (e.target.closest("[data-integrale]") && !e.target.closest(".ajouter,.proche")) { vueIntegrale(); return; }
+  const ins = e.target.closest("[data-inscrire]"); if (ins) { vueInscription(ins.dataset.inscrire); return; }
+  if (e.target.closest("[data-envoyer-inscription]")) { envoyerInscription(e.target.closest("[data-envoyer-inscription]")); return; }
   const v = e.target.closest("[data-voir]"); if (!v) return;
   vueFiche(v.dataset.voir);
 });
@@ -1270,12 +1272,50 @@ const pourVous = s => `<details><summary>Cette séance est faite pour vous si :<
 // 14/12/2026 (Diwéra) : atelier en préparation : « Je souhaite participer » ouvre un e-mail prêt à remplir (besoins, disponibilités, autres personnes)
 const participerAtelier = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Je souhaite participer à l'atelier « " + s.titre + " » (sans engagement)")}&body=${encodeURIComponent("Bonjour Diwéra,\n\nJe souhaite participer à l'atelier « " + s.titre + " » (sans engagement).\n\nCe que j'aimerais y apprendre, mes besoins :\n\nMes disponibilités (jours, horaires) :\n\nD'autres personnes de mon entourage intéressées :\n\nMerci !")}">✉️ Je souhaite participer · écrire à Diwéra</a><small style="display:block;width:100%;text-align:right;color:var(--doux);margin-top:8px">Sans engagement : c'est simplement pour me dire que vous êtes intéressé(e).</small>`;
 const ecrireDiwera = s => `<a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent(s.titre)}">Écrire à Diwéra</a>`;
+// 14/12/2026 (Diwéra) : bouton « Je m'inscris » sur les ateliers, enseignements, stages et constellations à venir.
+// Petit formulaire (pas un <form> : le dialogue a déjà un « submit » pour le panier) → outil Google (inscription) → e-mail à Diwéra + confirmation.
+const inscrire = s => `<button type="button" class="ajouter" data-inscrire="${s.id}">✍️ Je m'inscris</button>`;
+function vueInscription(id){
+  const s = soinPar(id), mot = (s.categorie || s.cat || "").replace(/ pour thérapeutes$/, "");
+  $("#contenuDlg").innerHTML = `<div class="fiche inscription">
+    <button type="button" class="retour-integrale" data-voir="${s.id}">← Revenir à la fiche</button>
+    <div class="sur-titre">Inscription · ${mot}</div><h2>${s.titre}</h2>
+    <p style="color:var(--doux)">Laissez-moi vos coordonnées : je reviens vers vous avec la date, le déroulement et le prix. <b>Votre inscription est sans engagement</b>, rien n'est à payer maintenant.</p>
+    <div class="formulaire">
+      <label for="insPrenom">Votre prénom et votre nom</label><input type="text" id="insPrenom" autocomplete="name" placeholder="ex. : Marie Dupont">
+      <label for="insMail">Votre e-mail</label><input type="email" id="insMail" autocomplete="email" placeholder="ex. : marie@gmail.com">
+      <label for="insTel">Votre téléphone (facultatif)</label><input type="tel" id="insTel" autocomplete="tel">
+      <label for="insMsg">Un message pour Diwéra (facultatif) : vos disponibilités, vos questions…</label><textarea id="insMsg" rows="3" style="width:100%;box-sizing:border-box"></textarea>
+      <input type="text" id="insPiege" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <p id="insErreur" style="color:#b3261e;min-height:1em;margin:8px 0 0"></p>
+    </div>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><button type="button" class="ajouter" data-envoyer-inscription="${s.id}">Envoyer mon inscription</button></div></div>`;
+  if (!dlg.open) dlg.showModal();
+  $("#insPrenom").focus();
+}
+function envoyerInscription(b){
+  const s = soinPar(b.dataset.envoyerInscription), err = $("#insErreur");
+  const prenom = $("#insPrenom").value.trim(), mail = $("#insMail").value.trim();
+  if (!prenom) { err.textContent = "Merci d'écrire votre prénom et votre nom."; return $("#insPrenom").focus(); }
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(mail)) { err.textContent = "Merci de vérifier votre adresse e-mail."; return $("#insMail").focus(); }
+  if ($("#insPiege").value) return;
+  err.textContent = ""; b.disabled = true; b.textContent = "Envoi…";
+  const ok = () => { $("#contenuDlg").innerHTML = `<div class="fiche"><div class="sur-titre">Inscription reçue</div><h2>Merci ${prenom.split(" ")[0]} ✨</h2>
+    <p>Votre inscription pour <b>${s.titre}</b> est bien arrivée. Vous allez recevoir un e-mail de confirmation (pensez à regarder dans les courriers indésirables).</p>
+    <p>Je reviens vers vous très vite avec la date, le déroulement et le prix.</p><p>Lumineusement,<br>Diwéra</p>
+    <div class="actions"><span></span><button type="button" class="ajouter" data-a="fermer">Fermer</button></div></div>`; };
+  const ko = () => { b.disabled = false; b.textContent = "Envoyer mon inscription";
+    err.innerHTML = `L'envoi n'a pas marché. Vous pouvez réessayer, ou <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Inscription : " + s.titre)}&body=${encodeURIComponent("Bonjour Diwéra,\n\nJe souhaite m'inscrire à : " + s.titre + "\n\n" + prenom)}">m'écrire directement</a>.`; };
+  fetch(REGLAGES.commande, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ inscription: true, prenom, mail, tel: $("#insTel").value.trim(), message: $("#insMsg").value.trim(), sujet: s.titre, famille: (s.categorie || s.cat || "") }) })
+    .then(r => r.json()).then(r => r.ok ? ok() : ko()).catch(ko);
+}
 const carteAvenir = s => `
     <article class="soin">
       <div class="image" data-voir="${s.id}"><img loading="lazy" src="${image(s.img, 640)}" alt="${s.titre}"></div>
       <div class="cat">${s.categorie}</div><h3 data-voir="${s.id}">${s.titre}</h3><p style="color:var(--or);font-style:italic;margin-top:-4px">${s.sous}</p><p>${s.accroche}</p>
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
-      <div class="bas"><span></span>${ecrireDiwera(s)}</div>
+      <div class="bas"><span></span>${inscrire(s)}</div>
     </article>`;
 // 14/12/2026 (Diwéra) : sur TOUT ce qu'elle propose, dire clairement qu'aucun résultat n'est promis : elle s'adapte à chacun, chacun avance à son rythme.
 function sansPromesse(s){
@@ -1320,7 +1360,8 @@ function vueAvenir(s){
       <p>💛 Si vous connaissez d'autres personnes qui aimeraient y participer, parlez-leur-en : elles peuvent m'écrire aussi.</p></div>` : ""}
     ${sansPromesse(s)}
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${mot} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
-    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${s.cat === "Ateliers" && !Object.keys(s.infos || {}).length ? participerAtelier(s) : ecrireDiwera(s)}</div></div>`;
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${inscrire(s)}</div>
+    <p style="text-align:right;font-size:14px;margin-top:6px">Une question ? <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent(s.titre)}">Écrire à Diwéra</a></p></div>`;
   if (!dlg.open) dlg.showModal();
 }
 const carteSoin = s => s.avenir ? carteAvenir(s) : `

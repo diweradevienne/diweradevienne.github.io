@@ -1243,7 +1243,11 @@ const concerne = (c, id) => c && !SANS_PROMO.includes(id.split("@")[0]) && (c.se
    (modifié le 14/12 : 1 pack : 0 % · 2 packs : −5 % · 3 packs ou plus : −10 %, en plus des −20 % du pack). Une séance déjà comprise dans un autre pack du panier
    n'est jamais payée deux fois. RÈGLE D'OR : une vidéo ne revient JAMAIS à moins de 33 € (PRIX_MIN_VIDEO).
    Les programmes « après un abus sexuel » ne sont pas concernés (ils sont déjà à moitié prix). */
-const REMISE_PACKS = [0, 0, 5, 10], PRIX_MIN_VIDEO = 33;   // 14/12 (Diwéra) : chaque pack a déjà −20 % ; 1 pack : rien de plus · 2 packs : −5 % en plus · 3 packs et + : −10 % en plus
+const REMISE_PACKS = [0, 0, 5, 10], PRIX_MIN_VIDEO = 33;
+// 14/12/2026 (Diwéra) : certaines séances ont un plancher plus haut que 33 €. La séance des entités : JAMAIS moins de 50 €.
+const PRIX_MIN_SEANCE = { entites: 50 };
+const minSeance = id => Math.max(PRIX_MIN_VIDEO, PRIX_MIN_SEANCE[id] || 0);
+const minDe = ids => ids.reduce((t, x) => t + minSeance(x), 0);   // 14/12 (Diwéra) : chaque pack a déjà −20 % ; 1 pack : rien de plus · 2 packs : −5 % en plus · 3 packs et + : −10 % en plus
 // 14/12/2026 (Diwéra) : les programmes après un abus gardent leur prix (150 € et 300 €) mais n'ont droit à AUCUNE promo ni remise.
 const SANS_PROMO = ["pack1", "programme2", "programme"];
 const estPackRemise = id => /^pack-/.test(id.split("@")[0]) && !id.endsWith("@proche");
@@ -1266,9 +1270,9 @@ function remiseDuPack(id){
 function detailPack(id){
   const s = soinPar(id), tous = s.contenu || [], packs = packsDuPanier(), i = packs.indexOf(id);
   const avant = new Set(packs.slice(0, i).flatMap(x => soinPar(x).contenu || []));
-  const aPayer = tous.filter(x => !avant.has(x)).length, enDouble = tous.length - aPayer;
+  const aPayerIds = tous.filter(x => !avant.has(x)), aPayer = aPayerIds.length, enDouble = tous.length - aPayer;
   const base = Math.round(s.prix * aPayer / tous.length * 100) / 100;
-  return { base, aPayer, enDouble };
+  return { base, aPayer, enDouble, aPayerIds };
 }
 function prixPanier(id){
   let p = article(id).prix;
@@ -1277,10 +1281,12 @@ function prixPanier(id){
   if (SANS_PROMO.includes(id.split("@")[0])) return article(id).prix;   // programmes abus : leur prix, sans aucune promo
   const c = codeValide(codePromo);
   if (concerne(c, id)) p = c.moins ? p - c.moins : p * (100 - (c.remise || 0)) / 100;
-  if (pack) { p = p * (100 - remiseDuPack(id)) / 100; p = Math.max(p, PRIX_MIN_VIDEO * pack.aPayer); }
+  if (pack) { p = p * (100 - remiseDuPack(id)) / 100; p = Math.max(p, minDe(pack.aPayerIds)); }
   // Plancher pour TOUT code promo futur : une vidéo jamais sous 33 € (sauf si le prix de base est déjà plus bas)
-  const sp = soinPar(id), nVid = sp && sp.contenu ? sp.contenu.length : sp && sp.id === "integrale" ? LISTE_INTEGRALE().length : 1;
-  if (sp && !sp.atelier && !pack) p = Math.max(p, Math.min(article(id).prix, PRIX_MIN_VIDEO * nVid));
+  const sp = soinPar(id);
+  const plancher = !sp ? 0 : sp.contenu ? minDe(sp.contenu)
+    : sp.id === "integrale" ? LISTE_INTEGRALE().reduce((t, x) => t + (x.id ? minSeance(x.id) : PRIX_MIN_VIDEO), 0) : minSeance(sp.id);
+  if (sp && !sp.atelier && !pack) p = Math.max(p, Math.min(article(id).prix, plancher));
   return Math.max(0, Math.round(p * 100) / 100);
 }
 const titrePanier = id => article(id).titre + (estPackRemise(id) && (remiseDuPack(id) || detailPack(id).enDouble) ? " (" + (remiseDuPack(id) ? "remise " + (remiseDuPack(id) === 5 ? "2e" : "3e") + " pack −" + remiseDuPack(id) + " %" : "prix ajusté") + (detailPack(id).enDouble ? ", " + detailPack(id).enDouble + " séance(s) déjà dans un autre pack" : "") + ")" : prixPanier(id) !== article(id).prix ? " (code " + codePromo + ")" : "");

@@ -248,6 +248,7 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
 .int-seance{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.int-famille{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:-2px 0 6px}
 .int-seance h3{margin:2px 0 6px;font-size:20px;cursor:pointer}.int-seance p{margin:0 0 6px}
 .int-img{border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}.int-img img{width:100%;height:100%;object-fit:cover}
 .int-bientot{display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.06);cursor:default}
@@ -928,14 +929,13 @@ function vueIntegrale(){
     <div class="sur-titre">Le chemin complet</div><h2>${v.titre}</h2>
     ${promoGrand(v)}
     <p class="compte-integrale"><b>${n} séances réunies</b> · soit environ <b>${fmtEuro(par)}</b> par séance vidéo</p>
-    <p style="color:var(--doux)">${v.accroche}</p>
-    <div class="actions" style="margin:14px 0 26px"><span></span>${bouton(v)}</div>
+    <p style="color:var(--doux);font-size:14px;margin:4px 0 18px">Touchez une séance pour tout savoir sur elle.</p>
     ${L.map((x, k) => x.id ? `<section class="int-seance">
       <div class="int-img" data-voir="${x.id}"><img loading="lazy" src="${image(x.img, 640)}" alt="${x.titre}"></div>
-      <div><div class="sur-titre">Séance ${k + 1} · ${x.cat}</div><h3 data-voir="${x.id}">${x.titre}</h3><p>${x.accroche}</p>
+      <div><h3 data-voir="${x.id}">${x.titre}</h3><div class="int-famille">${x.cat}</div><p>${x.accroche}</p>
       <details><summary>Lire le descriptif</summary>${DESCRIPTIFS[x.id] ? `<div class="descriptif">${DESCRIPTIFS[x.id]}</div>` : `<ul>${(x.pourVous || []).map(y => `<li>${y}</li>`).join("")}</ul>`}</details></div>
     </section>` : `<section class="int-seance"><div class="int-img int-bientot">✨</div>
-      <div><div class="sur-titre">Séance ${k + 1} · bientôt disponible</div><h3>${x.titre}</h3><p>La vidéo est en préparation : elle sera ajoutée à votre Intégrale dès sa sortie, sans rien payer de plus.</p></div></section>`).join("")}
+      <div><h3>${x.titre}</h3><div class="int-famille">Bientôt disponible</div><p>La vidéo est en préparation : elle sera ajoutée à votre Intégrale dès sa sortie, sans rien payer de plus.</p></div></section>`).join("")}
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(v)}</div></div>`;
   if (!dlg.open) dlg.showModal(); $("#contenuDlg").scrollTop = 0; dlg.scrollTop = 0;
 }

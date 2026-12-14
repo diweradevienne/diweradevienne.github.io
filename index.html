@@ -241,6 +241,10 @@ nav.filtres button[aria-pressed="true"]{background:linear-gradient(135deg,#f6c95
 .ouvrir-abus.pack{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 18px 8px 8px;border-radius:18px}
 .ouvrir-abus.pack img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}.ouvrir-abus.pack span{flex:1}.boutons-prog{flex-direction:column;align-items:center}.ouvrir-abus:hover{filter:brightness(1.06)}
 #grilleAbusProgHaut{margin-top:22px;text-align:left}
+.promo-grand{margin:4px 0 14px}.promo-grand span{display:inline-block;background:linear-gradient(135deg,#f6c95c,#fb68ff);color:#2a1a4a;font:600 14px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 14px;margin-bottom:8px}
+.promo-grand b{display:block;font:600 clamp(40px,7vw,56px) Cormorant,serif;color:#fff;line-height:1.05}.promo-grand s{color:var(--doux);font-size:22px}
+.carte-integrale{cursor:pointer;transition:transform .2s}.carte-integrale:hover{transform:translateY(-3px)}
+.resume-integrale{font-size:17px}
 .voir-integrale{display:block;margin-top:4px;color:var(--or);font-weight:600}
 .voir-tout{margin:6px 0 14px}
 .int-seance{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -769,6 +773,7 @@ const MEDITATIONS = [
 /* ============================================================ */
 const euros = n => n.toLocaleString("fr-FR") + " €";
 const prixHTML = s => s.prixAvant ? `<s>${euros(s.prixAvant)}</s>${euros(s.prix)}` : euros(s.prix);
+const promoGrand = s => s.promo ? `<div class="promo-grand"><span>${s.promo}</span><b>${euros(s.prix)}</b> <s>${euros(s.prixAvant)}</s></div>` : `<div class="promo-grand"><b>${euros(s.prix)}</b></div>`;
 const promoHTML = s => s.promo ? `<div class="promo">${s.promo} : ${euros(s.prix)} au lieu de ${euros(s.prixAvant)}</div>` : "";
 const image = (nom, l, h) => nom.startsWith("seances/") ? nom : `https://static.wixstatic.com/media/${nom}/v1/fill/w_${l},h_${h || l},al_c,q_85,enc_auto/${nom}`;
 const $ = s => document.querySelector(s);
@@ -921,8 +926,8 @@ function vueIntegrale(){
   $("#contenuDlg").innerHTML = `<div class="fiche integrale-detail">
     <div class="pf"><img src="${image(v.img, 1000, 625)}" alt="${v.titre}"></div>
     <div class="sur-titre">Le chemin complet</div><h2>${v.titre}</h2>
-    <p class="compte-integrale"><b>${n} séances réunies</b> · ${v.prixAvant ? `<s>${euros(v.prixAvant)}</s> ` : ""}<b>${euros(v.prix)}</b>${v.promo ? ` (${v.promo})` : ""}<br>
-      soit environ <b>${fmtEuro(par)}</b> par séance vidéo</p>
+    ${promoGrand(v)}
+    <p class="compte-integrale"><b>${n} séances réunies</b> · soit environ <b>${fmtEuro(par)}</b> par séance vidéo</p>
     <p style="color:var(--doux)">${v.accroche}</p>
     <div class="actions" style="margin:14px 0 26px"><span></span>${bouton(v)}</div>
     ${L.map((x, k) => x.id ? `<section class="int-seance">
@@ -936,7 +941,7 @@ function vueIntegrale(){
 }
 document.addEventListener("click", e => {
   if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }
-  if (e.target.closest("[data-integrale]")) { vueIntegrale(); return; }
+  if (e.target.closest("[data-integrale]") && !e.target.closest(".ajouter,.proche")) { vueIntegrale(); return; }
   const v = e.target.closest("[data-voir]"); if (!v) return;
   vueFiche(v.dataset.voir);
 });
@@ -980,10 +985,14 @@ function afficher(){
   const boutonPack = x => `<button type="button" class="ouvrir-abus pack" data-voir="${x.id}"><img src="${image(x.img, 160)}" alt=""><span>${x.titre}${x.contenu ? ` <small>(${x.contenu.length} séances)</small>` : ""}</span><b>›</b></button>`;
   $("#boutonsPacks").innerHTML = PROGRAMMES.filter(x => !ABUS_PROG.includes(x.id)).map(boutonPack).join("");
   $("#boutonsAbus").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(boutonPack).join("");
-  $("#vedette").innerHTML = `<article class="vedette soin">
-      <div class="image" data-voir="${v.id}"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
-      <div class="texte"><div class="sur-titre">Le chemin complet</div>${promoHTML(v)}<h3>${v.titre}</h3><p>${v.accroche}</p>${detailIntegrale(v)}<button type="button" class="btn voir-tout" data-integrale>Voir les ${LISTE_INTEGRALE().length} séances en détail</button>${pourVous(v)}
-        <div class="bas"><span class="prix">${prixHTML(v)}</span>${bouton(v)}</div></div></article>`;
+  // 14/12/2026 (Diwéra) : la carte de l'Intégrale est un grand bouton : photo, titre, promo en grand ; tout le détail s'ouvre au clic (vueIntegrale)
+  const nI = LISTE_INTEGRALE().length, parI = Math.round(v.prix / nI * 100) / 100;
+  $("#vedette").innerHTML = `<article class="vedette soin carte-integrale" data-integrale role="button" tabindex="0" aria-label="Voir les ${nI} séances de l'intégrale">
+      <div class="image"><img src="${image(v.img, 900)}" alt="${v.titre}"></div>
+      <div class="texte"><div class="sur-titre">Le chemin complet</div><h3>${v.titre}</h3>
+        ${promoGrand(v)}
+        <p class="resume-integrale"><b>${nI} séances réunies</b> · environ <b>${fmtEuro(parI)}</b> la séance vidéo</p>
+        <span class="voir-famille">Voir les ${nI} séances ›</span></div></article>`;
   const liste = AUTRES.filter(s => (filtre === "Tous" ? !FAMILLES_DATEES.includes(s.cat) && !s.avenir && !s.atelier : s.cat === filtre) &&
     (!recherche || trouve(sansAccent(s.titre + " " + s.accroche + " " + s.cat + " " + s.pourVous.join(" ") + " " + (s.motsCles || "") + " " + (s.apprendre || []).join(" ")))));
   $("#titreListe").textContent = filtre === "Tous" ? "Toutes les séances" : filtre;

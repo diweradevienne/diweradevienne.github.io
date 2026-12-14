@@ -955,7 +955,7 @@ function vueFiche(id){
     <p style="color:var(--doux)">${s.accroche}</p>
     ${parVideoPack(s)}
     ${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}
-    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, remise à demander dans le panier : −5 % pour ce pack · −10 % dès 2 packs · −15 % dès 3 packs</p>` : ""}
+    ${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, en prenant plusieurs packs : −5 % dès 2 packs · −10 % dès 3 packs (à demander dans le panier)</p>` : ""}
     ${s.contenu ? `<h4>Les ${s.contenu.length} séances de ce programme</h4><ul class="contenu-prog">${s.contenu.map(soinPar).filter(Boolean).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button></li>`).join("")}</ul>` : ""}
     ${DESCRIPTIFS[s.id] ? `<div class="descriptif">${DESCRIPTIFS[s.id]}</div>` : `<h4>Cette séance est faite pour vous si :</h4><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul>`}
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
@@ -1144,7 +1144,7 @@ function vueAvenir(s){
 const carteSoin = s => s.avenir ? carteAvenir(s) : `
     <article class="soin">
       <div class="image" data-voir="${s.id}"><img loading="lazy" src="${image(s.img, 640)}" alt="${s.titre}">${s.ruban ? `<span class="ruban">${s.ruban}</span>` : ""}</div>
-      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus, remise à demander dans le panier : −5 % · −10 % dès 2 packs · −15 % dès 3</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
+      <div class="cat">${s.cat}</div><h3 data-voir="${s.id}">${s.titre}</h3><p>${s.accroche}</p>${parVideoPack(s)}${SANS_PROMO.includes(s.id) ? messageSansPromo(s) : ""}${/^pack-/.test(s.id) ? `<p class="remise-packs">🎁 En plus : −5 % dès 2 packs · −10 % dès 3 packs</p>` : ""}${s.contenu ? `<p class="contenu"><b>Les ${s.contenu.length} séances :</b> ${s.contenu.map(soinPar).filter(Boolean).map(x => x.titre.replace(/^Séance de /, "")).join(" · ")}</p>` : ""}${pourVous(s)}
       <button type="button" class="lien" data-voir="${s.id}" style="align-self:flex-start;margin-top:6px">Lire le descriptif complet</button>
       <div class="bas"><span class="prix">${prixHTML(s)}</span>${bouton(s)}</div>${boutonProche(s)}
     </article>`;
@@ -1240,10 +1240,10 @@ function codeValide(nom){
 }
 const concerne = (c, id) => c && !SANS_PROMO.includes(id.split("@")[0]) && (c.seances === "toutes" || (c.seances || []).includes(id.split("@")[0]));
 /* REMISE SUR LES PACKS (14/12/2026, Diwéra) : plus on prend de packs, plus la remise monte.
-   1 pack : −5 % · 2 packs : −10 % · 3 packs ou plus : −15 %. Une séance déjà comprise dans un autre pack du panier
+   (modifié le 14/12 : 1 pack : 0 % · 2 packs : −5 % · 3 packs ou plus : −10 %, en plus des −20 % du pack). Une séance déjà comprise dans un autre pack du panier
    n'est jamais payée deux fois. RÈGLE D'OR : une vidéo ne revient JAMAIS à moins de 33 € (PRIX_MIN_VIDEO).
    Les programmes « après un abus sexuel » ne sont pas concernés (ils sont déjà à moitié prix). */
-const REMISE_PACKS = [0, 5, 10, 15], PRIX_MIN_VIDEO = 33;
+const REMISE_PACKS = [0, 0, 5, 10], PRIX_MIN_VIDEO = 33;   // 14/12 (Diwéra) : chaque pack a déjà −20 % ; 1 pack : rien de plus · 2 packs : −5 % en plus · 3 packs et + : −10 % en plus
 // 14/12/2026 (Diwéra) : les programmes après un abus gardent leur prix (150 € et 300 €) mais n'ont droit à AUCUNE promo ni remise.
 const SANS_PROMO = ["pack1", "programme2", "programme"];
 const estPackRemise = id => /^pack-/.test(id.split("@")[0]) && !id.endsWith("@proche");
@@ -1285,9 +1285,10 @@ function vuePanier(){
     ${panier.map(id => { const s = article(id), p = prixPanier(id); return `<div class="ligne"><span>${s.titre}</span><span style="white-space:nowrap">${euros(p)}${p !== s.prix && !estPackRemise(id) ? ` <small style="color:var(--doux)">(code ${codePromo})</small>` : ""} <button data-retirer="${id}" aria-label="Retirer">retirer</button></span></div>${estPackRemise(id) && !detailPack(id).aPayer ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(déjà tout compris dans un autre pack de votre panier : vous pouvez le retirer)</small>` : estPackRemise(id) && (remisePacks() || detailPack(id).enDouble) ? `<small style="display:block;color:var(--doux);margin:-6px 0 10px">(au lieu de ${euros(s.prix)}${remisePacks() ? ` : −${remisePacks()} %` : ""}${detailPack(id).enDouble ? `, ${detailPack(id).enDouble} séance${detailPack(id).enDouble > 1 ? "s" : ""} déjà dans un autre pack` : ""})</small>` : ""}`; }).join("")}
     <div class="total"><span>Total</span><span>${euros(total())}</span></div>
     ${panier.some(id => SANS_PROMO.includes(id.split("@")[0])) ? `<p class="remise-packs">💛 Le programme après un abus a déjà un prix très réduit : il ne peut pas bénéficier de promotions ou de remises supplémentaires.</p>` : ""}
-    ${packsComptes() ? (remisePacksVoulue
-      ? `<p class="remise-packs">🎁 Remise sur les packs : −${remisePacks()} % ✓${packsComptes() < 3 ? ` · avec ${packsComptes() === 1 ? "un 2ᵉ pack, −10 %" : "un 3ᵉ pack, −15 %"} sur tous vos packs` : ""}</p>`
-      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise sur les packs : −${remisePossible()} %</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">−5 % pour 1 pack · −10 % pour 2 packs · −15 % dès 3 packs</p>`) : ""}
+    ${packsComptes() === 1 ? `<p class="remise-packs">🎁 Votre pack a déjà sa remise de −20 %. Avec un 2ᵉ pack, vous aurez −5 % en plus sur vos packs, et −10 % dès 3 packs.</p>`
+      : packsComptes() >= 2 ? (remisePacksVoulue
+      ? `<p class="remise-packs">🎁 Remise en plus sur vos packs : −${remisePacks()} % ✓${packsComptes() < 3 ? " · avec un 3ᵉ pack, −10 % en plus" : ""}</p>`
+      : `<button type="button" class="btn clair remise-packs-btn" data-a="remise-packs">🎁 Je souhaite ma remise en plus sur les packs : −${remisePossible()} %</button><p style="margin:4px 0 10px;color:var(--doux);font-size:13.5px">En plus des −20 % de chaque pack : −5 % pour 2 packs · −10 % dès 3 packs</p>`) : ""}
     <div class="code-promo" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px">
       <label for="code" style="margin:0">Code promo</label>
       <input type="text" id="code" value="${codePromo}" autocomplete="off" style="flex:1;min-width:120px;text-transform:uppercase">

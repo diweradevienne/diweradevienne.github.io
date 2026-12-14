@@ -964,8 +964,25 @@ function vueDuo(){
     <div class="sur-titre">Séances vidéo</div><h2>Séances en duo avec Jean-Frédéric</h2>
     <p style="color:var(--doux)">Des séances menées à deux, Diwéra et Jean-Frédéric, pour une énergie encore plus complète. Touchez une séance pour voir sa photo et son descriptif.</p>
     <ol class="liste-integrale">${L.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}</button> <small>· ${euros(x.prix)}</small></li>`).join("")}</ol>
-    <div class="sur-titre" style="margin-top:26px">En direct</div><h3 style="margin:6px 0 8px">Séance en duo en visioconférence avec Jean-Frédéric</h3>
-    <p style="color:var(--doux)">Une séance en direct, à deux thérapeutes, Diwéra et Jean-Frédéric, en visioconférence depuis chez vous. Écrivez-moi pour que nous fixions ensemble le moment qui vous convient.</p>
+    <div class="sur-titre" style="margin-top:26px">En direct, en visioconférence</div><h3 style="margin:6px 0 10px">Séance en duo en visioconférence avec Jean-Frédéric</h3>
+    <img src="seances/duo-jean-frederic.jpg" alt="Diwéra et Jean-Frédéric" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
+    <p><b>Accompagnement à deux : couples conscients, couples sacrés… et relations en crise.</b></p>
+    <p style="color:var(--doux)">Pour les couples, mais aussi pour celles et ceux qui traversent une relation marquée par la confusion, les conflits, l'emprise ou des schémas qui se répètent. Dans un couple, ce n'est pas seulement « l'autre » le problème : c'est souvent un mélange de blessures, de mémoires, de karmas relationnels et de blocages transgénérationnels (loyautés invisibles, répétitions familiales, non-dits…). Parfois aussi des influences extérieures : jalousie, mauvais œil, énergie intrusive. Et surtout : ça se nettoie.</p>
+    <p style="color:var(--doux)"><b style="color:#fff">Deux thérapeutes, deux polarités, une seule direction.</b> Cette complémentarité permet d'aller là où une seule approche ne suffit pas : dans la profondeur du lien, des blessures et des mémoires karmiques.</p>
+    <details><summary>Jean-Frédéric (énergie masculine, Yang)</summary><ul>
+      <li>Identifier rapidement le vrai nœud du problème</li><li>Dénouer des schémas lourds : emprise, contrôle, jalousie, manipulation, violence émotionnelle</li>
+      <li>Libérer les karmas relationnels et les mémoires transgénérationnelles</li><li>Mettre en lumière les programmes familiaux répétitifs</li></ul></details>
+    <details><summary>Diwéra (énergie féminine, Yin)</summary><ul>
+      <li>Créer un espace de sécurité émotionnelle, même quand le couple est explosif</li><li>Apaiser les tensions et désamorcer les mécanismes de défense</li>
+      <li>Accompagner les blessures du cœur et libérer les mémoires émotionnelles enfouies</li><li>Réparer l'estime, restaurer l'amour de soi et la douceur</li></ul></details>
+    <details><summary>Ce que la séance permet</summary><ul>
+      <li>Mettre en lumière ce qui se joue réellement</li><li>Libérer les schémas d'emprise et de dépendance affective</li>
+      <li>Apaiser les conflits récurrents et remettre de l'ordre dans une relation devenue confuse</li><li>Rééquilibrer les polarités masculine et féminine (yin / yang)</li>
+      <li>Réparer les blessures relationnelles anciennes et libérer les blocages transgénérationnels</li><li>Nettoyer les influences extérieures : mauvais œil, jalousie, liens énergétiques toxiques</li>
+      <li>Soutenir la reconnexion du cœur et la reconstruction énergétique du lien</li></ul></details>
+    <p style="color:var(--doux);margin-top:12px">Notre intention n'est pas de « sauver » un couple à tout prix, mais de permettre une évolution juste et alignée : ensemble si le lien est nourrissant, ou séparément si la guérison demande un autre chemin.</p>
+    <p style="margin:14px 0 4px"><b>160 €</b> pour un couple · <b>140 €</b> pour une personne seule</p>
+    <p style="color:var(--doux);margin:0 0 6px">Écrivez-nous pour fixer ensemble le moment qui vous convient.</p>
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Séance en duo en visioconférence avec Jean-Frédéric")}">Écrire à Diwéra</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }

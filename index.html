@@ -502,7 +502,7 @@ body{font-weight:400}
     <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px">
       <article class="soin"><h3>Séances énergétiques individuelles</h3><p>Un accompagnement personnalisé, en direct, pour avancer en profondeur sur ce que vous traversez.</p><a class="ouvrir-abus" href="https://latelierfaitdetoiles.wixsite.com/monsite" target="_blank" rel="noopener" style="margin-top:6px;width:100%;text-decoration:none;box-sizing:border-box;display:flex;gap:10px;justify-content:space-between;align-items:center"><span>Découvrir ce que je propose sur mon site</span><b>›</b></a><a class="ouvrir-abus" href="mailto:diwera.devienne@gmail.com?subject=Rendez-vous%20%3A%20s%C3%A9ance%20%C3%A9nerg%C3%A9tique%20individuelle" style="margin-top:6px;width:100%;text-decoration:none;box-sizing:border-box;display:flex;gap:10px;justify-content:space-between;align-items:center"><span>✉️ Prendre rendez-vous par e-mail</span><b>›</b></a></article>
       <article class="soin"><h3>Séances en duo</h3><p>Une séance menée à deux thérapeutes, pour une énergie encore plus complète :</p><button type="button" class="ouvrir-abus pack" data-duo-visio style="margin-top:6px;width:100%"><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Jean-Frédéric</span><b>›</b></button><button type="button" class="ouvrir-abus pack" data-duo-cecile style="margin-top:6px;width:100%"><img src="seances/duo-cecile.jpg" alt=""><span>Séances en duo, en visioconférence ou par téléphone, avec Cécile</span><b>›</b></button></article>
-      <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p></article>
+      <article class="soin"><h3>Guidances par les cartes</h3><p>Un éclairage doux sur votre chemin, à travers les messages des cartes, pour mieux ressentir ce qui est juste pour vous.</p><p style="margin:4px 0 0"><b>1 heure · 55 €</b>, en visioconférence</p><button type="button" class="ouvrir-abus pack" data-guidance style="margin-top:8px;width:100%"><img src="seances/guidance-cartes.jpg" alt=""><span>Découvrir ce que contient une séance</span><b>›</b></button></article>
       <article class="soin cliquable" data-famille="Constellations familiales"><h3>Constellations familiales</h3><p>Un travail profond pour honorer votre lignée et laisser circuler à nouveau l'amour dans votre arbre familial.</p><p>En groupe et en présence, ou en individuel avec des Playmobil, en visioconférence.</p><span class="voir-famille">Découvrir les constellations ›</span></article>
       <article class="soin cliquable" data-ateliers><h3>Ateliers</h3><p>Des ateliers vivants pour découvrir et vivre la spiritualité au quotidien : tarot, pendule, tableaux vibratoires, programmation énergétique, libération des lieux…</p><span class="voir-famille">Découvrir les ateliers ›</span></article>
       <article class="soin cliquable" data-enseignements><h3>Enseignements pour thérapeutes et futurs thérapeutes</h3><p>Des ateliers et des enseignements, en groupe ou en individuel, pour transmettre toutes les techniques que je connais : pour devenir thérapeute, ou pour avoir de nouvelles techniques.</p><span class="voir-famille">Découvrir les enseignements ›</span></article>
@@ -973,6 +973,28 @@ function vueDuo(){
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
+function vueGuidance(){
+  $("#contenuDlg").innerHTML = `<div class="fiche">
+    <img src="seances/guidance-cartes.jpg" alt="Guidance karmique avec les cartes" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
+    <div class="sur-titre">En visioconférence</div><h2>Guidance karmique & lecture d'âme</h2>
+    <p>Il y a des périodes où l'on sent que quelque chose bloque… Vous faites des efforts, vous essayez de comprendre, vous avancez… puis vous retombez toujours sur les mêmes schémas.</p>
+    <p>Et au fond de vous, vous savez qu'il y a une cause plus profonde : un nœud émotionnel, un héritage transgénérationnel, un karma ancien, une mémoire d'âme, ou une énergie qui vous empêche d'être pleinement vous-même.</p>
+    <h4>✨ Ce que je mets en lumière avec vous</h4>
+    <ul><li>L'origine réelle de vos blocages (émotionnels, énergétiques, karmiques, transgénérationnels)</li><li>Les schémas relationnels ou professionnels qui se répètent</li><li>Les choix qui s'offrent à vous, et celui qui est juste pour votre âme</li><li>Les étapes concrètes pour vous réaligner et reprendre votre pouvoir intérieur</li></ul>
+    <h4>Ce que cette séance peut vous apporter</h4>
+    <ul><li>Une clarté immédiate sur votre situation</li><li>Une libération intérieure : on met des mots sur l'invisible</li><li>Une sensation que « tout s'éclaire », même quand vous étiez perdu(e)</li><li>Une guidance profonde, alignée avec votre chemin d'âme</li><li>Des réponses à vos questions : amour, travail, mission, famille, décisions…</li></ul>
+    <p>Je réponds à toutes vos questions dans la mesure où cela est en accord avec le plan supérieur, avec votre âme et avec toutes les âmes concernées.</p>
+    <h4>Bien plus qu'un tirage de cartes</h4>
+    <p>Les cartes sont un support. Ce qui fait la force de cette séance, c'est de lire les énergies, de capter les racines karmiques, de sentir ce qui se joue dans l'ombre, et de vous transmettre ce que votre âme a besoin d'entendre maintenant.</p>
+    <p>Il arrive parfois, assez rarement, qu'un être cher décédé se manifeste avec un message. Je ne les appelle pas : ils viennent lorsque cela est nécessaire, toujours dans le respect, et uniquement si cela sert votre bien.</p>
+    <h4>Important à savoir</h4>
+    <p>Les messages que je vous transmets dépendent des énergies du moment, et ces énergies évoluent sans cesse : nos prises de conscience, nos choix, mais aussi les événements du quotidien peuvent modifier la trajectoire d'une situation. Il peut donc exister une marge d'erreur d'environ 25 %. Le plus important, c'est votre ressenti : ce qui résonne vraiment en vous.</p>
+    <div class="pratique"><b>Durée</b><span>1 heure</span><b>Tarif</b><span>55 €</span><b>Où</b><span>En visioconférence, confortablement installé(e) chez vous</span><b>Rendez-vous</b><span>Par e-mail : diwera.devienne@gmail.com</span></div>
+    <p style="margin-top:14px">Si vous ressentez l'appel… ce n'est pas un hasard. C'est peut-être le moment de comprendre, de débloquer, et de vous réaligner.</p>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><a class="ajouter" style="text-decoration:none" href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Rendez-vous : guidance avec les cartes")}">✉️ Prendre rendez-vous</a></div>
+  </div>`;
+  if (!dlg.open) dlg.showModal();
+}
 function vueDuoCecile(){
   $("#contenuDlg").innerHTML = `<div class="fiche duo-cecile">
     <img src="seances/duo-cecile.jpg" alt="Diwéra et Cécile" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
@@ -1050,6 +1072,7 @@ function vueDuoVisio(){
 }
 document.addEventListener("click", e => {
   if (e.target.closest("[data-duo-cecile]")) { vueDuoCecile(); return; }
+  if (e.target.closest("[data-guidance]")) { vueGuidance(); return; }
   if (e.target.closest("[data-duo-choix]")) { vueDuoChoix(); return; }
   if (e.target.closest("[data-duo-visio]")) { vueDuoVisio(); return; }
   if (e.target.closest("[data-duo]")) { vueDuo(); return; }

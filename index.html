@@ -491,7 +491,7 @@ body{font-weight:400}
   <div class="recherche"><input type="search" id="recherche" placeholder="Rechercher une séance : karma, confiance, protection…" aria-label="Rechercher une séance"></div>
   <p class="rien" id="rien" hidden>Pour ce mot, essayez plutôt « karma », « blessure » ou « protection »… ou écrivez-moi : je vous guide avec plaisir.</p>
   <div class="intro-famille" id="introFamille" hidden></div>
-  <div class="bloc-abus-prog" id="blocDuo" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus" data-duo><span>Séances vidéo en duo avec Jean-Frédéric</span> <b>›</b></button><button type="button" class="ouvrir-abus pack" data-duo-visio><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séance en duo en visioconférence ou par téléphone avec Jean-Frédéric</span><b>›</b></button></div></div>
+  <div class="bloc-abus-prog" id="blocDuo" hidden><div class="boutons-prog"><button type="button" class="ouvrir-abus pack" data-duo-choix><img src="seances/duo-jean-frederic.jpg" alt=""><span>Séances en duo avec Jean-Frédéric</span><b>›</b></button></div></div>
   <div class="grille" id="grille"></div>
 
   <section id="autres-services" style="padding-top:60px">
@@ -971,6 +971,18 @@ function vueDuo(){
     <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
+function vueDuoChoix(){
+  $("#contenuDlg").innerHTML = `<div class="fiche duo-choix">
+    <img src="seances/duo-jean-frederic.jpg" alt="Diwéra et Jean-Frédéric" style="width:100%;border-radius:16px;display:block;margin:0 0 14px">
+    <div class="sur-titre">Diwéra et Jean-Frédéric</div><h2>Séances en duo avec Jean-Frédéric</h2>
+    <p style="color:var(--doux)">Deux énergies complémentaires, pour un soin plus complet. Choisissez :</p>
+    <div class="boutons-prog" style="display:grid;gap:12px;margin-top:14px">
+      <button type="button" class="ouvrir-abus" data-duo><span>Les séances en vidéo avec Jean-Frédéric</span> <b>›</b></button>
+      <button type="button" class="ouvrir-abus" data-duo-visio><span>Les séances en duo, en visioconférence ou par téléphone, avec Jean-Frédéric</span> <b>›</b></button>
+    </div>
+    <div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button><span></span></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
 function vueDuoVisio(){
   $("#contenuDlg").innerHTML = `<div class="fiche duo-visio">
     <div class="sur-titre">En direct, en visioconférence ou par téléphone</div><h2>Séance en duo avec Jean-Frédéric</h2>
@@ -1009,6 +1021,7 @@ function vueDuoVisio(){
   if (!dlg.open) dlg.showModal();
 }
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-duo-choix]")) { vueDuoChoix(); return; }
   if (e.target.closest("[data-duo-visio]")) { vueDuoVisio(); return; }
   if (e.target.closest("[data-duo]")) { vueDuo(); return; }
   if (e.target.closest("[data-integrale-haut]")) { if (filtre !== "Tous") { filtre = "Tous"; recherche = ""; afficher(); } return; }

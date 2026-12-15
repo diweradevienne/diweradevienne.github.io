@@ -74,8 +74,8 @@ fetch("deja.json?" + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}
 fetch("brouillons-tiktok.json?" + Date.now()).then(r => r.ok ? r.json() : { brouillons: [] }).then(d => {
   const B = d.brouillons || [], Z = document.getElementById("tiktok"); if (!B.length) return;
   Z.innerHTML = `<div class="video"><h2>🎵 Mes vidéos à mettre sur TikTok</h2>
-    <p class="rappel">La vidéo est <b>déjà dans ton TikTok</b>.<br>1. Touche le bouton noir : le texte est copié et TikTok s'ouvre.<br>2. Dans TikTok, touche <b>Messages</b> en bas, puis <b>Notifications système</b>.<br>3. Touche « Ton contenu de Publication Diwéra est prêt », puis <b>Suivant</b>.<br>4. Appuie longtemps dans la case du texte, touche <b>Coller</b>, puis <b>Publier</b>.</p>
-    ${B.map((b, i) => `<h2>${e(b.titre)}</h2><div class="date">Arrivée dans TikTok le ${new Date(b.envoye).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</div>
+    <p class="rappel">Quand tu vois ✅, la vidéo est <b>déjà dans ton TikTok</b>.<br>1. Touche le bouton noir : le texte est copié et TikTok s'ouvre.<br>2. Dans TikTok, touche <b>Messages</b> en bas, puis <b>Notifications système</b>.<br>3. Touche « Ton contenu de Publication Diwéra est prêt », puis <b>Suivant</b>.<br>4. Appuie longtemps dans la case du texte, touche <b>Coller</b>, puis <b>Publier</b>.</p>
+    ${B.map((b, i) => `<h2>${e(b.titre)}</h2><div class="date">${b.arrive ? "✅ Arrivée dans TikTok le " + new Date(b.arrive).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "⏳ TikTok la prépare encore : reviens un peu plus tard."}</div>
     <details class="texte"><summary>📝 Voir le texte qui sera collé</summary><div>${e(b.legende)}</div></details>
     ${b.ia ? '<p class="rappel">Pour celle-ci, coche aussi « Contenu généré par IA ».</p>' : ""}
     <a class="cible tt${fait(b.id, "tiktok") ? " fait" : ""}" href="https://www.tiktok.com/" target="_blank" rel="noopener" data-i="${i}">${fait(b.id, "tiktok") ? "✓ " : ""}🎵 Copier le texte et ouvrir TikTok</a>`).join("")}</div>`;

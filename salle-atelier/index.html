@@ -47,6 +47,6 @@ function montrer(o){
   else { etat.className='bouton attente'; etat.innerHTML='🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span>'; }
 }
 function suivre(){appeler('etat').then(o=>{if(o.ok)montrer(o);else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}}).catch(()=>{});}
-if(cle){suivre();setInterval(suivre,20000);}else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}
+if(cle){suivre();setInterval(suivre,10000);addEventListener('visibilitychange',()=>{if(!document.hidden)suivre();});addEventListener('pageshow',suivre);}else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}
 addEventListener('hashchange',()=>location.reload());
 </script></html>

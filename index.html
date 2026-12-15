@@ -499,8 +499,8 @@ body{font-weight:400}
     <div class="foyer-titre">Une séance pour tout votre foyer</div>
     <p>Chaque personne qui vit sous le même toit, dans le même foyer, peut profiter de la séance en vidéo, sans rien payer de plus.</p>
     <p>Pour un proche qui vit ailleurs, même de votre famille, la séance lui est proposée à <b>33 €</b> au lieu du plein tarif, pour qu'il puisse en profiter lui aussi.
-      Et si vous souhaitez la lui partager, choisissez simplement « Pour un proche · 33 € » sous la séance. Seule exception : les séances vidéo en duo avec Jean-Frédéric restent au plein tarif ; pour les offrir, demandez-nous d'abord notre accord.</p>
-    <p>Ce tarif de 33 € est réservé aux personnes qui ont <b>déjà pris cette séance pour elles-mêmes</b>.</p>
+      Et si vous souhaitez la lui partager, choisissez simplement « Pour un proche · 33 € » sous la séance. La séance pour se libérer des entités est à <b>50 €</b> pour un proche. Les séances vidéo en duo avec Jean-Frédéric restent au plein tarif ; pour les offrir, demandez-nous d'abord notre accord.</p>
+    <p>Ce tarif est réservé aux personnes qui ont <b>déjà pris cette séance pour elles-mêmes</b>.</p>
     <p class="echange">Dans un nettoyage karmique, comme dans toute séance énergétique, l'échange fait partie du chemin : toute peine mérite salaire.
       C'est ce qui rend l'ensemble juste, pour vous comme pour moi.</p>
   </div>
@@ -962,6 +962,13 @@ const BIENTOT = [
 BIENTOT.filter(b => !SOINS.some(x => !x.avenir && simple(x.titre).includes(simple(b.cle)) && x.cat !== "Enseignements")).forEach(b => {
   const i = SOINS.findIndex(x => x.id === b.apres);
   SOINS.splice(i < 0 ? SOINS.length : i + 1, 0, Object.assign({ avenir:true, bientot:true, categorie:"Séance vidéo · bientôt disponible", titreListe:"Cette séance est pour vous si", pourVous:[], infos:{} }, b)); });
+/* ENSEIGNEMENTS EN PAUSE (15/12/2026, Diwéra) : un simple encart dans « Enseignements », sans inscription ni achat.
+   Dès qu'un de ces enseignements est ajouté avec sa date ET visible, son nom quitte l'encart tout seul. Encart vide = plus d'encart. */
+const EN_PAUSE = [["Les emprises", /emprise/i], ["Les magies et la franc-maçonnerie", /ma[cç]onnerie/i], ["La magie karmique", /magie karmique/i]];
+const encartPause = () => { const L = EN_PAUSE.filter(([, re]) => !SOINS.some(x => x.cat === "Enseignements" && !x.prive && re.test(x.titre))); return L.length
+  ? `<div class="encart-pause" style="margin:20px auto 4px;max-width:620px;padding:18px 20px;border:1px solid var(--trait);border-radius:18px;background:rgba(255,255,255,.06);text-align:center">
+      <p style="margin:0 0 8px;font:500 21px/1.4 Cormorant,Georgia,serif">${L.map(x => x[0]).join(" · ")}</p>
+      <p style="margin:0;color:var(--or)">✨ Pour le moment, j'ai mis en pause ces enseignements.</p></div>` : ""; };
 /*SUJETS-AVENIR-DEBUT*/
 const AVENIR = [
   {"id": "avenir-enseignement-accompagner-une-ame-vers-la-lumiere", "cat": "Enseignements", "avenir": true, "categorie": "Enseignement pour thérapeutes", "titre": "Accompagner une âme vers la lumière", "sous": "Apprendre à aider un défunt ou une entité à monter", "img": "seances/enseignement-avenir-accompagner-une-ame-vers-la-lumiere.jpg?v=2dc7b615", "accroche": "Pour thérapeutes et futurs thérapeutes : apprenez à accompagner une âme restée sur terre vers la lumière, et à proposer ce soin à vos consultants.", "apprendre": ["Reconnaître la présence d'un défunt ou d'une entité chez un consultant ou dans un lieu", "Comprendre ce qui retient une âme, et ce qu'elle demande", "Vous protéger et vous ancrer avant, pendant et après le soin", "Le protocole d'accompagnement vers la lumière, pas à pas", "Accueillir le consultant, lui expliquer le soin et lui faire un retour juste"], "titreListe": "Ce que vous allez apprendre", "commun": ["Cet enseignement n'est pas certifiant : il vous transmet des outils concrets pour commencer à pratiquer."], "infos": {}, "pourVous": [], "motsCles": "âme, défunt, décès, deuil, proche décédé, faire monter une âme, passage, lumière, entité, fantôme, présence, cauchemar, perturbation, maison hantée, esprit"},
@@ -1100,10 +1107,12 @@ $("#filtres").addEventListener("click", e => {
 // trouver mon soin
 const soinPar = id => SOINS.find(s => s.id === id.split("@")[0]);
 const PRIX_PROCHE = 33;
+// 15/12/2026 (Diwéra) : pour un proche, la séance des entités est à 50 € (son plancher, PRIX_MIN_SEANCE), les autres à 33 €.
+const prixProche = s => Math.max(PRIX_PROCHE, PRIX_MIN_SEANCE[s.id] || 0);
 // Séances en duo avec Jean-Frédéric : jamais au tarif proche automatique (demande de Diwéra, 14/12/2026) : il faut leur demander d'abord.
-const pourProche = s => !s.vedette && s.cat !== "Programmes" && !estDuo(s) && s.prix > PRIX_PROCHE;
+const pourProche = s => !s.vedette && s.cat !== "Programmes" && !estDuo(s) && s.prix > prixProche(s);
 const article = id => { const s = soinPar(id); return id.endsWith("@proche")
-  ? { titre: s.titre + " — pour un proche (autre foyer)", prix: PRIX_PROCHE } : { titre: s.titre, prix: s.prix }; };
+  ? { titre: s.titre + " — pour un proche (autre foyer)", prix: prixProche(s) } : { titre: s.titre, prix: s.prix }; };
 $("#ressentis").innerHTML = GUIDE.map((g, i) => `<button type="button" aria-pressed="false" data-g="${i}">${g.ressenti}</button>`).join("");
 $("#ressentis").addEventListener("click", e => {
   const b = e.target.closest("button[data-g]"); if (!b) return;
@@ -1308,7 +1317,7 @@ document.addEventListener("click", e => {
 const bouton = s => { const dans = panier.includes(s.id); return `<button class="ajouter${dans ? " ajoute" : ""}" data-id="${s.id}">${dans ? "Dans le panier ✓" : "Ajouter"}</button>`; };
 const boutonProche = s => { if (estDuo(s) && !s.vedette && s.cat !== "Programmes") return `<small style="display:block;text-align:right;color:var(--doux);font-size:12.5px;padding-top:6px">Pour l'offrir à un proche, demandez-nous d'abord notre accord</small>`;
   if (!pourProche(s)) return ""; const id = s.id + "@proche", dans = panier.includes(id);
-  return `<button class="proche${dans ? " ajoute" : ""}" data-id="${id}">${dans ? "Pour un proche ✓" : "Pour un proche · " + euros(PRIX_PROCHE)}</button>`; };
+  return `<button class="proche${dans ? " ajoute" : ""}" data-id="${id}">${dans ? "Pour un proche ✓" : "Pour un proche · " + euros(prixProche(s))}</button>`; };
 const pourVous = s => `<details><summary>Cette séance est faite pour vous si :</summary><ul>${s.pourVous.map(x => `<li>${x}</li>`).join("")}</ul></details>`;
 // 13/12/2026 : sujets installés sans date ni prix (AVENIR, installer_sujets.py) : on lit ce qu'on va apprendre, et on peut écrire à Diwéra
 // 14/12/2026 (Diwéra) : atelier en préparation : « Je souhaite participer » ouvre un e-mail prêt à remplir (besoins, disponibilités, autres personnes)
@@ -1474,7 +1483,7 @@ function afficher(){
         <span class="t">${x.titre}</span>${x.sous ? `<small>${x.sous}</small>` : ""}
         <span class="etoile e1">✦</span><span class="etoile e2">✧</span><span class="etoile e3">✦</span></button>`).join("")}</div>` : "")
     : enListe
-    ? cadreHTML + (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.bientot ? ` <small>· bientôt ✨</small>` : x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
+    ? cadreHTML + (liste.length ? `<ul class="liste-integrale">${liste.map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre}${filtre === "Tous" && FAMILLES_DATEES.includes(x.cat) ? ` <small>· ${(MOT_FAMILLE[x.cat] || [x.cat === "Ateliers" ? "Atelier" : x.cat])[0]}</small>` : ""}${x.bientot ? ` <small>· bientôt ✨</small>` : x.avenir || !x.prix ? "" : ` <small>· ${euros(x.prix)}</small>`}</button></li>`).join("")}</ul>` : "") + (ens ? encartPause() + `<p class="autres-ens" style="margin-top:18px">✨ Je n'ai pas tout mis ici : je propose bien d'autres enseignements. N'hésitez pas à m'envoyer un message pour me demander si je propose aussi celui qui vous appelle. <a href="mailto:${REGLAGES.email}?subject=${encodeURIComponent("Un enseignement")}">Écrire à Diwéra</a></p>` : "") + (filtre === "Tous" && !recherche && SOINS.some(x => estDuo(x) && !x.avenir) ? `<h3 class="titre-duo-liste">Séances vidéo en duo avec Jean-Frédéric</h3><ul class="liste-integrale">${SOINS.filter(x => estDuo(x) && !x.avenir).map(x => `<li><button type="button" class="lien" data-voir="${x.id}">${x.titre} <small>· ${euros(x.prix)}</small></button></li>`).join("")}</ul>` : "")
     : liste.map(carteSoin).join("");
   $("#grilleAbusProg").innerHTML = ABUS_PROG.map(soinPar).filter(Boolean).map(carteSoin).join("");
   $("#listeAbus").innerHTML = ABUS.map(soinPar).filter(Boolean).map(s => `<li style="margin:4px 0;break-inside:avoid"><button type="button" class="lien" data-voir="${s.id}" style="text-align:left;color:var(--doux);font-size:15.5px">${s.titre}</button></li>`).join("");
@@ -1492,11 +1501,11 @@ document.addEventListener("click", e => {
   if (id.endsWith("@proche") && !panier.includes(id) && !panier.includes(id.split("@")[0])) {
     const s = soinPar(id);
     $("#contenuDlg").innerHTML = `<h2>Pour un proche</h2>
-      <p style="color:var(--doux)">Le tarif de ${euros(PRIX_PROCHE)} est réservé aux personnes qui ont <b>déjà</b> la séance « ${s.titre} » pour elles-mêmes,
+      <p style="color:var(--doux)">Le tarif de ${euros(prixProche(s))} est réservé aux personnes qui ont <b>déjà</b> la séance « ${s.titre} » pour elles-mêmes,
         afin de la partager avec un proche qui vit ailleurs.</p>
       <div class="actions" style="justify-content:flex-start">
-        <button class="btn" data-id="${id}" data-choix="deja">Je l'ai déjà pour moi, je l'offre à un proche (${euros(PRIX_PROCHE)})</button>
-        <button class="btn clair" data-id="${id}" data-choix="les-deux">Je la prends pour moi et je l'offre à un proche (${euros(s.prix)} + ${euros(PRIX_PROCHE)})</button>
+        <button class="btn" data-id="${id}" data-choix="deja">Je l'ai déjà pour moi, je l'offre à un proche (${euros(prixProche(s))})</button>
+        <button class="btn clair" data-id="${id}" data-choix="les-deux">Je la prends pour moi et je l'offre à un proche (${euros(s.prix)} + ${euros(prixProche(s))})</button>
       </div>
       <div class="actions"><button type="button" class="lien" data-a="fermer">Annuler</button></div>`;
     if (!dlg.open) dlg.showModal();
@@ -1703,11 +1712,11 @@ dlg.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === 
 const contenuDe = id => { if (id.endsWith("@proche")) return []; const s = soinPar(id);
   return s.contenu || (s.id === "integrale" ? SEANCES_INTEGRALE().map(x => x.id) : []); };
 const mailProche = titres => { const nom = ($("#prenom") || {}).value || "", mail = ($("#mail") || {}).value || "";
-  return "mailto:" + REGLAGES.email + "?subject=" + encodeURIComponent("Tarif proche 33 € : " + titres.replace(/[«»]/g, "").trim()) +
-    "&body=" + encodeURIComponent("Bonjour Diwéra,\n\nJ'ai déjà acheté " + titres + " et je souhaite l'offrir à un proche au tarif de " + PRIX_PROCHE + " €.\n\n" +
+  return "mailto:" + REGLAGES.email + "?subject=" + encodeURIComponent("Tarif pour un proche : " + titres.replace(/[«»]/g, "").trim()) +
+    "&body=" + encodeURIComponent("Bonjour Diwéra,\n\nJ'ai déjà acheté " + titres + " et je souhaite l'offrir à un proche, au tarif prévu pour un proche.\n\n" +
     "Mon nom : " + nom + "\nL'adresse e-mail utilisée pour ma commande : " + mail + "\nLà où je l'ai achetée (votre boutique, Kneo, ancien site…) et environ quand : \n\nMerci !"); };
 const MSG_PROCHE = titres => `Je ne vois pas encore dans l'historique de mes ventes l'achat de <b>${titres}</b> avec cette adresse e-mail.
-  Si vous avez déjà acheté cette séance et que vous souhaitez l'offrir à un proche à ${euros(PRIX_PROCHE)}, contactez-moi : je m'en occupe avec plaisir.`;
+  Si vous avez déjà acheté cette séance et que vous souhaitez l'offrir à un proche au tarif réduit, contactez-moi : je m'en occupe avec plaisir.`;
 const CARTE_PROCHE = titres => `<div class="carte-proche"><span class="etoile e1">✦</span><span class="etoile e2">✧</span><span class="etoile e3">✦</span>
   <div class="carte-titre">💛 Offrir cette séance à un proche</div><p>${MSG_PROCHE(titres)}</p>
   <a class="btn" href="${mailProche(titres)}">✉️ Écrire à Diwéra</a><small>${REGLAGES.email}</small></div>`;

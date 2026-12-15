@@ -17,6 +17,7 @@ h1{font-size:25px;color:#200174;margin:6px 0}
 <h1>✦ Bienvenue chez nous ✦</h1>
 <img src="photo.jpg" alt="Notre atelier">
 <div id="etat" class="bouton attente">🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span></div>
+<div id="chrono" class="carte" style="font-size:21px;font-weight:bold;color:#4a2f86" hidden></div>
 <div class="carte"><b>Pendant ce temps, installez-vous</b><br>Un endroit calme, un verre d'eau,<br>une couverture, des feuilles et un stylo.<br>Respirez tranquillement et ancrez-vous à votre façon.</div>
 <div class="carte"><b>Micro et caméra : c'est vous qui choisissez.</b><br>Ils sont éteints à votre arrivée. Vous pouvez rester invisible et simplement écouter, ou les allumer avec les deux boutons.</div>
 <div class="carte"><b>🌿 Votre intérieur reste votre jardin secret</b><br>Vous avez envie de vous montrer, mais pas votre maison ? Vous pouvez flouter ce qu'il y a derrière vous. On vous verra, vous, et rien d'autre.
@@ -27,6 +28,10 @@ h1{font-size:25px;color:#200174;margin:6px 0}
 <script>
 for(let i=0;i<22;i++){const e=document.createElement('span');e.className='etoile';e.textContent='✦';e.style.cssText=`left:${i%2?Math.random()*6:92+Math.random()*6}%;top:${Math.random()*96}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(e);}
 const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
+// compte à rebours : changer seulement cette date pour le prochain atelier (il se cache tout seul une fois l'heure passée)
+const DEBUT='2026-12-16T20:30:00+01:00';
+const compter=()=>{const c=document.getElementById('chrono'),d=Date.parse(DEBUT)-Date.now();c.hidden=!(d>0);if(d<=0)return;const j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent='⏳ Début dans '+(j?j+' j ':'')+(j||h?h+' h ':'')+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';};
+compter();setInterval(compter,1000);
 const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cec=q.get('c'), cle=hote||cec||q.get('k'), etat=document.getElementById('etat');
 const appeler=a=>fetch(APPLI+'?salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
 const bouton=(texte,lien)=>{const a=document.createElement('a');a.className='bouton';a.textContent=texte;if(lien)a.href=lien;else a.href='#';a.style.marginBottom='10px';return a;};

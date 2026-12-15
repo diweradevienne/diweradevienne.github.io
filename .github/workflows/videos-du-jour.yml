@@ -14,5 +14,6 @@ jobs:
       - run: |
           if ! git diff --quiet partage/videos.json; then
             git config user.name "videos-du-jour"; git config user.email "actions@github.com"
-            git add partage/videos.json && git commit -m "Vidéos du jour" && git push
+            git add partage/videos.json && git commit -m "Vidéos du jour"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           fi

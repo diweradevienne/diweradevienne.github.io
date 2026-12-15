@@ -31,8 +31,8 @@ Facebook ne permet pas de remplir le texte tout seul : <b>appuie longtemps dans 
 • <b>Mon Facebook perso</b> : colle, puis <b>Publier</b>.<br>
 • <b>Ma page Couple Spirituel</b> : en haut, choisis <b>« Partager sur une Page »</b>, touche « Couple Spirituel », colle, puis <b>Publier</b>.<br>
 • <b>Un groupe</b> : en haut, choisis <b>« Partager dans un groupe »</b>, touche le nom du groupe, colle, puis <b>Publier</b>.<br>
-• <b>🎵 TikTok</b> : ta vidéo t'attend déjà dans TikTok. Touche <b>Messages</b> en bas, puis <b>Notifications système</b>, puis « Ton contenu de Publication Diwéra est prêt ». Touche <b>Suivant</b>, colle dans la case du texte, coche « Contenu généré par IA » si c'est indiqué, puis <b>Publier</b>.<br>
 Puis reviens ici pour le suivant.</div>
+<div id="tiktok"></div>
 <div id="liste"><p class="vide">Chargement…</p></div>
 <script>
 const CIBLES = [
@@ -56,21 +56,31 @@ function copier(t) {
 }
 function repli(t) { const z = document.createElement("textarea"); z.value = t; z.setAttribute("readonly", ""); z.style.position = "fixed"; z.style.opacity = "0";
   document.body.appendChild(z); z.select(); z.setSelectionRange(0, t.length); try { document.execCommand("copy"); } catch (x) {} z.remove(); }
-let TT = {};    // légendes TikTok par id YouTube (tiktok.json, écrit par l'outil de publication du Mac)
-const boutonTT = v => !TT[v.id] ? "" : `<a class="cible tt${fait(v.id, "tiktok") ? " fait" : ""}" href="https://www.tiktok.com/" target="_blank" rel="noopener" data-v="${e(v.id)}" data-c="tiktok">${fait(v.id, "tiktok") ? "✓ " : ""}🎵 TikTok${TT[v.id].ia ? " (coche « Contenu généré par IA »)" : ""}</a>`;
-fetch("tiktok.json?" + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(x => { TT = x || {}; return fetch("deja.json?" + Date.now()); }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(x => { DEJA = x || {}; return fetch("videos.json?" + Date.now()); }).then(r => r.json()).then(d => {
+fetch("deja.json?" + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(x => { DEJA = x || {}; return fetch("videos.json?" + Date.now()); }).then(r => r.json()).then(d => {
   const L = document.getElementById("liste");
   if (!d.videos.length) { L.innerHTML = '<p class="vide">Aucune vidéo sortie ces 4 derniers jours.</p>'; return; }
   L.innerHTML = d.videos.map(v => `<div class="video"><img loading="lazy" src="https://i.ytimg.com/vi/${e(v.id)}/hqdefault.jpg" alt="">
     <h2>${e(v.titre)}</h2><div class="date">Sortie le ${new Date(v.sortie).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</div>
     <details class="texte"><summary>📝 Voir le texte qui sera collé</summary><div>${e(texte(v, true))}</div></details>
     <p class="rappel">Touche un bouton : ce texte est copié. Dans Facebook, <b>appuie longtemps dans la case</b>, puis <b>Coller</b>.</p>
-    ${CIBLES.map(([c, nom, url, ok]) => `<a class="cible${fait(v.id, c) ? " fait" : ""}" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(v.lien)}" target="_blank" rel="noopener" data-v="${e(v.id)}" data-c="${c}">${fait(v.id, c) ? "✓ " : ""}${e(nom)}</a>`).join("")}${boutonTT(v)}</div>`).join("");
+    ${CIBLES.map(([c, nom, url, ok]) => `<a class="cible${fait(v.id, c) ? " fait" : ""}" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(v.lien)}" target="_blank" rel="noopener" data-v="${e(v.id)}" data-c="${c}">${fait(v.id, c) ? "✓ " : ""}${e(nom)}</a>`).join("")}</div>`).join("");
   L.addEventListener("click", ev => { const a = ev.target.closest("a.cible"); if (!a) return;
     const v = d.videos.find(x => x.id === a.dataset.v);
-    if (a.dataset.c === "tiktok") copier(TT[v.id].legende);
-    else copier(texte(v, CIBLES.find(x => x[0] === a.dataset.c)[3]));
+    copier(texte(v, CIBLES.find(x => x[0] === a.dataset.c)[3]));
     try { localStorage.setItem("partage:" + v.id + ":" + a.dataset.c, "1"); } catch (x) {}
     a.classList.add("fait"); if (!a.textContent.startsWith("✓")) a.textContent = "✓ " + a.textContent; });
 }).catch(() => { document.getElementById("liste").innerHTML = '<p class="vide">Pas de connexion pour le moment.</p>'; });
+// Partie TikTok (15/12/2026) : brouillons envoyés dans son TikTok ces 7 derniers jours (brouillons-tiktok.json, écrit par le robot GitHub).
+fetch("brouillons-tiktok.json?" + Date.now()).then(r => r.ok ? r.json() : { brouillons: [] }).then(d => {
+  const B = d.brouillons || [], Z = document.getElementById("tiktok"); if (!B.length) return;
+  Z.innerHTML = `<div class="video"><h2>🎵 Mes vidéos à mettre sur TikTok</h2>
+    <p class="rappel">La vidéo est <b>déjà dans ton TikTok</b>.<br>1. Touche le bouton noir : le texte est copié et TikTok s'ouvre.<br>2. Dans TikTok, touche <b>Messages</b> en bas, puis <b>Notifications système</b>.<br>3. Touche « Ton contenu de Publication Diwéra est prêt », puis <b>Suivant</b>.<br>4. Appuie longtemps dans la case du texte, touche <b>Coller</b>, puis <b>Publier</b>.</p>
+    ${B.map((b, i) => `<h2>${e(b.titre)}</h2><div class="date">Arrivée dans TikTok le ${new Date(b.envoye).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</div>
+    <details class="texte"><summary>📝 Voir le texte qui sera collé</summary><div>${e(b.legende)}</div></details>
+    ${b.ia ? '<p class="rappel">Pour celle-ci, coche aussi « Contenu généré par IA ».</p>' : ""}
+    <a class="cible tt${fait(b.id, "tiktok") ? " fait" : ""}" href="https://www.tiktok.com/" target="_blank" rel="noopener" data-i="${i}">${fait(b.id, "tiktok") ? "✓ " : ""}🎵 Copier le texte et ouvrir TikTok</a>`).join("")}</div>`;
+  Z.addEventListener("click", ev => { const a = ev.target.closest("a.cible"); if (!a) return; const b = B[a.dataset.i];
+    copier(b.legende); try { localStorage.setItem("partage:" + b.id + ":tiktok", "1"); } catch (x) {}
+    a.classList.add("fait"); if (!a.textContent.startsWith("✓")) a.textContent = "✓ " + a.textContent; });
+}).catch(() => {});
 </script></body></html>

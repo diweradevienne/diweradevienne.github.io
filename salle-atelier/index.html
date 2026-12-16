@@ -15,22 +15,23 @@ h1{font-size:25px;color:#200174;margin:6px 0}
 <main>
 <div class="arc"></div>
 <h1>✦ Bienvenue chez nous ✦</h1>
-<img src="photo.jpg" alt="Notre atelier">
+<div id="nomDirect" style="font-size:20px;font-weight:bold;color:#6a3fb5" hidden></div>
+<img src="photo.jpg" alt="">
 <div id="etat" class="bouton attente">🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span></div>
 <div id="chrono" class="carte" style="font-size:21px;font-weight:bold;color:#4a2f86" hidden></div>
 <div class="carte"><b>Pendant ce temps, installez-vous</b><br>Un endroit calme, un verre d'eau,<br>une couverture, des feuilles et un stylo.<br>Respirez tranquillement et ancrez-vous à votre façon.</div>
 <div class="carte"><b>Micro et caméra : c'est vous qui choisissez.</b><br>Ils sont éteints à votre arrivée. Vous pouvez rester invisible et simplement écouter, ou les allumer avec les deux boutons.</div>
 <div class="carte"><b>🌿 Votre intérieur reste votre jardin secret</b><br>Vous avez envie de vous montrer, mais pas votre maison ? Vous pouvez flouter ce qu'il y a derrière vous. On vous verra, vous, et rien d'autre.
-<div style="text-align:left;margin-top:8px"><b>1.</b> Touchez « Entrer dans l'atelier ».<br><b>2.</b> Touchez « 🌿 Derrière moi » : le mot « flouté » s'affiche.<br><b>3.</b> Allumez votre caméra 📷, puis entrez.</div>
+<div style="text-align:left;margin-top:8px"><b>1.</b> Touchez « Entrer ».<br><b>2.</b> Touchez « 🌿 Derrière moi » : le mot « flouté » s'affiche.<br><b>3.</b> Allumez votre caméra 📷, puis entrez.</div>
 <div style="margin-top:8px;font-size:16px">Vous pouvez aussi le faire pendant l'atelier, avec la touche 🌿. C'est seulement si vous en avez envie.</div></div>
-<p>Lumineusement,<br><b>Diwéra &amp; Cécile</b></p>
+<p>Lumineusement,<br><b id="signature">Diwéra</b></p>
 </main>
 <script>
 for(let i=0;i<22;i++){const e=document.createElement('span');e.className='etoile';e.textContent='✦';e.style.cssText=`left:${i%2?Math.random()*6:92+Math.random()*6}%;top:${Math.random()*96}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(e);}
 const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
-// compte à rebours : changer seulement cette date pour le prochain atelier (il se cache tout seul une fois l'heure passée)
-const DEBUT='2026-12-16T20:30:00+01:00';
-const compter=()=>{const c=document.getElementById('chrono'),d=Date.parse(DEBUT)-Date.now();c.hidden=!(d>0);if(d<=0)return;const j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent='⏳ Début dans '+(j?j+' j ':'')+(j||h?h+' h ':'')+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';};
+// compte à rebours : la date vient toute seule du direct (17/12/2026)
+let DEBUT='';
+const compter=()=>{const c=document.getElementById('chrono'),d=Date.parse(DEBUT)-Date.now();c.hidden=!(d>0);if(!(d>0))return;const j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent='⏳ Début dans '+(j?j+' j ':'')+(j||h?h+' h ':'')+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';};
 compter();setInterval(compter,1000);
 const q=new URLSearchParams(location.hash.slice(1)), hote=q.get('h'), cec=q.get('c'), cle=hote||cec||q.get('k'), etat=document.getElementById('etat');
 const appeler=a=>fetch(APPLI+'?salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
@@ -38,6 +39,15 @@ const bouton=(texte,lien)=>{const a=document.createElement('a');a.className='bou
 let vu=null;
 function montrer(o){
   const signe=JSON.stringify(o); if(signe===vu)return; vu=signe;
+  DEBUT=o.debut||''; compter(); if(o.avec)document.getElementById('signature').textContent=o.avec;
+  document.querySelector('main img').hidden=!!o.titre&&!o.boutique;
+  const nd=document.getElementById('nomDirect');nd.hidden=!o.titre||!!hote;nd.textContent=o.titre||'';
+  if(!hote&&!cec&&!o.ouvert){ // un code ne sert que pour son direct (17/12/2026)
+    etat.className='bouton attente';
+    const j=o.debut&&Date.parse(o.debut)-Date.now()>12*36e5?new Date(o.debut).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'';
+    etat.textContent=o.passe?'✨ Ce lien ne sert plus : ce rendez-vous est terminé. Une question ? Écrivez à Diwéra en répondant à son e-mail.':j?'🌙 Votre rendez-vous : '+j+'. Gardez ce lien, il s’ouvrira ce jour-là.':'🕯️ Le bouton « Entrer » apparaît ici tout seul, dès que Diwéra ouvre la salle pour votre groupe. Gardez ce lien : c’est toujours le même.';
+    return;
+  }
   etat.className=''; etat.innerHTML='';
   if(cec){
     const p=document.createElement('div');p.className='carte';p.innerHTML='<b>Bonjour Cécile</b><br>Entre <b>après Diwéra</b>, puis allume ta caméra.<br>Sans micro et sans son, c’est normal : pas d’écho.';
@@ -46,9 +56,19 @@ function montrer(o){
     const un=bouton('① J’entre dans ma salle',o.lien); un.target='_blank';
     const deux=bouton(o.ouvert?'✅ Tout le monde peut entrer':'② Je fais entrer tout le monde');
     deux.onclick=e=>{e.preventDefault();deux.textContent='Un instant…';vu=null;appeler('ouvrir').then(montrer);};
-    etat.append(un,deux);
+    const qui=document.createElement('div');qui.className='carte';const actif=(o.actifs||[]).join(' et ');
+    qui.innerHTML=actif?'💜 <b>J’ouvre ma salle pour :</b><br>':'<b>Pour qui j’ouvre ma salle ?</b><br>';
+    if(actif)qui.append(actif);
+    const liste=document.createElement('select');liste.id='pourQui';liste.setAttribute('aria-label','Pour qui j’ouvre ma salle');liste.style.cssText='width:100%;margin-top:10px;font:18px Georgia,serif;padding:12px;border:2px solid #cdb8f0;border-radius:14px;background:#fff;color:#2a1a4a';
+    liste.append(new Option(actif?'Changer de groupe…':'Je choisis le groupe…',''));
+    const parGenre={};for(const g of(o.groupes||[]).filter(g=>!g.ferme)){if(!parGenre[g.genre]){parGenre[g.genre]=document.createElement('optgroup');parGenre[g.genre].label=g.genre;liste.append(parGenre[g.genre]);}parGenre[g.genre].append(new Option(g.nom,g.id));}
+    liste.onchange=()=>{if(!liste.value)return;liste.disabled=true;vu=null;appeler('choisir&groupe='+encodeURIComponent(liste.value)).then(montrer);};
+    const gerer=document.createElement('a');gerer.href='mes-liens.html#h='+encodeURIComponent(hote);gerer.textContent='🔗 Mes liens de salle';gerer.style.cssText='display:inline-block;margin-top:12px;color:#6a3fb5;font-weight:bold';
+    qui.append(liste,gerer);
+    if(!actif)deux.onclick=e=>{e.preventDefault();liste.focus();liste.style.borderColor='#d0417e';deux.textContent='Je choisis d’abord le groupe ☝️';};
+    etat.append(qui,un,deux);
     if(o.ouvert){const f=document.createElement('button');f.textContent='Refermer la salle';f.onclick=()=>{vu=null;appeler('fermer').then(montrer);};etat.append(f);}
-  } else if(o.ouvert){ etat.append(bouton('▶ Entrer dans l’atelier',o.lien)); }
+  } else if(o.ouvert){ etat.append(bouton('▶ Entrer',o.lien)); }
   else { etat.className='bouton attente'; etat.innerHTML='🕯️ Nous préparons la salle…<br><span style="font-size:15px">Le bouton « Entrer » apparaît ici tout seul.</span>'; }
 }
 function suivre(){appeler('etat').then(o=>{if(o.ok)montrer(o);else{etat.textContent='Ouvrez cette page avec le bouton reçu par e-mail.';}}).catch(()=>{});}

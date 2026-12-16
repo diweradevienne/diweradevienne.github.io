@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mes liens de salle</title>
+<style>
+body{margin:0;min-height:100vh;font:18px/1.55 Georgia,serif;color:#2a1a4a;text-align:center;background:radial-gradient(circle at 85% 0,#fff0ad 0,transparent 40%),linear-gradient(180deg,#d9ecff,#fdfaff 55%,#fff1f8)}
+main{max-width:440px;margin:0 auto;padding:12px 16px 30px;position:relative;z-index:1}
+.arc{height:6px;border-radius:6px;background:linear-gradient(90deg,#f39bb0,#f3b86f,#e6c337,#8fcf9f,#7fb3ea,#b48ae6)}
+img{width:100%;border-radius:20px;margin:12px 0;box-shadow:0 6px 24px rgba(120,80,170,.28)}
+h1{font-size:25px;color:#200174;margin:6px 0}
+.carte{background:#fff;border:2px solid #eadffa;border-radius:18px;padding:14px 16px;margin:12px 0}
+.bouton{display:block;width:100%;box-sizing:border-box;border:0;border-radius:40px;padding:17px;font:bold 20px Georgia,serif;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(60,20,110,.5);background:linear-gradient(90deg,#f39bb0,#f3b86f,#8fcf9f,#7fb3ea,#b48ae6)}
+.attente{background:#f3ecff;color:#4a2f86;text-shadow:none}
+.etoile{position:fixed;color:#fff;text-shadow:0 0 8px #e6c337;animation:scintille 3s infinite;pointer-events:none}
+@keyframes scintille{50%{opacity:.2;transform:scale(.7)}}
+
+main{max-width:620px}h2{font-size:21px;color:#6a3fb5;margin:24px 0 6px;text-align:left}
+.ligne{background:#fff;border:2px solid #eadffa;border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left}
+.ligne.ferme{background:#f4f1f7}.ligne b{display:block;margin-bottom:8px}.ligne.ferme b{color:#6b5f86}
+.ligne button,.ligne summary{font:bold 16px Georgia,serif;cursor:pointer}
+.petit{border:2px solid #cdb8f0;background:#fff;color:#4a2f86;border-radius:30px;padding:9px 14px;margin:4px 6px 0 0}
+.copier{border:0;background:#6a3fb5;color:#fff;border-radius:30px;padding:11px 18px}
+details{margin-top:8px}summary{color:#6b5f86;font-weight:normal!important}
+input,select{width:100%;box-sizing:border-box;font:18px Georgia,serif;padding:12px;border:2px solid #cdb8f0;border-radius:14px;background:#fff;color:#2a1a4a;margin:6px 0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6c337;outline-offset:2px}
+</style>
+<main>
+<div class="arc"></div>
+<h1>🔗 Mes liens de salle</h1>
+<p>Un lien pour chaque groupe. Il reste le même aussi longtemps que je veux.</p>
+<a id="salle" class="bouton" href="./">Ouvrir ma salle</a>
+<div class="carte" style="text-align:left"><b style="display:block;margin-bottom:8px">✨ Un nouveau lien</b>
+<label>C’est pour<select id="genre"><option>Enseignement</option><option>Atelier</option><option>Live</option><option>Enregistrement</option><option>Autre</option></select></label>
+<label>Son nom<input id="nom" maxlength="90" placeholder="Enseignement Karma, groupe 2027"></label>
+<button id="creer" class="copier" style="font:bold 18px Georgia,serif;cursor:pointer">Créer ce lien</button></div>
+<div id="dit" role="status" class="carte" hidden></div>
+<div id="liste">Un instant…</div>
+</main>
+<script>
+const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
+const cle=new URLSearchParams(location.hash.slice(1)).get('h'),$=i=>document.getElementById(i);
+const PLURIEL={Enseignement:'📚 Mes enseignements',Atelier:'🌟 Mes ateliers',Stage:'🌈 Mes stages',Constellation:'💫 Mes constellations',Live:'🎥 Mes lives',Enregistrement:'⏺ Mes enregistrements',Autre:'💜 Autres'};
+const appeler=a=>fetch(APPLI+'?liens=1&salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
+let minuteur;function dire(t){$('dit').hidden=false;$('dit').textContent=t;clearTimeout(minuteur);minuteur=setTimeout(()=>{$('dit').hidden=true;},7000);$('dit').scrollIntoView({block:'nearest'});}
+const touche=(texte,classe,f)=>{const b=document.createElement('button');b.type='button';b.className=classe;b.textContent=texte;b.onclick=()=>f(b);return b;};
+async function faire(a,ok){try{const o=await appeler(a);if(!o.ok)throw 0;montrer(o);dire(o.souci||ok);return !o.souci;}catch{dire('Ça n’a pas marché. Je regarde mon internet, puis je recommence.');return false;}}
+function montrer(o){const z=$('liste');z.textContent='';let g='';
+  for(const x of o.groupes){if(x.genre!==g){g=x.genre;const h=document.createElement('h2');h.textContent=PLURIEL[g]||g;z.append(h);}
+    const l=document.createElement('div');l.className='ligne'+(x.ferme?' ferme':'');const n=document.createElement('b');n.textContent=(x.ferme?'🔒 ':'')+x.nom;l.append(n);const id='&groupe='+encodeURIComponent(x.id);
+    if(x.ferme)l.append(touche('Rouvrir ce lien','petit',()=>faire('rouvrirlien'+id,'🔓 Ce lien marche à nouveau.')));
+    else{l.append(touche('Copier le lien','copier',async b=>{try{await navigator.clipboard.writeText(x.lien);b.textContent='✅ Copié';setTimeout(()=>{b.textContent='Copier le lien';},3000);}catch{prompt('Voici le lien :',x.lien);}}));
+      const d=document.createElement('details'),s=document.createElement('summary');s.textContent='Changer';d.append(s);
+      if(x.boutique){const p=document.createElement('p');p.style.margin='6px 0';p.textContent='Ce lien part tout seul par e-mail après le paiement.';d.append(p);}
+      else d.append(touche('✏️ Changer le nom','petit',()=>{const v=prompt('Le nouveau nom (le lien reste le même) :',x.nom);if(v&&v.trim()&&v!==x.nom)faire('renommer'+id+'&nom='+encodeURIComponent(v),'✏️ Le nom est changé. Le lien est le même.');}));
+      d.append(touche('🔒 Fermer ce lien','petit',()=>{if(confirm('Fermer le lien « '+x.nom+' » ? Plus personne ne pourra entrer avec. Je pourrai le rouvrir.'))faire('fermerlien'+id,'🔒 Ce lien est fermé.');}));l.append(d);}
+    z.append(l);}
+}
+$('creer').onclick=async()=>{const n=$('nom').value.trim();if(!n){dire('J’écris d’abord un nom.');$('nom').focus();return;}$('creer').disabled=true;if(await faire('creer&genre='+encodeURIComponent($('genre').value)+'&nom='+encodeURIComponent(n),'✨ Ton lien « '+n+' » est prêt, dans la liste.'))$('nom').value='';$('creer').disabled=false;};
+if(cle){$('salle').href='./#h='+encodeURIComponent(cle);appeler('liens').then(o=>{if(o.ok&&o.groupes)montrer(o);else $('liste').textContent='Ce lien n’est pas le bon. J’ouvre cette page avec l’icône « Mes liens de salle ».';}).catch(()=>{$('liste').textContent='Pas d’internet pour le moment. Je recharge la page dans un instant.';});}else $('liste').textContent='J’ouvre cette page avec l’icône « Mes liens de salle ».';
+</script></html>

@@ -25,6 +25,7 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 .btn{display:inline-block;margin:6px;padding:15px 30px;border-radius:99px;font:500 19px Jost,sans-serif;text-decoration:none;color:#3a1d6e;background:linear-gradient(135deg,#f6c95c,#fb68ff);box-shadow:0 6px 18px rgba(120,70,160,.35)}
 .btn.clair{background:#fff;border:2px solid #f2c14e}
 .atelier{margin:26px auto 0;max-width:640px;background:rgba(255,255,255,.88);border-radius:18px;padding:14px 18px;font-size:17px}
+[hidden]{display:none!important}
 .etoile{z-index:0;position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 4px #fff,0 0 12px #fff,0 0 26px #fff,0 0 3px #4f9bea,0 1px 2px rgba(60,120,210,.8);animation:scint 2.4s ease-in-out infinite}
 @keyframes scint{0%,100%{opacity:.2;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
 @keyframes pulse{50%{transform:scale(1.08)}}
@@ -36,7 +37,7 @@ h1{font:700 clamp(24px,4.5vw,40px) Cinzel,serif;margin:22px 0 4px;color:#3a1d6e}
 <p class="quand" id="quand"></p>
 <div class="titre-cr" id="tcr">Le live commence dans</div>
 <div class="cr" id="cr"><div><b id="j">–</b><span>jours</span></div><div><b id="h">–</b><span>heures</span></div><div><b id="m">–</b><span>minutes</span></div><div><b id="s">–</b><span>secondes</span></div></div>
-<p><a class="btn" id="btnLive" href="#">▶ Voir le live sur YouTube</a><a class="btn clair" id="btnRappel" href="#">📅 Ajouter à mon agenda (Google)</a><a class="btn clair" id="btnIcs" href="#" download="live-diwera.ics">📅 Autre agenda (iPhone, Outlook…)</a></p>
+<p><a class="btn" id="btnLive" href="#">▶ Voir le live sur YouTube</a><a class="btn clair" id="btnRappel" href="#">📅 Ajouter à mon agenda (Google)</a><a class="btn clair" id="btnIcs" href="#" download="live-diwera.ics">📅 Autre agenda (iPhone, Outlook…)</a><a class="btn" id="btnDirect" hidden href="https://www.youtube.com/channel/UCxNwUEMPxnXM4X2iXtn-Kjw/live">🔴 Voir si Diwéra est en direct</a></p>
 <div class="atelier" id="atelier"></div>
 </main>
 <script>
@@ -53,8 +54,9 @@ fetch('prochain.json?'+Date.now()).then(r=>r.json()).then(P=>{ // (pour un ateli
   document.getElementById('btnRappel').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(P.titre)+'&dates='+f(d)+'/'+f(new Date(cible+90*60000))+'&details='+encodeURIComponent('Live : '+P.lien_live);
   const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Diwera//Live//FR\r\nBEGIN:VEVENT\r\nUID:live-'+cible+'@diweradevienne.github.io\r\nDTSTAMP:'+f(new Date())+'\r\nDTSTART:'+f(d)+'\r\nDTEND:'+f(new Date(cible+90*60000))+'\r\nSUMMARY:'+P.titre+'\r\nDESCRIPTION:Live : '+P.lien_live+'\r\nURL:'+P.lien_live+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Le live commence dans 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
   document.getElementById('btnIcs').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-  const tick=()=>{let r=Math.floor((cible-Date.now())/1000);
-    if(r<=0){document.getElementById('tcr').textContent=r>-5400?'🔴 '+LE+' est en cours !':LE+(MOT==='atelier'?' est terminé':' est terminé — le replay est sur YouTube');document.getElementById('cr').style.display='none';if(MOT!=='atelier')document.getElementById('btnLive').textContent=r>-5400?'▶ Rejoindre le live maintenant':'▶ Voir le replay';return;}
+  // 17/12/2026 : cette adresse sert pour TOUS les lives. Après un live, un bouton mène au direct en cours de la chaîne (même un live non programmé).
+  const DUREE=9000, tick=()=>{let r=Math.floor((cible-Date.now())/1000);
+    if(r<=0){document.getElementById('btnRappel').style.display=document.getElementById('btnIcs').style.display='none';document.getElementById('btnDirect').hidden=MOT==='atelier'||r>-DUREE;document.getElementById('tcr').textContent=r>-DUREE?'🔴 '+LE+' est en cours !':LE+(MOT==='atelier'?' est terminé':' est terminé — le replay est sur YouTube');document.getElementById('cr').style.display='none';if(MOT!=='atelier')document.getElementById('btnLive').textContent=r>-DUREE?'▶ Rejoindre le live maintenant':'▶ Voir le replay';return;}
     document.getElementById('j').textContent=Math.floor(r/86400);document.getElementById('h').textContent=z(Math.floor(r%86400/3600));document.getElementById('m').textContent=z(Math.floor(r%3600/60));document.getElementById('s').textContent=z(r%60);};
   tick();setInterval(tick,1000);
 });

@@ -37,21 +37,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 <script>
 const APPLI='https://script.google.com/macros/s/AKfycbwsj7LEI_cnTlLgFFY6jWx990dqv2jbt_R24Q22y646fr0Sijl8nTLEqBzwBqO8vNU_dw/exec';
 const cle=new URLSearchParams(location.hash.slice(1)).get('h'),$=i=>document.getElementById(i);
-const PLURIEL={Enseignement:'📚 Mes enseignements',Atelier:'🌟 Mes ateliers',Stage:'🌈 Mes stages',Constellation:'💫 Mes constellations',Live:'🎥 Mes lives',Enregistrement:'⏺ Mes enregistrements',Autre:'💜 Autres'};
+const PLURIEL={Enseignement:'📚 Mes enseignements',Atelier:'🌟 Mes ateliers',Stage:'🌈 Mes stages',Constellation:'💫 Mes constellations',Live:'🎥 Autres lives, dans ma salle',Enregistrement:'⏺ Mes enregistrements',Autre:'💜 Autres'};
 const appeler=a=>fetch(APPLI+'?liens=1&salle='+a+'&cle='+encodeURIComponent(cle)+'&t='+Date.now()).then(r=>r.json());
 let minuteur;function dire(t){$('dit').hidden=false;$('dit').textContent=t;clearTimeout(minuteur);minuteur=setTimeout(()=>{$('dit').hidden=true;},7000);$('dit').scrollIntoView({block:'nearest'});}
 const touche=(texte,classe,f)=>{const b=document.createElement('button');b.type='button';b.className=classe;b.textContent=texte;b.onclick=()=>f(b);return b;};
 async function faire(a,ok){try{const o=await appeler(a);if(!o.ok)throw 0;montrer(o);dire(o.souci||ok);return !o.souci;}catch{dire('Ça n’a pas marché. Je regarde mon internet, puis je recommence.');return false;}}
 function montrer(o){const z=$('liste');z.textContent='';let g='';
-  for(const x of o.groupes){if(x.genre!==g){g=x.genre;const h=document.createElement('h2');h.textContent=PLURIEL[g]||g;z.append(h);}
+  const copier=lien=>touche('Copier le lien','copier',async b=>{try{await navigator.clipboard.writeText(lien);b.textContent='✅ Copié';setTimeout(()=>{b.textContent='Copier le lien';},3000);}catch{prompt('Voici le lien :',lien);}});
+  if(o.live){const h=document.createElement('h2');h.textContent='🎥 Mes lives : toujours les mêmes liens';z.append(h);
+    for(const x of o.live){const l=document.createElement('div');l.className='ligne';const n=document.createElement('b');n.textContent=x.nom;l.append(n,copier(x.lien));z.append(l);}
+    const l=document.createElement('div');l.className='ligne';const n=document.createElement('b');n.textContent='Pour moi';n.style.marginBottom='0';l.append(n,'J’ouvre l’icône « Studio Live » sur mon bureau.');z.append(l);}
+  const fermes=document.createElement('details'),sf=document.createElement('summary');sf.textContent='🔒 Mes liens fermés';fermes.style.cssText='text-align:left;margin-top:26px';fermes.append(sf);
+  for(const x of o.groupes){if(!x.ferme&&x.genre!==g){g=x.genre;const h=document.createElement('h2');h.textContent=PLURIEL[g]||g;z.append(h);}
     const l=document.createElement('div');l.className='ligne'+(x.ferme?' ferme':'');const n=document.createElement('b');n.textContent=(x.ferme?'🔒 ':'')+x.nom;l.append(n);const id='&groupe='+encodeURIComponent(x.id);
     if(x.ferme)l.append(touche('Rouvrir ce lien','petit',()=>faire('rouvrirlien'+id,'🔓 Ce lien marche à nouveau.')));
-    else{l.append(touche('Copier le lien','copier',async b=>{try{await navigator.clipboard.writeText(x.lien);b.textContent='✅ Copié';setTimeout(()=>{b.textContent='Copier le lien';},3000);}catch{prompt('Voici le lien :',x.lien);}}));
+    else{l.append(copier(x.lien));
       const d=document.createElement('details'),s=document.createElement('summary');s.textContent='Changer';d.append(s);
       if(x.boutique){const p=document.createElement('p');p.style.margin='6px 0';p.textContent='Ce lien part tout seul par e-mail après le paiement.';d.append(p);}
       else d.append(touche('✏️ Changer le nom','petit',()=>{const v=prompt('Le nouveau nom (le lien reste le même) :',x.nom);if(v&&v.trim()&&v!==x.nom)faire('renommer'+id+'&nom='+encodeURIComponent(v),'✏️ Le nom est changé. Le lien est le même.');}));
       d.append(touche('🔒 Fermer ce lien','petit',()=>{if(confirm('Fermer le lien « '+x.nom+' » ? Plus personne ne pourra entrer avec. Je pourrai le rouvrir.'))faire('fermerlien'+id,'🔒 Ce lien est fermé.');}));l.append(d);}
-    z.append(l);}
+    (x.ferme?fermes:z).append(l);}
+  if(fermes.children.length>1)z.append(fermes);
 }
 $('creer').onclick=async()=>{const n=$('nom').value.trim();if(!n){dire('J’écris d’abord un nom.');$('nom').focus();return;}$('creer').disabled=true;if(await faire('creer&genre='+encodeURIComponent($('genre').value)+'&nom='+encodeURIComponent(n),'✨ Ton lien « '+n+' » est prêt, dans la liste.'))$('nom').value='';$('creer').disabled=false;};
 if(cle){$('salle').href='./#h='+encodeURIComponent(cle);appeler('liens').then(o=>{if(o.ok&&o.groupes)montrer(o);else $('liste').textContent='Ce lien n’est pas le bon. J’ouvre cette page avec l’icône « Mes liens de salle ».';}).catch(()=>{$('liste').textContent='Pas d’internet pour le moment. Je recharge la page dans un instant.';});}else $('liste').textContent='J’ouvre cette page avec l’icône « Mes liens de salle ».';

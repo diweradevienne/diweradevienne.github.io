@@ -626,7 +626,8 @@ body{font-weight:400}
         <details><summary>Conditions de vente</summary>
           <p>Les séances sont des vidéos à regarder en ligne. Le prix est indiqué en euros, toutes taxes comprises.
              Le paiement se fait de préférence par PayPal, ou par virement bancaire, avec la référence de commande. Le lien de la séance est envoyé par e-mail
-             dès réception du paiement, en général sous 48 h. En commandant, l'acheteur accepte de recevoir le soin
+             dès réception du paiement, en général sous 48 h. Un paiement par Wero ou par virement met parfois 2 ou 3 jours à arriver :
+             pour recevoir la séance plus vite, l'acheteur peut envoyer une capture d'écran de son paiement en répondant à l'e-mail de confirmation. En commandant, l'acheteur accepte de recevoir le soin
              dès le paiement reçu et renonce ainsi à son droit de rétractation de 14 jours (article L221-28 du Code de la consommation).
              Pour toute question, écrivez à l'adresse de contact.</p>
           <p>Les séances énergétiques accompagnent le bien-être. Ils complètent le suivi médical : pour toute question de santé,
@@ -1682,7 +1683,8 @@ function vuePaiement(prenom, mail, extra = {}){
       <p style="margin:14px 0 0"><b>Ou avec Wero</b>, depuis l'appli de votre banque : envoyez ${euros(montant)} à <b>diwera.devienne@gmail.com</b>, avec la référence <b>${ref}</b> en message.
       <br><img src="wero-qr.png" alt="QR code Wero de Diwéra Devienne" style="width:260px;max-width:80%;border-radius:12px;margin-top:8px"></p>
       <p style="margin:14px 0 0">Ou par virement bancaire, avec la référence <b>${ref}</b> en libellé.
-      ${REGLAGES.rib ? `<br><img class="rib" src="${REGLAGES.rib}" alt="RIB de Diwéra Devienne" style="background:#fff;margin-top:10px">` : `<br><span style="color:var(--doux)">Les coordonnées bancaires vous sont envoyées par e-mail en réponse à votre commande.</span>`}</p></div>
+      ${REGLAGES.rib ? `<br><img class="rib" src="${REGLAGES.rib}" alt="RIB de Diwéra Devienne" style="background:#fff;margin-top:10px">` : `<br><span style="color:var(--doux)">Les coordonnées bancaires vous sont envoyées par e-mail en réponse à votre commande.</span>`}</p>
+      <p style="margin:14px 0 0;padding:12px 14px;background:#fff7e6;border-radius:12px"><b>Vous réglez par Wero ou par virement ? Merci 💛</b><br>Ces paiements mettent parfois 2 ou 3 jours à arriver sur mon compte. Dès que le vôtre est bien là, je vous envoie votre séance (ou votre lien) avec joie.<br>Pour aller plus vite, vous pouvez m'envoyer une capture d'écran de votre paiement, simplement en répondant à l'e-mail de confirmation.<br>Avec PayPal, tout arrive tout seul, en quelques minutes.</p></div>
     <div class="encadre"><b>3 — Recevez votre séance ou votre lien</b><br>Dès le paiement reçu, votre séance (ou le lien de votre atelier, enseignement, stage ou constellation) arrive par e-mail, en général sous 48 h ; pour un atelier, avant le début.</div>
     <div class="actions"><button class="btn" data-a="fini">Revenir à la boutique</button></div>`;
   if (REGLAGES.commande) {

@@ -679,7 +679,7 @@ const SOINS = [
     accroche:"Dissoudre les emprises énergétiques pour retrouver votre plein libre arbitre.",
     pourVous:["Vous sentez votre liberté comme freinée","Des liens lourds ou des habitudes d'auto-sabotage persistent"] },
   /*ATELIERS-ICI*/
-  { id:"atelier-noel", cat:"Ateliers", atelier:true, prive:true,   /* 25/12/2026 : passé, enlevé de la liste ; sa page reste */ avec:"Diwéra et Cécile", titre:"Atelier Noël autrement : libération et transformation intérieure", prix:15,
+  { id:"atelier-noel", cat:"Ateliers", atelier:true, jour:"2026-12-16", prive:true,   /* 25/12/2026 : passé, enlevé de la liste ; sa page reste */ avec:"Diwéra et Cécile", titre:"Atelier Noël autrement : libération et transformation intérieure", prix:15,
     img:"seances/atelier-noel-autrement.jpg?v=6",
     accroche:"En direct avec Diwéra et Cécile, mercredi 16 décembre à 20h30 : un atelier d'1 à 2 heures pour vivre Noël en liberté, sans faire semblant. 20 places.",
     pourVous:["Vous ressentez de la pression ou de la culpabilité à l'approche des fêtes","Vous souhaitez vous respecter et retrouver votre liberté intérieure"] },
@@ -828,6 +828,9 @@ const PRIX_SEANCE_INTEGRALE = 33.25, REMISE_INTEGRALE = 20;
 const simple = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 // Séances vidéo en duo (Diwéra + Jean-Frédéric…) : champ duo:"Prénom", ou « en duo » dans le titre. Jamais dans l'Intégrale (14/12/2026).
 const estDuo = x => !!x.duo || /\ben duo\b/i.test(x.titre || "");
+// 25/12/2026 (Diwéra) : le lendemain d'un atelier (jour:"AAAA-MM-JJ" = dernier jour), il quitte la liste et on ne peut plus s'y inscrire. Tout seul.
+const AUJOURDHUI = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+SOINS.forEach(s => { if (s.jour && AUJOURDHUI > s.jour) s.passe = s.prive = true; });
 const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !x.horsIntegrale && !estDuo(x)
   && !["Ateliers", "Enseignements", "Stages", "Constellations familiales"].includes(x.cat));
 const LISTE_INTEGRALE = () => { const vraies = SEANCES_INTEGRALE();
@@ -903,7 +906,7 @@ const promoHTML = s => s.promo ? `<div class="promo">${s.promo} : ${euros(s.prix
 const image = (nom, l, h) => nom.startsWith("seances/") ? nom : `https://static.wixstatic.com/media/${nom}/v1/fill/w_${l},h_${h || l},al_c,q_85,enc_auto/${nom}`;
 const $ = s => document.querySelector(s);
 let panier = [];
-try { panier = JSON.parse(localStorage.getItem("panier-diwera") || "[]").filter(id => SOINS.some(s => s.id === id.split("@")[0] && (!id.endsWith("@proche") || !estDuo(s)))); } catch(e) {}
+try { panier = JSON.parse(localStorage.getItem("panier-diwera") || "[]").filter(id => SOINS.some(s => s.id === id.split("@")[0] && !s.passe && (!id.endsWith("@proche") || !estDuo(s)))); } catch(e) {}
 const sauver = () => { try { localStorage.setItem("panier-diwera", JSON.stringify(panier)); } catch(e) {} };
 
 // étoiles comme le générique de début : un ciel pailleté, plus dense en haut
@@ -1191,7 +1194,7 @@ function vueFiche(id){
     <h4>${s.atelier ? "Pour participer" : "Informations pratiques"}</h4>
     <div class="pratique">${s.atelier ? "<b>Format</b><span>" + (MOT_FAMILLE[s.cat] || ["Atelier"])[0] + " en direct, " + (s.quand || "mercredi 16 décembre à 20h30") + " (" + (s.duree || "1 à 2 heures") + ")</span><b>Accès</b><span>Le lien de la salle vous est envoyé par e-mail dès le paiement reçu</span>" : "<b>Format</b><span>Vidéo, envoyée par e-mail dès le paiement reçu</span><b>Usage</b><span>À regarder chez vous, autant de fois que souhaité</span>"}<b>Tarif</b><span>${s.promo ? s.promo + " : " + euros(s.prix) + " au lieu de " + euros(s.prixAvant) : euros(s.prix)}${s.contenu && s.contenu.length ? "<br>" + s.contenu.length + " séances réunies" : ""}${pourProche(s) ? "<br>" + euros(PRIX_PROCHE) + " : pour l'offrir à un membre de votre famille qui ne vit pas sous le même toit, ou à une amie ou un ami (si vous avez déjà cette séance pour vous)" : estDuo(s) && !s.vedette && s.cat !== "Programmes" ? "<br>Séance en duo avec Jean-Frédéric : pas de tarif à 33 € pour un proche. Pour l'offrir, demandez-nous d'abord notre accord." : ""}</span></div>
     <p style="color:var(--doux);font-size:14px;margin-top:18px">${s.atelier ? (MOT_FAMILLE[s.cat] || [0, "Cet atelier"])[1] : "Cette séance"} accompagne votre chemin ; votre médecin reste votre premier allié.</p>
-    ${sansPromesse(s)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${bouton(s)}</div></div>`;
+    ${sansPromesse(s)}<div class="actions"><button type="button" class="lien" data-a="fermer">Fermer</button>${s.passe ? "" : bouton(s)}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
 // 14/12/2026 (Diwéra) : l'Intégrale cliquable : toutes ses séances, chacune avec son image et son descriptif.
@@ -1713,7 +1716,8 @@ function vuePaiement(prenom, mail, extra = {}){
 }
 $("#ouvrirPanier").addEventListener("click", () => { vuePanier(); dlg.showModal(); });
 (() => { const q = new URLSearchParams(location.search), aj = q.get("ajouter"), vo = q.get("voir");
-  if (aj && soinPar(aj) && !soinPar(aj).avenir) { if (!panier.includes(aj)) panier.push(aj); sauver(); afficher(); vuePanier(); dlg.showModal(); }
+  if (aj && soinPar(aj) && !soinPar(aj).avenir && !soinPar(aj).passe) { if (!panier.includes(aj)) panier.push(aj); sauver(); afficher(); vuePanier(); dlg.showModal(); }
+  else if (aj && soinPar(aj) && soinPar(aj).passe) vueFiche(aj);
   else if (vo && soinPar(vo)) vueFiche(vo);
   if (aj || vo) history.replaceState(null, "", location.pathname + location.hash); })();
 dlg.addEventListener("click", e => {

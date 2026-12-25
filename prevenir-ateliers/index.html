@@ -69,7 +69,7 @@ const BREVO = "https://48546579.sibforms.com/serve/MUIFAKfzGf_aIDf1cIiTF33-Ohyfh
 const $ = s => document.querySelector(s), liste = $("#liste");
 /** Les ateliers visibles de la boutique : catégorie « Ateliers », sans ceux marqués prive:true. */
 function ateliers(html) {
-  const l = html.split("\n").filter(x => /^\s*\{\s*"?id"?\s*:/.test(x) && /"?cat"?\s*:\s*"Ateliers"/.test(x) && !/"?prive"?\s*:\s*true/.test(x))
+  const l = html.split("\n").filter(x => /^\s*\{\s*"?id"?\s*:/.test(x) && /"?cat"?\s*:\s*"Ateliers"/.test(x) && !/"?prive"?\s*:\s*true/.test(x) && !(((x.match(/\bjour"?\s*:\s*"([\d-]+)"/) || [])[1] || "9") < new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })))
     .map(x => (x.match(/"?titre"?\s*:\s*("(?:[^"\\]|\\.)*")/) || [])[1]).filter(Boolean).map(t => { try { return JSON.parse(t).replace(/^Atelier\s+/i, ""); } catch (e) { return ""; } }).filter(Boolean)
     .map(t => t[0].toUpperCase() + t.slice(1));
   return [...new Set(l)];

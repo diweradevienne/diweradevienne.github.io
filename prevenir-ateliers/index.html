@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spécial ateliers | Diwéra Devienne</title>
+<meta name="description" content="Soyez prévenus des prochains ateliers de Diwéra Devienne.">
+<link rel="icon" href="../favicon.png">
+<!-- 25/12/2026 : la liste des ateliers est lue dans la boutique (../index.html) à chaque visite : un nouvel atelier s'ajoute tout seul. Les inscriptions vont dans Brevo, liste 7. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 12px 40px;background:#cfe3ff url(fond.jpg) center/cover fixed;font-family:Helvetica,Arial,sans-serif;color:#200174;font-size:18px;line-height:1.5}
+main{max-width:600px;margin:0 auto;background:#fff;border:3px solid #f6c95c;border-radius:22px;padding:18px}
+main>img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:16px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label.t,.q{display:block;font-weight:bold;color:#4b1a9e;margin:18px 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:13px;border:1px solid #8f86b5;border-radius:8px;font:inherit;color:#200174}
+fieldset{border:0;margin:0;padding:0}legend{padding:0}
+.c{display:flex;gap:12px;align-items:center;padding:13px 14px;margin:8px 0;border:2px solid #d9c8f5;border-radius:14px;cursor:pointer;color:#200174}
+.c:has(input:checked){border-color:#8a2fd0;background:#f6efff}
+.c input{width:24px;height:24px;flex:none;accent-color:#8a2fd0;margin:0}
+#liste{margin:0 0 6px 18px;padding-left:12px;border-left:3px solid #f6c95c}
+#liste .c{border-width:1px;padding:10px 12px;margin:6px 0}
+.tel{display:flex;gap:8px}.tel select{padding:0 8px;border:1px solid #8f86b5;border-radius:8px;font:inherit;background:#fff;color:#200174}
+.adr{color:#b3127a;font-weight:bold;margin:22px 0 0}
+button{display:block;margin:26px auto 6px;padding:15px 34px;border:0;border-radius:30px;background:#8a2fd0;color:#fff;font:bold 19px Helvetica,Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #f6a800;outline-offset:2px}
+#mot{margin:14px 0 0;padding:14px;border-radius:14px;text-align:center;font-weight:bold}
+#mot.oui{background:#e4f8ea;color:#14532d}#mot.non{background:#fdeaea;color:#8c1d1d}
+.pt{font-size:14px;color:#4a4370;text-align:center;margin:14px 0 0}.pt a{color:#4b1a9e}
+.piege{position:absolute;left:-9999px}[hidden]{display:none!important}
+</style></head><body><main>
+<img src="bandeau.jpg" width="1100" height="420" alt="Diwéra Devienne. Spécial ateliers : soyez prévenus des prochaines dates">
+<h1>Spécial ateliers : soyez prévenus des prochaines dates</h1>
+<form id="f" novalidate>
+<label class="t" for="email">💌 Adresse e-mail *</label><input type="email" id="email" name="EMAIL" autocomplete="email" required>
+<label class="t" for="prenom">🌸 Prénom</label><input type="text" id="prenom" name="PRENOM" autocomplete="given-name" maxlength="60">
+<label class="t" for="nom">🌟 Nom de famille</label><input type="text" id="nom" name="NOM" autocomplete="family-name" maxlength="60">
+<fieldset><legend class="q">🌙 Quel atelier souhaitez-vous ? Ou souhaitez-vous être prévenus de tous les ateliers ?</legend>
+<label class="c"><input type="checkbox" id="choisir" aria-controls="liste"><span>🌟 Je choisis mes ateliers</span></label>
+<div id="liste" hidden></div>
+<label class="c"><input type="checkbox" id="tous"><span>✨ Tous les ateliers, et chaque nouvel atelier</span></label>
+</fieldset>
+<label class="t" for="anniv">🎂 Anniversaire</label><input type="text" id="anniv" name="ANNIVERSAIRE" placeholder="jj/mm" maxlength="10">
+<label class="t" for="tel">📞 Numéro de téléphone</label><div class="tel"><select id="ind" aria-label="Pays du téléphone"><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+41">🇨🇭 +41</option><option value="+352">🇱🇺 +352</option><option value="+377">🇲🇨 +377</option><option value="+1">🇨🇦 +1</option><option value="+262">🇷🇪 +262</option><option value="+590">🇬🇵 +590</option><option value="+596">🇲🇶 +596</option><option value="+594">🇬🇫 +594</option></select><input type="tel" id="tel" autocomplete="tel-national" maxlength="20"></div>
+<p class="adr">🌈 Adresse</p>
+<label class="t" for="a1">Ligne d'adresse 1</label><input type="text" id="a1" name="ADRESSE_1" autocomplete="address-line1" maxlength="120">
+<label class="t" for="a2">Ligne d'adresse 2</label><input type="text" id="a2" name="ADRESSE_2" autocomplete="address-line2" maxlength="120">
+<label class="t" for="v">Ville</label><input type="text" id="v" name="VILLE" autocomplete="address-level2" maxlength="80">
+<label class="t" for="cp">Code postal</label><input type="text" id="cp" name="CODE_POSTAL" autocomplete="postal-code" maxlength="12">
+<label class="t" for="pays">Pays</label><input type="text" id="pays" name="PAYS" autocomplete="country-name" maxlength="60">
+<input class="piege" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="ok">✨ Je m'inscris ✨</button>
+</form>
+<p id="mot" role="status" hidden></p>
+<p class="pt">Seule l'adresse e-mail est obligatoire. Vous pouvez vous désinscrire à tout moment.<br><a href="../">Retour à la boutique</a></p>
+</main><script>
+const BREVO = "https://48546579.sibforms.com/serve/MUIFAKfzGf_aIDf1cIiTF33-OhyfhjLlMtGoauZY2bdtJ3htQNo7ueEzn1BQsNSEoRrVYuQYWFyXurq_RiATPy_KBAkyaiOiaim6WJ2nX7Z8pX7bkq4gtm0BGvQgS2jumDa6AhBsPffo_-k9HBO1-Ah9SKpvRA_l3RKsIZ7ZYC_iLY_FMFhvjn6fmnk_i37Uux0e-RW3jH3AdtdlLQ==";
+const $ = s => document.querySelector(s), liste = $("#liste");
+/** Les ateliers visibles de la boutique : catégorie « Ateliers », sans ceux marqués prive:true. */
+function ateliers(html) {
+  const l = html.split("\n").filter(x => /^\s*\{\s*"?id"?\s*:/.test(x) && /"?cat"?\s*:\s*"Ateliers"/.test(x) && !/"?prive"?\s*:\s*true/.test(x))
+    .map(x => (x.match(/"?titre"?\s*:\s*("(?:[^"\\]|\\.)*")/) || [])[1]).filter(Boolean).map(t => { try { return JSON.parse(t).replace(/^Atelier\s+/i, ""); } catch (e) { return ""; } }).filter(Boolean)
+    .map(t => t[0].toUpperCase() + t.slice(1));
+  return [...new Set(l)];
+}
+function caseA(nom) {
+  const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
+  l.className = "c"; i.type = "checkbox"; i.value = nom; s.textContent = nom; l.append(i, s); return l;
+}
+fetch("../index.html", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(ateliers).catch(() => [])
+  .then(l => liste.append(...l.concat("Le prochain nouvel atelier").map(caseA)));
+$("#choisir").onchange = e => { liste.hidden = !e.target.checked; };
+function mot(t, oui) { const m = $("#mot"); m.textContent = t; m.className = oui ? "oui" : "non"; m.hidden = false; m.scrollIntoView({ block: "center", behavior: "smooth" }); }
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  if (!$("#email").checkValidity()) { mot("Votre adresse e-mail est à vérifier.", false); $("#email").focus(); return; }
+  const choix = $("#choisir").checked ? [...liste.querySelectorAll("input:checked")].map(i => i.value) : [];
+  if ($("#choisir").checked && !choix.length && !$("#tous").checked) { mot("Cochez l'atelier que vous souhaitez, ou « Tous les ateliers ».", false); return; }
+  if ($("#tous").checked) choix.unshift("Tous les ateliers");
+  const d = new FormData(e.target);
+  d.set("ATELIER_SOUHAITE", choix.join(", ")); d.set("locale", "fr");
+  let ind = $("#ind").value, tel = $("#tel").value.replace(/[^\d+]/g, "").replace(/^00/, "+");
+  if (tel[0] === "+") { const k = [...$("#ind").options].map(o => o.value).sort((x, y) => y.length - x.length).find(x => tel.startsWith(x)); if (!k) { mot("Votre numéro de téléphone est à vérifier. Vous pouvez aussi le laisser vide.", false); return; } ind = k; tel = tel.slice(k.length); }
+  tel = tel.replace(/^0/, "");
+  if (tel) { d.set("SMS__COUNTRY_CODE", ind); d.set("SMS", tel); }
+  const b = $("#ok"); b.disabled = true;
+  try {
+    const r = await fetch(BREVO + "?isAjax=1", { method: "POST", body: d }), j = await r.json();
+    if (!r.ok || !j.success) throw 0;
+    e.target.hidden = true; mot("Votre inscription est confirmée. Merci ! Vous serez parmi les premiers prévenus de mes prochains ateliers. ✨", true);
+  } catch (x) { mot("L'inscription n'est pas passée. Réessayez dans un instant.", false); }
+  b.disabled = false;
+};
+</script></body></html>

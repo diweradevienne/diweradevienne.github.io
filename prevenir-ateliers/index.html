@@ -31,6 +31,7 @@ button:disabled{opacity:.6}
 #mot.oui{background:#e4f8ea;color:#14532d}#mot.non{background:#fdeaea;color:#8c1d1d}
 .pt{font-size:14px;color:#4a4370;text-align:center;margin:14px 0 0}.pt a{color:#4b1a9e}
 .piege{position:absolute;left:-9999px}[hidden]{display:none!important}
+#mot{white-space:pre-line}
 </style></head><body><main>
 <img src="bandeau.jpg" width="1100" height="420" alt="Diwéra Devienne. Spécial ateliers : soyez prévenus des prochaines dates">
 <h1>Spécial ateliers : soyez prévenus des prochaines dates</h1>
@@ -102,6 +103,7 @@ $("#f").onsubmit = async e => {
   const b = $("#ok"); b.disabled = true;
   try {
     const r = await fetch(BREVO + "?isAjax=1", { method: "POST", body: d }), j = await r.json();
+    if (j.errors && j.errors.SMS) { mot("Votre numéro de téléphone est à vérifier. Vous pouvez aussi le laisser vide.", false); b.disabled = false; return; }
     if (!r.ok || !j.success) throw 0;
     e.target.hidden = true; mot("Votre inscription est confirmée. Merci ! Vous serez parmi les premiers prévenus de mes prochains ateliers. ✨", true);
   } catch (x) { mot("L'inscription n'est pas passée. Réessayez dans un instant.", false); }
@@ -119,7 +121,7 @@ $("#d").onsubmit = async e => {
   try {
     const r = await fetch(BREVO + "?isAjax=1", { method: "POST", body: d }), j = await r.json();
     if (!r.ok || !j.success) throw 0;
-    e.target.hidden = true; mot("Votre désinscription est confirmée. Merci pour votre confiance. ✨", true);
+    e.target.hidden = true; mot("Votre désinscription est confirmée.\nMerci pour votre confiance. ✨", true);
   } catch (x) { mot("La désinscription n'est pas passée. Réessayez dans un instant.", false); }
   b.disabled = false;
 };

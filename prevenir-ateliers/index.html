@@ -16,8 +16,12 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0}
 .c{display:flex;gap:12px;align-items:center;padding:13px 14px;margin:8px 0;border:2px solid #d9c8f5;border-radius:14px;cursor:pointer;color:#200174}
 .c:has(input:checked){border-color:#8a2fd0;background:#f6efff}
 .c input{width:24px;height:24px;flex:none;accent-color:#8a2fd0;margin:0}
-#liste{margin:0 0 6px 18px;padding-left:12px;border-left:3px solid #f6c95c}
-#liste .c{border-width:1px;padding:10px 12px;margin:6px 0}
+.menu{position:relative}
+#ouvrir{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:0;padding:13px 14px;border:2px solid #d9c8f5;border-radius:14px;background:#fff;color:#200174;font:inherit;text-align:left}
+#ouvrir::after{content:"▾";font-size:22px;color:#8a2fd0;line-height:1}
+#ouvrir[aria-expanded=true]{border-color:#8a2fd0}#ouvrir[aria-expanded=true]::after{content:"▴"}
+#liste{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:264px;overflow-y:auto;background:#fff;border:2px solid #8a2fd0;border-radius:14px;box-shadow:0 10px 26px rgba(32,1,116,.25);padding:6px}
+#liste .c{border:0;border-radius:10px;padding:9px 10px;margin:0}
 .tel{display:flex;gap:8px}.tel select{padding:0 8px;border:1px solid #8f86b5;border-radius:8px;font:inherit;background:#fff;color:#200174}
 .adr{color:#b3127a;font-weight:bold;margin:22px 0 0}
 button{display:block;margin:26px auto 6px;padding:15px 34px;border:0;border-radius:30px;background:#8a2fd0;color:#fff;font:bold 19px Helvetica,Arial,sans-serif;cursor:pointer}
@@ -35,8 +39,8 @@ button:disabled{opacity:.6}
 <label class="t" for="prenom">🌸 Prénom</label><input type="text" id="prenom" name="PRENOM" autocomplete="given-name" maxlength="60">
 <label class="t" for="nom">🌟 Nom de famille</label><input type="text" id="nom" name="NOM" autocomplete="family-name" maxlength="60">
 <fieldset><legend class="q">🌙 Quel atelier souhaitez-vous ? Ou souhaitez-vous être prévenus de tous les ateliers ?</legend>
-<label class="c"><input type="checkbox" id="choisir" aria-controls="liste"><span>🌟 Je choisis mes ateliers</span></label>
-<div id="liste" hidden></div>
+<div class="menu"><button type="button" id="ouvrir" aria-expanded="false" aria-controls="liste"><span id="vu">🌟 Choisissez votre atelier</span></button>
+<div id="liste" role="group" aria-label="Les ateliers" hidden></div></div>
 <label class="c"><input type="checkbox" id="tous"><span>✨ Tous les ateliers, et chaque nouvel atelier</span></label>
 </fieldset>
 <label class="t" for="anniv">🎂 Anniversaire</label><input type="text" id="anniv" name="ANNIVERSAIRE" placeholder="jj/mm" maxlength="10">
@@ -51,7 +55,7 @@ button:disabled{opacity:.6}
 <button id="ok">✨ Je m'inscris ✨</button>
 </form>
 <p id="mot" role="status" hidden></p>
-<p class="pt">Seule l'adresse e-mail est obligatoire. Vous pouvez vous désinscrire à tout moment.<br><a href="../">Retour à la boutique</a></p>
+<p class="pt">Votre e-mail et votre choix d'atelier suffisent. Vous pouvez vous désinscrire à tout moment.<br><a href="../">Retour à la boutique</a></p>
 </main><script>
 const BREVO = "https://48546579.sibforms.com/serve/MUIFAKfzGf_aIDf1cIiTF33-OhyfhjLlMtGoauZY2bdtJ3htQNo7ueEzn1BQsNSEoRrVYuQYWFyXurq_RiATPy_KBAkyaiOiaim6WJ2nX7Z8pX7bkq4gtm0BGvQgS2jumDa6AhBsPffo_-k9HBO1-Ah9SKpvRA_l3RKsIZ7ZYC_iLY_FMFhvjn6fmnk_i37Uux0e-RW3jH3AdtdlLQ==";
 const $ = s => document.querySelector(s), liste = $("#liste");
@@ -67,14 +71,20 @@ function caseA(nom) {
   l.className = "c"; i.type = "checkbox"; i.value = nom; s.textContent = nom; l.append(i, s); return l;
 }
 fetch("../index.html", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(ateliers).catch(() => [])
-  .then(l => liste.append(...l.concat("Le prochain nouvel atelier").map(caseA)));
-$("#choisir").onchange = e => { liste.hidden = !e.target.checked; };
+  .then(l => liste.append(...["Le prochain nouvel atelier"].concat(l).map(caseA)));
+const coches = () => [...liste.querySelectorAll("input:checked")].map(i => i.value);
+function menu(oui) { liste.hidden = !oui; $("#ouvrir").setAttribute("aria-expanded", oui); }
+$("#ouvrir").onclick = () => menu(liste.hidden);
+liste.onchange = () => { const c = coches(); $("#vu").textContent = c.length ? "🌟 " + c.join(", ") : "🌟 Choisissez votre atelier"; };
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !liste.hidden) { menu(false); $("#ouvrir").focus(); } });
 function mot(t, oui) { const m = $("#mot"); m.textContent = t; m.className = oui ? "oui" : "non"; m.hidden = false; m.scrollIntoView({ block: "center", behavior: "smooth" }); }
 $("#f").onsubmit = async e => {
   e.preventDefault();
   if (!$("#email").checkValidity()) { mot("Votre adresse e-mail est à vérifier.", false); $("#email").focus(); return; }
-  const choix = $("#choisir").checked ? [...liste.querySelectorAll("input:checked")].map(i => i.value) : [];
-  if ($("#choisir").checked && !choix.length && !$("#tous").checked) { mot("Cochez l'atelier que vous souhaitez, ou « Tous les ateliers ».", false); return; }
+  menu(false);
+  const choix = coches();
+  if (!choix.length && !$("#tous").checked) { mot("Choisissez votre atelier, ou cochez « Tous les ateliers ».", false); return; }
   if ($("#tous").checked) choix.unshift("Tous les ateliers");
   const d = new FormData(e.target);
   d.set("ATELIER_SOUHAITE", choix.join(", ")); d.set("locale", "fr");

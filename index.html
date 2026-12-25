@@ -831,6 +831,9 @@ const estDuo = x => !!x.duo || /\ben duo\b/i.test(x.titre || "");
 // 25/12/2026 (Diwéra) : le lendemain d'un atelier (jour:"AAAA-MM-JJ" = dernier jour), il quitte la liste et on ne peut plus s'y inscrire. Tout seul.
 const AUJOURDHUI = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
 SOINS.forEach(s => { if (s.jour && AUJOURDHUI > s.jour) s.passe = s.prive = true; });
+// 25/12/2026 (Diwéra) : les replays en vente. Ligne écrite par son outil « Mes replays » (jamais à la main) ; un replay n'est ni dans l'Intégrale ni dans un pack.
+const REPLAYS = [];
+REPLAYS.forEach(r => { const a = SOINS.find(s => s.id === r.de); if (a) SOINS.push({ id: r.id, cat: a.cat, replay: true, horsIntegrale: true, titre: "Replay — " + a.titre, prix: r.prix, img: a.img, accroche: "Le replay en vidéo, à regarder quand vous voulez.", pourVous: a.pourVous }); });
 const SEANCES_INTEGRALE = () => SOINS.filter(x => x.cat !== "Programmes" && !x.atelier && !x.avenir && !x.horsIntegrale && !estDuo(x)
   && !["Ateliers", "Enseignements", "Stages", "Constellations familiales"].includes(x.cat));
 const LISTE_INTEGRALE = () => { const vraies = SEANCES_INTEGRALE();

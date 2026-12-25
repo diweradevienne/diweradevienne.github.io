@@ -55,7 +55,14 @@ button:disabled{opacity:.6}
 <button id="ok">✨ Je m'inscris ✨</button>
 </form>
 <p id="mot" role="status" hidden></p>
-<p class="pt">Votre e-mail et votre choix d'atelier suffisent. Vous pouvez vous désinscrire à tout moment.<br><a href="../">Retour à la boutique</a></p>
+<form id="d" hidden novalidate>
+<p class="q">Vous ne souhaitez plus recevoir les nouvelles des ateliers ?</p>
+<label class="t" for="email2">💌 Votre adresse e-mail</label><input type="email" id="email2" autocomplete="email" required>
+<button id="ok2">Me désinscrire</button>
+<p class="pt"><a href="#" id="revenir">Je préfère rester inscrit</a></p>
+</form>
+<p class="pt" id="bas">Votre e-mail et votre choix d'atelier suffisent.<br>Vous pouvez vous désinscrire à tout moment : <a href="#desinscription" id="partir">Me désinscrire</a></p>
+<p class="pt"><a href="../">Retour à la boutique</a></p>
 </main><script>
 const BREVO = "https://48546579.sibforms.com/serve/MUIFAKfzGf_aIDf1cIiTF33-OhyfhjLlMtGoauZY2bdtJ3htQNo7ueEzn1BQsNSEoRrVYuQYWFyXurq_RiATPy_KBAkyaiOiaim6WJ2nX7Z8pX7bkq4gtm0BGvQgS2jumDa6AhBsPffo_-k9HBO1-Ah9SKpvRA_l3RKsIZ7ZYC_iLY_FMFhvjn6fmnk_i37Uux0e-RW3jH3AdtdlLQ==";
 const $ = s => document.querySelector(s), liste = $("#liste");
@@ -98,6 +105,22 @@ $("#f").onsubmit = async e => {
     if (!r.ok || !j.success) throw 0;
     e.target.hidden = true; mot("Votre inscription est confirmée. Merci ! Vous serez parmi les premiers prévenus de mes prochains ateliers. ✨", true);
   } catch (x) { mot("L'inscription n'est pas passée. Réessayez dans un instant.", false); }
+  b.disabled = false;
+};
+/** « Me désinscrire » : le choix devient DESINSCRIT dans Brevo, et les annonces ne partent plus à cette personne. Se réinscrire remet un choix normal. */
+function page() { const p = location.hash === "#desinscription"; $("#d").hidden = !p; $("#f").hidden = p; $("#bas").hidden = p; $("#mot").hidden = true; if (p) $("#email2").focus(); }
+addEventListener("hashchange", page); page();
+$("#revenir").onclick = e => { e.preventDefault(); location.hash = ""; };
+$("#d").onsubmit = async e => {
+  e.preventDefault();
+  if (!$("#email2").checkValidity()) { mot("Votre adresse e-mail est à vérifier.", false); $("#email2").focus(); return; }
+  const d = new FormData(), b = $("#ok2"); b.disabled = true;
+  d.set("EMAIL", $("#email2").value.trim()); d.set("ATELIER_SOUHAITE", "DESINSCRIT"); d.set("email_address_check", ""); d.set("locale", "fr");
+  try {
+    const r = await fetch(BREVO + "?isAjax=1", { method: "POST", body: d }), j = await r.json();
+    if (!r.ok || !j.success) throw 0;
+    e.target.hidden = true; mot("Votre désinscription est confirmée. Merci pour votre confiance. ✨", true);
+  } catch (x) { mot("La désinscription n'est pas passée. Réessayez dans un instant.", false); }
   b.disabled = false;
 };
 </script></body></html>

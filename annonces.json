@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "essai-2512",
+  "essai": true,
+  "titre": "Atelier Essai : la lumière du cœur",
+  "avec": "Diwéra",
+  "quand": "samedi 30 janvier 2027 à 20h30",
+  "date_iso": "2027-01-30T20:30:00+01:00",
+  "duree": "1 à 2 heures",
+  "prix": 15,
+  "places": 20,
+  "lieu": "",
+  "accroche": "Ceci est un essai, envoyé à toi seule.",
+  "image": "https://diweradevienne.github.io/seances/atelier-cadre.jpg",
+  "url": "https://diweradevienne.github.io/",
+  "cree": "2026-12-25 16:39"
+ }
+]

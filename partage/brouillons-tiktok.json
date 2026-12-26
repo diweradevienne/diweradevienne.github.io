@@ -1,6 +1,14 @@
 {
  "brouillons": [
   {
+   "id": "20261225-1200_tu-deviens-invisible-en-soiree.mp4",
+   "titre": "Pourquoi tu deviens invisible dans une soirée où tu ne connais personne ?",
+   "envoye": "2026-12-26T15:14:23.051133+01:00",
+   "arrive": null,
+   "legende": "Le meilleur moyen de ne jamais être rejeté, c'est de ne jamais se montrer. Quel dommage, n'est-ce pas ? ✨\n\n#blessurederejet #peurdurejet #confianceensoi #blessuresdelame #developpementpersonnel",
+   "ia": false
+  },
+  {
    "id": "20261224-1200_tu-detestes-demander-de-laide.mp4",
    "titre": "Pourquoi tu détestes demander de l'aide ?",
    "envoye": "2026-12-25T16:55:12.936636+01:00",
@@ -87,22 +95,6 @@
    "arrive": "2026-12-20T12:20:06.716704+01:00",
    "legende": "Pourquoi tu changes de personnalité selon les gens ?\n\n#blessurederejet #peurdurejet #confianceensoi #blessuresdelame",
    "ia": false
-  },
-  {
-   "id": "20261218-1200_tu-caches-une-partie-de-ton-passe.mp4",
-   "titre": "Pourquoi tu caches une partie de ton passé ?",
-   "envoye": "2026-12-19T11:45:59.136767+01:00",
-   "arrive": "2026-12-19T12:21:23.854632+01:00",
-   "legende": "Pourquoi tu caches une partie de ton passé ?\n\n#blessuredehonte #honte #confianceensoi #blessuresdelame",
-   "ia": false
-  },
-  {
-   "id": "20261219-0900_mon-anniversaire-un-cadeau-pour-toi.mp4",
-   "titre": "Aujourd'hui, c'est mon anniversaire : un cadeau pour toi 💛",
-   "envoye": "2026-12-19T08:31:56.325328+01:00",
-   "arrive": "2026-12-19T09:19:31.879754+01:00",
-   "legende": "C'est mon anniversaire 💛 Et c'est moi qui t'offre un cadeau : une petite lumière dorée, juste pour toi.\n\n#anniversaire #lumiere #amourdesoi #spiritualite #gratitude",
-   "ia": true
   }
  ]
 }

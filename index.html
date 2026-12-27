@@ -1493,7 +1493,7 @@ function afficher(){
   $("#recherche").placeholder = filtre === "Enseignements" ? "Rechercher un enseignement : karma, magnétisme, divinités…" : filtre === "Ateliers" ? "Rechercher un atelier : tarot, pendule, Noël…" : "Rechercher une séance : karma, confiance, protection…";
   $("#recherche").setAttribute("aria-label", filtre === "Enseignements" ? "Rechercher un enseignement" : "Rechercher une séance"); $("#retourTous").hidden = !seul;   // 14/12/2026 (Diwéra) : plus de « Voir toutes les séances », mais un bouton « ✕ Fermer » dans ateliers, enseignements, stages, constellations   // 14/12/2026 (Diwéra) : pas de « Voir toutes les séances » dans les ateliers
   $("#programmes").hidden = seul;
-  $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour thérapeutes et futurs thérapeutes" })[filtre] || "Les séances à l'unité";
+  $("#surTitreListe").textContent = ({ "Constellations familiales": "Séances de groupe", Stages: "Mes stages", Ateliers: "Mes ateliers", Enseignements: "Pour les thérapeutes, les futurs thérapeutes et toute personne souhaitant se former" })[filtre] || "Les séances à l'unité";
   // 14/12/2026 (Diwéra) : dans « Enseignements », la liste de tout ce qui est proposé en petit, et l'invitation à demander les autres
   const ens = filtre === "Enseignements" && !recherche;
   $("#introFamille").hidden = true;   // 14/12/2026 (Diwéra) : le sommaire des enseignements est maintenant la liste elle-même (plus de cartes en dessous)

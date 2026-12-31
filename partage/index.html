@@ -89,7 +89,7 @@ fetch("brouillons-tiktok.json?" + Date.now()).then(r => r.ok ? r.json() : { brou
     ${B.map((b, i) => `<h2>${e(b.titre)}</h2><div class="date">${b.arrive ? "✅ Arrivée dans TikTok le " + new Date(b.arrive).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "⏳ TikTok la prépare encore : reviens un peu plus tard."}</div>
     <details class="texte"><summary>📝 Voir le texte qui sera collé</summary><div>${e(b.legende)}</div></details>
     ${b.ia ? '<p class="rappel">Pour celle-ci, coche aussi « Contenu généré par IA ».</p>' : ""}
-    <a class="cible tt${fait(b.id, "tiktok") ? " fait" : ""}" href="snssdk1233://" data-i="${i}">${fait(b.id, "tiktok") ? "✓ " : ""}🎵 Copier le texte et ouvrir TikTok</a>`).join("")}</div>`;
+    <a class="cible tt${fait(b.id, "tiktok") ? " fait" : ""}" href="https://www.tiktok.com/@diweradevienne" target="_blank" rel="opener" data-i="${i}">${fait(b.id, "tiktok") ? "✓ " : ""}🎵 Copier le texte et ouvrir TikTok</a>`).join("")}</div>`;
   Z.addEventListener("click", ev => { const a = ev.target.closest("a.cible"); if (!a) return; const b = B[a.dataset.i];
     copier(b.legende); try { localStorage.setItem("partage:" + b.id + ":tiktok", "1"); } catch (x) {}
     a.classList.add("fait"); if (!a.textContent.startsWith("✓")) a.textContent = "✓ " + a.textContent; });

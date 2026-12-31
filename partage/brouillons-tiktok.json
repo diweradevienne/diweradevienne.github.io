@@ -1,6 +1,22 @@
 {
  "brouillons": [
   {
+   "id": "20261231-1800_2027-annee-du-11.mp4",
+   "titre": "2027, l'année du 11 : ce que je ressens",
+   "envoye": "2026-12-31T18:41:32.594098+01:00",
+   "arrive": null,
+   "legende": "2027, l'année du 11 ✨ Une année où le cœur parle plus fort. Qu'est-ce que ton cœur attend ?\n\n#2027 #numerologie #annee11 #spiritualite #eveil",
+   "ia": true
+  },
+  {
+   "id": "20261230-1200_tu-narrives-pas-a-choisir.mp4",
+   "titre": "Pourquoi tu n'arrives pas à choisir ?",
+   "envoye": "2026-12-31T18:40:49.254700+01:00",
+   "arrive": null,
+   "legende": "Choisir, ce n'est pas être certain. C'est accepter d'avancer sans tout savoir ✨\n\n#decision #intuition #confianceensoi #lacherprise #developpementpersonnel",
+   "ia": false
+  },
+  {
    "id": "20261230-1900_pack-retrouver-ma-juste-place.mp4",
    "titre": "Tu cherches encore ta place ?",
    "envoye": "2026-12-30T23:03:43.164795+01:00",
@@ -79,14 +95,6 @@
    "arrive": "2026-12-25T02:49:14.197498+01:00",
    "legende": "Et si l'enfant en toi avait besoin de douceur ?\n\n#enfantinterieur #blessuresdelame #douceur #spiritualite #soinenergetique",
    "ia": true
-  },
-  {
-   "id": "20261223-1200_tu-culpabilises-de-prendre-du-temps-pour-toi.mp4",
-   "titre": "Pourquoi tu culpabilises quand tu prends du temps pour toi ?",
-   "envoye": "2026-12-24T17:42:24.649808+01:00",
-   "arrive": "2026-12-24T22:33:49.550916+01:00",
-   "legende": "Tu es la personne la plus importante de ta vie 🌸\n\n#prendresoindesoi #repos #culpabilite #amourdesoi #developpementpersonnel",
-   "ia": false
   }
  ]
 }

@@ -1,10 +1,18 @@
 {
  "brouillons": [
   {
+   "id": "20270101-1900_pack-un-nouveau-depart.mp4",
+   "titre": "Et si c'était le moment de tourner la page ?",
+   "envoye": "2027-01-01T20:03:26.998577+01:00",
+   "arrive": null,
+   "legende": "Et si c'était le moment de tourner la page ?\n\n#nouveaudepart #tournerlapage #liberation #spiritualite #soinenergetique",
+   "ia": true
+  },
+  {
    "id": "20261231-1200_tu-narrives-pas-a-dire-ce-que-tu-ressens.mp4",
    "titre": "Pourquoi tu n'arrives pas à dire ce que tu ressens vraiment ?",
    "envoye": "2027-01-01T12:42:01.005561+01:00",
-   "arrive": null,
+   "arrive": "2027-01-01T20:02:44.392239+01:00",
    "legende": "Tu n'as pas besoin de comprendre parfaitement une émotion pour avoir le droit de l'exprimer 💜\n\n#emotions #communication #vulnerabilite #bienetre #developpementpersonnel",
    "ia": false
   },
@@ -86,14 +94,6 @@
    "envoye": "2026-12-26T15:14:23.051133+01:00",
    "arrive": "2026-12-26T19:53:01.859259+01:00",
    "legende": "Le meilleur moyen de ne jamais être rejeté, c'est de ne jamais se montrer. Quel dommage, n'est-ce pas ? ✨\n\n#blessurederejet #peurdurejet #confianceensoi #blessuresdelame #developpementpersonnel",
-   "ia": false
-  },
-  {
-   "id": "20261224-1200_tu-detestes-demander-de-laide.mp4",
-   "titre": "Pourquoi tu détestes demander de l'aide ?",
-   "envoye": "2026-12-25T16:55:12.936636+01:00",
-   "arrive": "2026-12-25T22:02:52.595083+01:00",
-   "legende": "Avoir besoin d'aide ne diminue pas ta valeur. ✨\n\n#blessuredehonte #honte #confianceensoi #blessuresdelame #developpementpersonnel",
    "ia": false
   }
  ]
